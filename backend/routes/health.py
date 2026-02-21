@@ -1,3 +1,5 @@
+# health check endpoint
+
 from flask import Blueprint, jsonify
 
 
