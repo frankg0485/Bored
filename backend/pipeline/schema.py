@@ -16,7 +16,12 @@ class EventRecord:
     lat: float | None = None
     lng: float | None = None
 
+    # Legacy flat categories (backward compat with old data)
     categories: list[str] = field(default_factory=list)
+
+    # Vibe taxonomy fields (from categorize_events.py v3 output)
+    vibes: list[str] = field(default_factory=list)
+    parent_category: str | None = None
 
     external_id: str | None = None
     source: str | None = None

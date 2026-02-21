@@ -4,6 +4,8 @@ Database migration script to drop old tables and recreate with new schema
 WARNING: This will DELETE ALL DATA in the events table!
 """
 
+import sys
+
 from backend.app import create_app
 from backend.extensions import db
 
@@ -17,10 +19,11 @@ def main():
     print("ALL DATA WILL BE LOST!")
     print()
 
-    response = input("Are you sure you want to continue? (yes/no): ")
-    if response.lower() != "yes":
-        print("Migration cancelled.")
-        return
+    if "--yes" not in sys.argv and "-y" not in sys.argv:
+        response = input("Are you sure you want to continue? (yes/no): ")
+        if response.lower() != "yes":
+            print("Migration cancelled.")
+            return
 
     app = create_app()
 

@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd /c/Users/ittus/Desktop/Bored && python -m pytest tests/test_vector_service.py -v 2>&1)",
+      "Bash(tail:*)",
+      "Bash(cd /c/Users/ittus/Desktop/Bored && python -m pytest tests/test_embed.py -v 2>&1)",
+      "Bash(cd /c/Users/ittus/Desktop/Bored && python -m pytest tests/test_user_profile.py -v 2>&1)",
+      "Bash(cd /c/Users/ittus/Desktop/Bored && python -m pytest tests/test_recommend.py -v 2>&1)",
+      "Bash(cd /c/Users/ittus/Desktop/Bored && python -m pytest tests/test_feedback_veto.py -v 2>&1)",
+      "Bash(cd /c/Users/ittus/Desktop/Bored && python -m pytest tests/test_group_decide.py -v 2>&1)",
+      "Bash(cd /c/Users/ittus/Desktop/Bored && python -m pytest tests/ -v 2>&1)",
+      "Bash(cd /c/Users/ittus/Desktop/Bored && git stash push -m \"vibe-vector-system-F1-F7\" 2>&1)",
+      "Bash(cd /c/Users/ittus/Desktop/Bored && git pull origin main 2>&1)",
+      "Bash(cd /c/Users/ittus/Desktop/Bored && git stash pop 2>&1)",
+      "Bash(cd /c/Users/ittus/Desktop/Bored && git stash drop 2>&1)",
+      "Bash(head:*)",
+      "Bash(cd:*)",
+      "Bash(cd /c/Users/ittus/Desktop/Bored && python -c \"import flask_cors\" 2>&1)",
+      "Bash(cd /c/Users/ittus/Desktop/Bored && python -m pytest tests/ -q 2>&1)",
+      "Bash(cd /c/Users/ittus/Desktop/Bored && python -c \"import dotenv; print\\('python-dotenv installed'\\)\" 2>&1)",
+      "Bash(cd /c/Users/ittus/Desktop/Bored && python -c \"\nfrom dotenv import load_dotenv\nload_dotenv\\(\\)\nfrom backend.app import create_app\napp = create_app\\(\\)\nprint\\('App created successfully'\\)\nprint\\('Vector store:', type\\(app.extensions['vector_store']\\).__name__\\)\n\" 2>&1)",
+      "Bash(cd /c/Users/ittus/Desktop/Bored && python scripts/ingest.py sample_data/events.json 2>&1)",
+      "Bash(cd /c/Users/ittus/Desktop/Bored && python -c \"\nimport glob\nreplacements = [\\('\\\\u2192', '->'\\), \\('\\\\u2014', '--'\\), \\('\\\\u2190', '<-'\\)]\nfor path in glob.glob\\('scripts/*.py'\\):\n    text = open\\(path, encoding='utf-8'\\).read\\(\\)\n    new = text\n    for old, rep in replacements:\n        new = new.replace\\(old, rep\\)\n    if new != text:\n        open\\(path, 'w', encoding='utf-8'\\).write\\(new\\)\n        print\\('Fixed:', path\\)\n\" && python scripts/ingest.py sample_data/events.json 2>&1)",
+      "Bash(cd /c/Users/ittus/Desktop/Bored && python scripts/set_interests.py u1 --vibes \"Nightlife:0.9,Food & Drink:0.7,Social:0.6\" 2>&1)",
+      "Bash(cd /c/Users/ittus/Desktop/Bored && python scripts/recommend.py u1 2>&1)",
+      "Bash(grep:*)"
+    ]
+  }
+}

@@ -57,11 +57,12 @@ def _normalize_row(row: dict[str, Any], source_name: str | None = None) -> Event
     if not title:
         return None
 
-    start_local = (row.get("start_local") or "").strip()
+    # Support both "start_local" (Atlanta data) and "start_time" (sample data)
+    start_local = (row.get("start_local") or row.get("start_time") or "").strip()
     if not start_local:
         return None
 
-    end_local = (row.get("end_local") or "").strip() or None
+    end_local = (row.get("end_local") or row.get("end_time") or "").strip() or None
     description = (row.get("description") or "").strip() or None
 
     # Extract lat/lng from location array [lng, lat]
@@ -74,6 +75,10 @@ def _normalize_row(row: dict[str, Any], source_name: str | None = None) -> Event
 
     categories = _as_categories(row.get("categories"))
 
+    # v3 taxonomy fields: vibes (list) and parent_category (str)
+    vibes = _as_categories(row.get("vibes"))
+    parent_category = (row.get("parent_category") or "").strip() or None
+
     record = EventRecord(
         title=title,
         description=description,
@@ -82,6 +87,8 @@ def _normalize_row(row: dict[str, Any], source_name: str | None = None) -> Event
         lat=lat,
         lng=lng,
         categories=categories,
+        vibes=vibes,
+        parent_category=parent_category,
         external_id=row.get("event_id") or row.get("id") or row.get("external_id"),
         source=source_name,
     )
@@ -156,6 +163,8 @@ def ingest_source(
                 lat=record.lat,
                 lng=record.lng,
                 categories=record.categories,
+                vibes=record.vibes,
+                parent_category=record.parent_category,
                 external_id=str(record.external_id) if record.external_id else None,
                 source=record.source,
             )
@@ -171,9 +180,67 @@ def ingest_source(
         existing.lat = record.lat
         existing.lng = record.lng
         existing.categories = record.categories
+        existing.vibes = record.vibes
+        existing.parent_category = record.parent_category
         existing.external_id = str(record.external_id) if record.external_id else existing.external_id
         existing.source = record.source or existing.source
         updated += 1
+
+    db.session.commit()
+    return {"inserted": inserted, "updated": updated, "skipped": skipped}
+
+
+def ingest_events(
+    rows: list[dict[str, Any]],
+    source_name: str | None = None,
+) -> dict[str, int]:
+    """
+    Ingest events from a list of dicts (for programmatic use).
+    Same logic as ingest_source but accepts data directly instead of a file path.
+    """
+    inserted = 0
+    updated = 0
+    skipped = 0
+
+    for row in rows:
+        record = _normalize_row(row, source_name=source_name)
+        if record is None:
+            skipped += 1
+            continue
+
+        event_hash = record.canonical_hash()
+        existing = _find_duplicate(record)
+
+        if existing is None:
+            event = Event(
+                event_hash=event_hash,
+                title=record.title,
+                description=record.description,
+                start_local=record.start_local,
+                end_local=record.end_local,
+                lat=record.lat,
+                lng=record.lng,
+                categories=record.categories,
+                vibes=record.vibes,
+                parent_category=record.parent_category,
+                external_id=str(record.external_id) if record.external_id else None,
+                source=record.source,
+            )
+            db.session.add(event)
+            inserted += 1
+        else:
+            existing.title = record.title
+            existing.description = record.description
+            existing.start_local = record.start_local
+            existing.end_local = record.end_local
+            existing.lat = record.lat
+            existing.lng = record.lng
+            existing.categories = record.categories
+            existing.vibes = record.vibes
+            existing.parent_category = record.parent_category
+            existing.external_id = str(record.external_id) if record.external_id else existing.external_id
+            existing.source = record.source or existing.source
+            updated += 1
 
     db.session.commit()
     return {"inserted": inserted, "updated": updated, "skipped": skipped}

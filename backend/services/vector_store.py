@@ -102,7 +102,7 @@ def _passes_filters(payload: dict[str, Any], filters: dict[str, Any] | None) -> 
 
     required_tags = set(filters.get("tags_any") or [])
     if required_tags:
-        payload_tags = set(payload.get("tags") or [])
+        payload_tags = set(payload.get("categories") or [])
         if not payload_tags.intersection(required_tags):
             return False
 
@@ -212,7 +212,7 @@ def _build_qdrant_filter(filters: dict[str, Any] | None):
 
     tags_any = filters.get("tags_any") or []
     if tags_any:
-        must.append(qmodels.FieldCondition(key="tags", match=qmodels.MatchAny(any=list(tags_any))))
+        must.append(qmodels.FieldCondition(key="categories", match=qmodels.MatchAny(any=list(tags_any))))
 
     exclude_event_ids = filters.get("exclude_event_ids") or []
     if exclude_event_ids:

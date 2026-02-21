@@ -18,7 +18,7 @@ def app(tmp_path: pathlib.Path):
             "VECTOR_DB_PROVIDER": "inmemory",
             "DEFAULT_CANDIDATE_K": 50,
             "DEFAULT_PLAN_K": 5,
-            "EMBEDDING_DIM": 32,
+            "EMBEDDING_DIM": 11,
         }
     )
 

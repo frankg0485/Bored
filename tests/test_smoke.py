@@ -32,7 +32,7 @@ def test_end_to_end_flow(client):
     assert user_response.status_code == 200
     user_payload = user_response.get_json()
     assert user_payload["user_id"] == "u1"
-    assert "music" in user_payload["tags"]
+    assert "music" in user_payload["categories"]
 
     plan_request = {"user_id": "u1", "k": 3, "days_ahead": 3650, "budget_max": 100}
     plan_a = client.post("/plan", json=plan_request)
@@ -49,7 +49,7 @@ def test_end_to_end_flow(client):
         r["event_id"] for r in plan_b_payload["results"]
     ]
     assert any(
-        not set(result["event"]["tags"]).intersection({"music", "art"})
+        not set(result["event"]["categories"]).intersection({"music", "art"})
         for result in plan_a_payload["results"]
     )
 

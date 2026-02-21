@@ -10,7 +10,8 @@ from flask import current_app
 
 from backend.db.models import Event, UserProfile
 from backend.extensions import db
-from backend.services.embedding_service import InterestProfile, build_event_embedding, extract_interest_profile
+from backend.services.embedding_service import InterestProfile, deterministic_embedding, extract_interest_profile
+from backend.services.vector_service import get_vector_service
 from backend.services.vector_store import VectorMatch, VectorStore
 
 
@@ -62,6 +63,7 @@ class PlanService:
         user_id: str,
         text: str | None,
         tags: list[str] | None,
+        vibe_weights: dict[str, float] | None = None,
         saved_event_ids: list[int] | None = None,
         ignored_event_ids: list[int] | None = None,
     ) -> dict[str, Any]:
@@ -86,6 +88,12 @@ class PlanService:
         profile.cleaned_text = interest.cleaned_text
         profile.tags = interest.categories
 
+        # Merge vibe_weights: incoming values overwrite existing ones per vibe
+        if vibe_weights is not None:
+            merged_weights = dict(profile.vibe_weights or {})
+            merged_weights.update({k: float(v) for k, v in vibe_weights.items()})
+            profile.vibe_weights = merged_weights
+
         merged_saved = set(profile.saved_event_ids or [])
         merged_ignored = set(profile.ignored_event_ids or [])
 
@@ -97,12 +105,16 @@ class PlanService:
         profile.saved_event_ids = sorted(merged_saved)
         profile.ignored_event_ids = sorted(merged_ignored)
 
-        profile.embedding = self._embed_interest(interest)
+        # Build embedding: prefer vibe_weights when available, fall back to tag-based SHA256
+        profile.embedding = self._build_embedding(profile.vibe_weights, interest)
         db.session.commit()
 
+        vs = get_vector_service()
         return {
             "user_id": profile.user_id,
             "categories": profile.tags,
+            "vibe_weights": profile.vibe_weights or {},
+            "top_vibes": vs.top_vibes(profile.embedding, n=3) if profile.embedding else [],
             "saved_event_ids": profile.saved_event_ids,
             "ignored_event_ids": profile.ignored_event_ids,
         }
@@ -251,29 +263,48 @@ class PlanService:
         )
 
     def _resolve_user_vector(self, profile: UserProfile | None, interest: InterestProfile) -> list[float]:
-        if profile and profile.embedding and interest.cleaned_text == (profile.cleaned_text or "") and interest.categories == (
-            profile.tags or []
+        """Return the user's current embedding, recomputing only when the profile has changed."""
+        # If the profile has vibe_weights, those are always authoritative
+        if profile and profile.vibe_weights and profile.embedding:
+            return list(profile.embedding)
+
+        # Legacy path: interest text / categories haven't changed → reuse cached embedding
+        if (
+            profile
+            and profile.embedding
+            and interest.cleaned_text == (profile.cleaned_text or "")
+            and interest.categories == (profile.tags or [])
         ):
             return list(profile.embedding)
 
-        vector = self._embed_interest(interest)
+        vector = self._build_embedding(profile.vibe_weights if profile else None, interest)
         if profile:
             profile.embedding = vector
         return vector
 
-    def _embed_interest(self, interest: InterestProfile) -> list[float]:
-        """Generate embedding for user interest using Gemini API"""
-        dim = int(current_app.config["EMBEDDING_DIM"])
-        api_key = current_app.config.get("GEMINI_API_KEY")
-        embedding_model = current_app.config.get("GEMINI_EMBEDDING_MODEL", "text-embedding-004")
+    def _build_embedding(
+        self,
+        vibe_weights: dict[str, float] | None,
+        interest: InterestProfile,
+    ) -> list[float]:
+        """
+        Build the user's preference vector.
 
-        # Use categories for embedding (user interests are categorized)
-        return build_event_embedding(
-            categories=interest.categories,
-            api_key=api_key,
-            embedding_model=embedding_model,
-            dim=dim
-        )
+        Priority:
+          1. vibe_weights (set via /user/interests) → 11-dim VectorService
+          2. Gemini text embedding of interest categories (uses EMBEDDING_DIM)
+          3. Deterministic SHA256 fallback (no API key available)
+        """
+        if vibe_weights:
+            return get_vector_service().user_vector(vibe_weights)
+
+        # Fallback for users who haven't set vibe_weights: produce a consistent
+        # 11-dim hash vector so it lives in the same space as event vibe vectors.
+        # Gemini text embeddings cannot be used here because an arbitrary 11-dim
+        # Gemini output is not aligned to the vibe dimension axes.
+        dim = int(current_app.config["EMBEDDING_DIM"])
+        text = f"{interest.cleaned_text}\n{' '.join(interest.categories)}"
+        return deterministic_embedding(text, dim)
 
     def _post_filter(
         self,
@@ -381,9 +412,15 @@ class PlanService:
         now_utc: datetime,
     ) -> list[str]:
         reasons: list[str] = []
-        overlap = sorted(set(user_tags).intersection(set(event.categories or [])))
-        if overlap:
-            reasons.append(f"matches categories: {', '.join(overlap[:3])}")
+
+        # Prefer vibe-level explanation when the event has been categorised
+        if event.vibes:
+            reasons.append(f"vibe match: {', '.join(event.vibes[:3])}")
+        else:
+            # Legacy: tag/category overlap
+            overlap = sorted(set(user_tags).intersection(set(event.categories or [])))
+            if overlap:
+                reasons.append(f"matches categories: {', '.join(overlap[:3])}")
 
         event_start = _parse_start_local(event.start_local)
         if event_start <= now_utc + timedelta(hours=float(current_app.config["SOON_BOOST_HOURS"])):
@@ -411,6 +448,8 @@ def serialize_event(event: Event) -> dict[str, Any]:
         "lat": event.lat,
         "lng": event.lng,
         "categories": event.categories or [],
+        "vibes": event.vibes or [],
+        "parent_category": event.parent_category,
     }
 
 

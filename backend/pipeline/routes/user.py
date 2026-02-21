@@ -17,14 +17,19 @@ def user_interests() -> tuple:
 
     text = payload.get("text")
     tags = payload.get("tags") or []
+    vibe_weights = payload.get("vibe_weights")  # e.g. {"Nightlife": 0.9, "Food & Drink": 0.4}
     saved_event_ids = payload.get("saved_event_ids") or []
     ignored_event_ids = payload.get("ignored_event_ids") or []
+
+    if vibe_weights is not None and not isinstance(vibe_weights, dict):
+        raise ValueError("'vibe_weights' must be a JSON object mapping vibe names to numeric weights")
 
     service = get_plan_service()
     profile = service.update_user_profile(
         user_id=user_id,
         text=text,
         tags=tags,
+        vibe_weights=vibe_weights,
         saved_event_ids=saved_event_ids,
         ignored_event_ids=ignored_event_ids,
     )
