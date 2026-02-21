@@ -292,22 +292,20 @@
     <!-- USER INTERESTS -->
     <div id="panel-interests" class="panel">
       <h2>POST /user/interests</h2>
-      <p class="desc">Set or update a user's vibe preferences. Vibes are the 11-dimensional preference space.</p>
+      <p class="desc">Set or update a user's vibe preferences for fuzzy search mode. This endpoint ONLY updates vibes, not text-based preferences.</p>
       <div class="hint">
-        <strong>Vibes:</strong>
+        <strong>Available Vibes:</strong>
         <code>Active &amp; Outdoors</code> <code>Chill &amp; Study</code> <code>Culture</code>
         <code>Food &amp; Drink</code> <code>Fun &amp; Games</code> <code>Health</code>
         <code>Nightlife</code> <code>Professional</code> <code>Shopping</code>
         <code>Social</code> <code>Travel</code>
+        <br><br>
+        <strong>Note:</strong> For text-based category search, use the <code>specific</code> mode in /plan or /recommend endpoints.
       </div>
-      <div class="form-grid">
+      <div class="form-grid wide">
         <div class="field">
           <label>user_id</label>
           <input id="int-user" value="u1" />
-        </div>
-        <div class="field">
-          <label>text (optional — for Gemini categorisation)</label>
-          <input id="int-text" placeholder="e.g. I love rooftop bars and live music" />
         </div>
       </div>
       <div class="form-grid wide">
@@ -329,26 +327,39 @@
     <!-- PLAN -->
     <div id="panel-plan" class="panel">
       <h2>POST /plan</h2>
-      <p class="desc">Get a ranked list of personalised upcoming events for a user.</p>
+      <p class="desc">Get a ranked list of personalised upcoming events using fuzzy or specific search.</p>
+      <div class="hint">
+        <strong>Fuzzy mode:</strong> Uses your stored vibe preferences (11-dim vibe vector) for serendipitous recommendations.<br>
+        <strong>Specific mode:</strong> Uses text input to extract categories and find precise semantic matches (64-dim category embedding).
+      </div>
       <div class="form-grid three">
         <div class="field">
           <label>user_id</label>
           <input id="plan-user" value="u1" />
         </div>
         <div class="field">
+          <label>mode (required)</label>
+          <select id="plan-mode">
+            <option value="fuzzy">fuzzy</option>
+            <option value="specific">specific</option>
+          </select>
+        </div>
+        <div class="field">
           <label>k (max results)</label>
           <input id="plan-k" type="number" value="5" />
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>text (required for specific mode)</label>
+          <input id="plan-text" placeholder="e.g. outdoor adventure, live music, art galleries" />
         </div>
         <div class="field">
           <label>days_ahead</label>
           <input id="plan-days" type="number" value="3650" />
         </div>
       </div>
-      <div class="form-grid">
-        <div class="field">
-          <label>text (optional interest override)</label>
-          <input id="plan-text" placeholder="e.g. outdoor adventure" />
-        </div>
+      <div class="form-grid wide">
         <div class="field">
           <label>exclude_event_ids (comma-separated)</label>
           <input id="plan-exclude" placeholder="1,2,3" />
@@ -367,15 +378,36 @@
     <!-- RECOMMEND -->
     <div id="panel-recommend" class="panel">
       <h2>POST /recommend</h2>
-      <p class="desc">The "I'm Bored" button — returns exactly one best-match event for a user.</p>
-      <div class="form-grid">
+      <p class="desc">The "I'm Bored" button — returns exactly one best-match event using fuzzy or specific search.</p>
+      <div class="hint">
+        <strong>Fuzzy mode:</strong> Uses your stored vibe preferences for serendipitous recommendations.<br>
+        <strong>Specific mode:</strong> Uses text input to find events matching specific categories/interests.
+      </div>
+      <div class="form-grid three">
         <div class="field">
           <label>user_id</label>
           <input id="rec-user" value="u1" />
         </div>
         <div class="field">
+          <label>mode (required)</label>
+          <select id="rec-mode">
+            <option value="fuzzy">fuzzy</option>
+            <option value="specific">specific</option>
+          </select>
+        </div>
+        <div class="field">
           <label>radius_km (leave blank for no geo filter)</label>
           <input id="rec-radius" type="number" placeholder="50" />
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>text (required for specific mode)</label>
+          <input id="rec-text" placeholder="e.g. jazz concerts, sushi restaurants" />
+        </div>
+        <div class="field">
+          <label>exclude_event_ids (comma-separated)</label>
+          <input id="rec-exclude" placeholder="1,2" />
         </div>
       </div>
       <div class="form-grid three">
@@ -386,10 +418,6 @@
         <div class="field">
           <label>lng (optional)</label>
           <input id="rec-lng" placeholder="-84.388" />
-        </div>
-        <div class="field">
-          <label>exclude_event_ids (comma-separated)</label>
-          <input id="rec-exclude" placeholder="1,2" />
         </div>
       </div>
       <button class="btn" onclick="submitRecommend()">Send Request</button>
@@ -581,15 +609,15 @@
       catch { alert('vibe_weights is not valid JSON.\nExample: {"Nightlife": 0.9, "Food & Drink": 0.5}'); return; }
     }
     const body = { user_id: document.getElementById('int-user').value.trim() };
-    const text = document.getElementById('int-text').value.trim();
-    if (text) body.text = text;
     if (vibes) body.vibe_weights = vibes;
     call('interests', 'POST', '/user/interests', body);
   }
 
   function submitPlan() {
+    const mode = document.getElementById('plan-mode').value;
     const body = {
       user_id: document.getElementById('plan-user').value.trim(),
+      mode: mode,
       k: parseInt(document.getElementById('plan-k').value) || 5,
       days_ahead: parseInt(document.getElementById('plan-days').value) || 3650,
     };
@@ -601,11 +629,17 @@
   }
 
   function submitRecommend() {
-    const body = { user_id: document.getElementById('rec-user').value.trim() };
+    const mode = document.getElementById('rec-mode').value;
+    const body = {
+      user_id: document.getElementById('rec-user').value.trim(),
+      mode: mode
+    };
+    const text = document.getElementById('rec-text').value.trim();
     const lat = document.getElementById('rec-lat').value.trim();
     const lng = document.getElementById('rec-lng').value.trim();
     const radius = document.getElementById('rec-radius').value.trim();
     const excl = document.getElementById('rec-exclude').value.trim();
+    if (text) body.text = text;
     if (lat && lng) { body.lat = parseFloat(lat); body.lng = parseFloat(lng); }
     if (radius)  body.radius_km = parseFloat(radius);
     if (excl)    body.exclude_event_ids = parseIds(excl);
