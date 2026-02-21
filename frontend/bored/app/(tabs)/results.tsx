@@ -2,74 +2,66 @@ import React from 'react';
 import { StyleSheet, View, Text, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Fonts } from '@/constants/theme';
-
-const RESULTS = [
-  {
-    id: '1',
-    title: 'Jazz Night at The Blue Note',
-    category: 'Music',
-    distance: '2.3 mi',
-    time: 'Tonight, 8 PM',
-    description: 'Live jazz trio performing classic standards and modern improvisation.',
-  },
-  {
-    id: '2',
-    title: 'Sunset Hike at Piedmont Park',
-    category: 'Outdoors',
-    distance: '4.1 mi',
-    time: 'Tomorrow, 5 PM',
-    description: 'Guided sunset hike with amazing city skyline views.',
-  },
-  {
-    id: '3',
-    title: 'Pottery Workshop',
-    category: 'Art',
-    distance: '1.8 mi',
-    time: 'Sat, 11 AM',
-    description: 'Hands-on wheel throwing class for all skill levels. Materials included.',
-  },
-  {
-    id: '4',
-    title: 'Food Truck Festival',
-    category: 'Food',
-    distance: '3.5 mi',
-    time: 'This Weekend',
-    description: '20+ local food trucks with live music and lawn games.',
-  },
-  {
-    id: '5',
-    title: 'Morning Yoga in the Park',
-    category: 'Fitness',
-    distance: '0.8 mi',
-    time: 'Daily, 7 AM',
-    description: 'Free community yoga session. Bring your own mat.',
-  },
-];
+import { useResults } from '@/contexts/results-context';
 
 export default function ResultsScreen() {
   const insets = useSafeAreaInsets();
+  const { results } = useResults();
+
+  const formatTime = (isoString: string) => {
+    try {
+      const date = new Date(isoString);
+      return date.toLocaleDateString('en-US', {
+        weekday: 'short',
+        month: 'short',
+        day: 'numeric',
+        hour: 'numeric',
+        minute: '2-digit',
+      });
+    } catch {
+      return isoString;
+    }
+  };
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
       <View style={styles.resultsHeader}>
         <Text style={styles.resultsTitle}>Here's what we found</Text>
+        <Text style={styles.resultsSubtitle}>
+          {results.length > 0
+            ? `${results.length} result${results.length !== 1 ? 's' : ''}`
+            : 'No results yet — hit "I\'m Bored" to search!'}
+        </Text>
       </View>
       <ScrollView
         style={styles.resultsList}
         contentContainerStyle={styles.resultsListContent}
         showsVerticalScrollIndicator={false}
       >
-        {RESULTS.map((item) => (
-          <View key={item.id} style={styles.resultCard}>
+        {results.map((item) => (
+          <View key={item.event_id} style={styles.resultCard}>
             <View style={styles.resultCardHeader}>
               <View style={styles.resultCategoryBadge}>
-                <Text style={styles.resultCategoryText}>{item.category}</Text>
+                <Text style={styles.resultCategoryText}>
+                  {item.event.parent_category || item.event.categories[0] || 'Event'}
+                </Text>
               </View>
-              <Text style={styles.resultDistance}>{item.distance}</Text>
+              <Text style={styles.resultScore}>
+                {Math.round(item.score * 100)}% match
+              </Text>
             </View>
-            <Text style={styles.resultCardTitle}>{item.title}</Text>
-            <Text style={styles.resultCardDescription}>{item.description}</Text>
-            <Text style={styles.resultCardTime}>{item.time}</Text>
+            <Text style={styles.resultCardTitle}>{item.event.title}</Text>
+            {item.event.description ? (
+              <Text style={styles.resultCardDescription} numberOfLines={3}>
+                {item.event.description}
+              </Text>
+            ) : null}
+            <Text style={styles.resultCardTime}>
+              {formatTime(item.event.start_local)}
+            </Text>
+            {item.why ? (
+              <Text style={styles.resultWhy}>{item.why}</Text>
+            ) : null}
           </View>
         ))}
       </ScrollView>
@@ -93,6 +85,13 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.rounded,
     color: '#2D2D2D',
     letterSpacing: -0.5,
+  },
+  resultsSubtitle: {
+    fontSize: 14,
+    fontWeight: '500',
+    fontFamily: Fonts.rounded,
+    color: '#999',
+    marginTop: 4,
   },
   resultsList: {
     flex: 1,
@@ -132,11 +131,11 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
-  resultDistance: {
+  resultScore: {
     fontSize: 13,
-    fontWeight: '500',
+    fontWeight: '600',
     fontFamily: Fonts.rounded,
-    color: '#999',
+    color: '#4CAF50',
   },
   resultCardTitle: {
     fontSize: 18,
@@ -157,5 +156,12 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     fontFamily: Fonts.rounded,
     color: '#AAA',
+  },
+  resultWhy: {
+    fontSize: 13,
+    fontFamily: Fonts.sans,
+    fontStyle: 'italic',
+    color: '#888',
+    marginTop: 6,
   },
 });

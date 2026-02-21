@@ -28,7 +28,9 @@ import Animated, {
 } from 'react-native-reanimated';
 import Svg, { Rect } from 'react-native-svg';
 import { Fonts } from '@/constants/theme';
+import { Config } from '@/constants/config';
 import { useTabBar } from '@/contexts/tab-bar-context';
+import { useResults } from '@/contexts/results-context';
 
 const AnimatedRect = Animated.createAnimatedComponent(Rect);
 
@@ -50,19 +52,22 @@ export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { setTabBarVisible } = useTabBar();
+  const { setResults } = useResults();
   const [text, setText] = useState('');
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [selectedDistance, setSelectedDistance] = useState('10 mi');
   const [phase, setPhase] = useState<'idle' | 'charging' | 'expanding' | 'loading'>('idle');
 
-  // Button position tracking
+  // Button position & size tracking
   const [buttonCenter, setButtonCenter] = useState({ x: screenWidth / 2, y: screenHeight / 2 });
+  const [buttonSize, setButtonSize] = useState({ width: 0, height: 0 });
   const buttonRef = useRef<View>(null);
 
   // Animation values
   const expandProgress = useSharedValue(0);
   const loadingOpacity = useSharedValue(0);
   const chargeProgress = useSharedValue(0); // 0 → 1 over 2s
+  const idleGlow = useSharedValue(0);
 
   // Haptic refs
   const chargeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -106,6 +111,48 @@ export default function HomeScreen() {
     hapticIntervalRef.current = setTimeout(tick, 300);
   }, []);
 
+  const submitAndFetchResults = useCallback(async () => {
+    try {
+      // 1. Update user interests vector
+      const interestsRes = await fetch(`${Config.API_BASE}/user/interests`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          user_id: Config.USER_ID,
+          text: text || undefined,
+          tags: selectedTags.length > 0 ? selectedTags : undefined,
+        }),
+      });
+      if (!interestsRes.ok) {
+        console.error('Interests API error:', interestsRes.status, await interestsRes.text());
+      }
+
+      // 2. Query for plan/results
+      const planRes = await fetch(`${Config.API_BASE}/plan`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          user_id: Config.USER_ID,
+          k: 5,
+          days_ahead: 30,
+          text: text || undefined,
+          tags: selectedTags.length > 0 ? selectedTags : undefined,
+        }),
+      });
+      if (!planRes.ok) {
+        console.error('Plan API error:', planRes.status, await planRes.text());
+        setResults([]);
+        return;
+      }
+      const planData = await planRes.json();
+      console.log('Plan results count:', planData.results?.length ?? 0);
+      setResults(planData.results || []);
+    } catch (err) {
+      console.error('API error:', err);
+      setResults([]);
+    }
+  }, [text, selectedTags, setResults]);
+
   const showLoading = useCallback(() => {
     setPhase('loading');
     loadingOpacity.value = withTiming(1, { duration: 300 });
@@ -118,7 +165,7 @@ export default function HomeScreen() {
         setTabBarVisible(true);
         router.navigate('/(tabs)/results');
       }, 300);
-    }, 5000);
+    }, 3000);
   }, [router]);
 
   const triggerExpand = useCallback(() => {
@@ -126,10 +173,12 @@ export default function HomeScreen() {
     Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
     setTabBarVisible(false);
     setPhase('expanding');
+    // Fire API calls immediately while expand animation plays
+    submitAndFetchResults();
     expandProgress.value = withTiming(1, { duration: 600, easing: Easing.out(Easing.cubic) }, () => {
       runOnJS(showLoading)();
     });
-  }, [showLoading, setTabBarVisible]);
+  }, [showLoading, setTabBarVisible, submitAndFetchResults]);
 
   const handlePressIn = useCallback(() => {
     if (phaseRef.current !== 'idle') return;
@@ -159,6 +208,17 @@ export default function HomeScreen() {
     setPhase('idle');
   }, [stopHaptics]);
 
+  // Ambient idle glow pulse
+  useEffect(() => {
+    idleGlow.value = withRepeat(
+      withSequence(
+        withTiming(1, { duration: 1800, easing: Easing.inOut(Easing.ease) }),
+        withTiming(0, { duration: 1800, easing: Easing.inOut(Easing.ease) })
+      ),
+      -1
+    );
+  }, []);
+
   // Cleanup on unmount
   useEffect(() => {
     return () => {
@@ -180,10 +240,15 @@ export default function HomeScreen() {
     opacity: loadingOpacity.value,
   }));
 
-  // Charge glow on the button
+  // Charge glow + ambient idle glow on the button
   const chargeGlowStyle = useAnimatedStyle(() => {
-    const glowRadius = interpolate(chargeProgress.value, [0, 1], [12, 24]);
-    const glowOpacity = interpolate(chargeProgress.value, [0, 1], [0.1, 0.3]);
+    const isCharging = chargeProgress.value > 0.01;
+    const glowRadius = isCharging
+      ? interpolate(chargeProgress.value, [0, 1], [14, 28])
+      : interpolate(idleGlow.value, [0, 1], [10, 20]);
+    const glowOpacity = isCharging
+      ? interpolate(chargeProgress.value, [0, 1], [0.12, 0.35])
+      : interpolate(idleGlow.value, [0, 1], [0.06, 0.16]);
     return {
       shadowRadius: glowRadius,
       shadowOpacity: glowOpacity,
@@ -270,24 +335,23 @@ export default function HomeScreen() {
               </View>
             </View>
           </View>
-
-          {/* Thought bubble trail (circles going smaller) */}
-          <View style={styles.bubbleTrail}>
-            <View style={[styles.trailCircle, styles.trailCircle1]} />
-            <View style={[styles.trailCircle, styles.trailCircle2]} />
-            <View style={[styles.trailCircle, styles.trailCircle3]} />
-          </View>
         </View>
 
         {/* I'm Bored Button */}
         <View ref={buttonRef} style={styles.boredButtonWrapper} onLayout={measureButton}>
-          <CircularProgressRing chargeProgress={chargeProgress} />
+          <CircularProgressRing chargeProgress={chargeProgress} buttonWidth={buttonSize.width} buttonHeight={buttonSize.height} />
           <Pressable
             onPressIn={handlePressIn}
             onPressOut={handlePressOut}
             disabled={phase !== 'idle' && phase !== 'charging'}
           >
-            <Animated.View style={[styles.boredButton, chargeGlowStyle]}>
+            <Animated.View
+              style={[styles.boredButton, chargeGlowStyle]}
+              onLayout={(e) => {
+                const { width, height } = e.nativeEvent.layout;
+                setButtonSize({ width, height });
+              }}
+            >
               <Text style={styles.boredButtonText}>I'm Bored</Text>
             </Animated.View>
           </Pressable>
@@ -364,15 +428,21 @@ function LoadingDots() {
   );
 }
 
-function CircularProgressRing({ chargeProgress }: { chargeProgress: SharedValue<number> }) {
-  // Match the button: paddingH 40, paddingV 18, fontSize 22 (~28px height)
-  // Button approx inner: text width ~130 + 80 padding = ~210w, 28 + 36 = ~64h
-  const GAP = 6; // gap between button edge and ring
-  const BTN_WIDTH = 210;
-  const BTN_HEIGHT = 64;
+function CircularProgressRing({ chargeProgress, buttonWidth, buttonHeight }: {
+  chargeProgress: SharedValue<number>;
+  buttonWidth: number;
+  buttonHeight: number;
+}) {
+  // Avoid conditional return null — React 19 + Reanimated triggers
+  // "Expected static flag was missing" when the component tree changes shape.
+  const ready = buttonWidth > 0 && buttonHeight > 0;
+  const safeWidth = ready ? buttonWidth : 100;
+  const safeHeight = ready ? buttonHeight : 44;
+
+  const GAP = 4; // small gap between button edge and ring
   const BTN_RADIUS = 30;
-  const RING_WIDTH = BTN_WIDTH + GAP * 2;
-  const RING_HEIGHT = BTN_HEIGHT + GAP * 2;
+  const RING_WIDTH = safeWidth + GAP * 2;
+  const RING_HEIGHT = safeHeight + GAP * 2;
   const RING_RADIUS = BTN_RADIUS + GAP;
   const STROKE_WIDTH = 3;
   // Perimeter of rounded rect: 2*(w-2r) + 2*(h-2r) + 2*π*r
@@ -386,24 +456,27 @@ function CircularProgressRing({ chargeProgress }: { chargeProgress: SharedValue<
   }));
 
   const opacityStyle = useAnimatedStyle(() => ({
-    opacity: interpolate(chargeProgress.value, [0, 0.02, 1], [0, 1, 1]),
+    opacity: ready
+      ? interpolate(chargeProgress.value, [0, 0.02, 1], [0, 1, 1])
+      : 0,
   }));
 
   const halfStroke = STROKE_WIDTH / 2;
+  const svgW = RING_WIDTH + STROKE_WIDTH;
+  const svgH = RING_HEIGHT + STROKE_WIDTH;
 
   return (
     <Animated.View
       style={[
         {
           position: 'absolute',
-          width: RING_WIDTH + STROKE_WIDTH,
-          height: RING_HEIGHT + STROKE_WIDTH,
-          alignSelf: 'center',
+          width: svgW,
+          height: svgH,
         },
         opacityStyle,
       ]}
     >
-      <Svg width={RING_WIDTH + STROKE_WIDTH} height={RING_HEIGHT + STROKE_WIDTH}>
+      <Svg width={svgW} height={svgH}>
         {/* Background track */}
         <Rect
           x={halfStroke}
@@ -558,37 +631,6 @@ const styles = StyleSheet.create({
   },
   distanceTextSelected: {
     color: '#FFF',
-  },
-  bubbleTrail: {
-    alignItems: 'center',
-    marginTop: -4,
-    marginBottom: 8,
-  },
-  trailCircle: {
-    backgroundColor: '#FFFFFF',
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.06,
-    shadowRadius: 4,
-    elevation: 2,
-  },
-  trailCircle1: {
-    width: 28,
-    height: 28,
-    borderRadius: 14,
-    marginTop: 8,
-  },
-  trailCircle2: {
-    width: 18,
-    height: 18,
-    borderRadius: 9,
-    marginTop: 6,
-  },
-  trailCircle3: {
-    width: 10,
-    height: 10,
-    borderRadius: 5,
-    marginTop: 5,
   },
   boredButtonWrapper: {
     alignSelf: 'center',
