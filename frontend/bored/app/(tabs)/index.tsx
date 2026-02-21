@@ -337,6 +337,14 @@ export default function HomeScreen() {
           </View>
         </View>
 
+        {/* Thought-bubble tail */}
+        <View style={styles.bubbleThoughtTail} pointerEvents="none">
+          <View style={[styles.bubbleThoughtDot, styles.bubbleThoughtDotLarge]} />
+          <View style={[styles.bubbleThoughtDot, styles.bubbleThoughtDotMedium]} />
+          <View style={[styles.bubbleThoughtDot, styles.bubbleThoughtDotSmall]} />
+          <View style={[styles.bubbleThoughtDot, styles.bubbleThoughtDotTiny]} />
+        </View>
+
         {/* I'm Bored Button */}
         <View ref={buttonRef} style={styles.boredButtonWrapper} onLayout={measureButton}>
           <CircularProgressRing chargeProgress={chargeProgress} buttonWidth={buttonSize.width} buttonHeight={buttonSize.height} />
@@ -548,6 +556,47 @@ const styles = StyleSheet.create({
     shadowRadius: 12,
     elevation: 4,
   },
+  bubbleThoughtTail: {
+    alignSelf: 'center',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    width: 40,
+    height: 88,
+    marginTop: 15,
+    marginBottom: 0,
+    zIndex: 2,
+  },
+  bubbleThoughtDot: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1.5,
+    borderColor: '#E8E0D7',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.05,
+    shadowRadius: 8,
+    elevation: 2,
+    marginBottom: 10,
+  },
+  bubbleThoughtDotLarge: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+  },
+  bubbleThoughtDotMedium: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+  },
+  bubbleThoughtDotSmall: {
+    width: 20,
+    height: 20,
+    borderRadius: 10,
+  },
+  bubbleThoughtDotTiny: {
+    width: 14,
+    height: 14,
+    borderRadius: 7,
+  },
   inputSection: {
     marginBottom: 20,
   },
@@ -634,11 +683,11 @@ const styles = StyleSheet.create({
   },
   boredButtonWrapper: {
     alignSelf: 'center',
-    marginTop: 16,
+    marginTop: 0,
     alignItems: 'center',
     justifyContent: 'center',
     width: 240,
-    height: 240,
+    height: 170,
   },
   boredButton: {
     backgroundColor: '#FFFFFF',
