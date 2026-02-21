@@ -53,11 +53,12 @@ def from_env() -> dict[str, Any]:
         "QDRANT_URL": os.getenv("QDRANT_URL", "http://qdrant:6333"),
         "QDRANT_API_KEY": os.getenv("QDRANT_API_KEY"),
         "QDRANT_COLLECTION": os.getenv("QDRANT_COLLECTION", "events"),
-        "EMBEDDING_DIM": _int_env("EMBEDDING_DIM", 11),
+        "VIBE_DIM": _int_env("VIBE_DIM", 11),  # Vibe vector dimension (fuzzy search)
+        "CATEGORY_DIM": _int_env("CATEGORY_DIM", 64),  # Category embedding dimension (specific search)
         "EMBEDDING_BATCH_SIZE": _int_env("EMBEDDING_BATCH_SIZE", 100),
-        "ENABLE_GEMINI": _bool_env("ENABLE_GEMINI", False),
+        "ENABLE_GEMINI": _bool_env("ENABLE_GEMINI", True),
         "GEMINI_MODEL": os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
-        "GEMINI_EMBEDDING_MODEL": os.getenv("GEMINI_EMBEDDING_MODEL", "gemini-embedding-001"),
+        "GEMINI_CATEGORY_EMBEDDING_MODEL": os.getenv("GEMINI_CATEGORY_EMBEDDING_MODEL", "gemini-embedding-001"),
         "GEMINI_API_KEY": os.getenv("GEMINI_API_KEY"),
         "DEFAULT_CANDIDATE_K": _int_env("DEFAULT_CANDIDATE_K", 100),
         "DEFAULT_PLAN_K": _int_env("DEFAULT_PLAN_K", 10),
