@@ -47,11 +47,15 @@ python build_index.py --upcoming-only
 
 ### `GET /health`
 
+if the service is up and running, should return 200 OK 
+
 ```bash
 curl http://localhost:8000/health
 ```
 
 ### `POST /admin/ingest`
+
+ingest sample json file. This data is alreayd formatted in a certain way.
 
 ```bash
 curl -X POST http://localhost:8000/admin/ingest \
@@ -80,6 +84,12 @@ curl -X POST http://localhost:8000/plan \
 ```
 
 ### `POST /feedback`
+
+stores user feedback on recommended events for future ranking improvements. Feedback can be "like", "save" , or "ignore".
+
+save/like r just for the user's information at the moment
+
+like 
 
 ```bash
 curl -X POST http://localhost:8000/feedback \
