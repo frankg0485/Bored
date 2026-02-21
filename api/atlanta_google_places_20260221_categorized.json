@@ -1,0 +1,2161 @@
+{
+  "metadata": {
+    "total_events": 86,
+    "source_file": "atlanta_google_places_20260221.json",
+    "fields": [
+      "title",
+      "description",
+      "start_local",
+      "end_local",
+      "location",
+      "geo",
+      "vibes",
+      "parent_category"
+    ],
+    "categorization_model": "gemini-2.5-flash",
+    "taxonomy": "categories_v3.csv"
+  },
+  "events": [
+    {
+      "title": "World of Coca-Cola",
+      "description": "Memorabilia, films & exhibits (some interactive) about soft drink that debuted in Atlanta in 1886.",
+      "start_local": "2026-02-21T16:13:39.112622",
+      "end_local": "2026-02-21T18:00:00",
+      "location": [
+        33.7625564,
+        -84.39243599999999
+      ],
+      "categories": [
+        "museum",
+        "tourist_attraction",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Culture",
+        "Fun & Games"
+      ],
+      "parent_category": "Arts and Entertainment"
+    },
+    {
+      "title": "Atlanta Botanical Garden",
+      "description": "30-acre garden with a conservatory & fountains playing host to concerts, cocktail parties & more.",
+      "start_local": "2026-02-21T16:13:39.112688",
+      "end_local": "2026-02-21T17:00:00",
+      "location": [
+        33.7899568,
+        -84.37259879999999
+      ],
+      "categories": [
+        "botanical_garden",
+        "tourist_attraction",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Active & Outdoors",
+        "Culture",
+        "Social"
+      ],
+      "parent_category": "Landmarks and Outdoors"
+    },
+    {
+      "title": "Piedmont Park",
+      "description": "Sprawling park featuring jogging paths, basketball courts, dog parks, a farmers' market & more.",
+      "start_local": "2026-02-21T16:13:39.112703",
+      "end_local": "2026-02-21T23:00:00",
+      "location": [
+        33.7879265,
+        -84.37216819999999
+      ],
+      "categories": [
+        "park",
+        "tourist_attraction",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Active & Outdoors",
+        "Fun & Games",
+        "Social",
+        "Shopping"
+      ],
+      "parent_category": "Landmarks and Outdoors"
+    },
+    {
+      "title": "Zoo Atlanta",
+      "description": "",
+      "start_local": "2026-02-21T10:00:00",
+      "end_local": "2026-02-21T15:30:00",
+      "location": [
+        33.732596,
+        -84.37145799999999
+      ],
+      "categories": [
+        "zoo",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Culture",
+        "Active & Outdoors",
+        "Fun & Games"
+      ],
+      "parent_category": "Arts and Entertainment"
+    },
+    {
+      "title": "High Museum of Art",
+      "description": "Museum known for its diverse art collection & modern architecture by Richard Meier & Renzo Piano.",
+      "start_local": "2026-02-21T16:13:39.112749",
+      "end_local": "2026-02-21T17:00:00",
+      "location": [
+        33.7900632,
+        -84.38555199999999
+      ],
+      "categories": [
+        "art_museum",
+        "sculpture",
+        "tourist_attraction",
+        "museum",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Culture"
+      ],
+      "parent_category": "Arts and Entertainment"
+    },
+    {
+      "title": "Fernbank Museum | 3D Theater | Forest",
+      "description": "Natural sciences museum with a 3-story, sky-lit Great Hall & skeletons of dinosaurs.",
+      "start_local": "2026-02-21T16:13:39.112765",
+      "end_local": "2026-02-21T17:00:00",
+      "location": [
+        33.7739247,
+        -84.32799849999999
+      ],
+      "categories": [
+        "nature_preserve",
+        "park",
+        "museum",
+        "movie_theater",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Culture",
+        "Fun & Games"
+      ],
+      "parent_category": "Arts and Entertainment"
+    },
+    {
+      "title": "Martin Luther King, Jr. National Historical Park",
+      "description": "National Park encompassing King's birth home, Ebenezer Baptist Church & his final resting place.",
+      "start_local": "2026-02-21T16:13:39.112777",
+      "end_local": "2026-02-21T17:00:00",
+      "location": [
+        33.756673899999996,
+        -84.3731798
+      ],
+      "categories": [
+        "history_museum",
+        "tourist_attraction",
+        "national_park",
+        "park",
+        "museum",
+        "historical_landmark",
+        "historical_place",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Culture",
+        "Travel"
+      ],
+      "parent_category": "Community and Government"
+    },
+    {
+      "title": "Museum of Illusions",
+      "description": "",
+      "start_local": "2026-02-21T16:13:39.112790",
+      "end_local": "2026-02-21T23:00:00",
+      "location": [
+        33.7931241,
+        -84.3973305
+      ],
+      "categories": [
+        "museum",
+        "tourist_attraction",
+        "art_museum",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Fun & Games",
+        "Culture"
+      ],
+      "parent_category": "Arts and Entertainment"
+    },
+    {
+      "title": "SkyView Atlanta",
+      "description": "20-story Ferris wheel in Centennial Park providing scenic views from climate-controlled gondolas.",
+      "start_local": "2026-02-21T16:13:39.112802",
+      "end_local": "2026-02-21T23:00:00",
+      "location": [
+        33.7589378,
+        -84.3916921
+      ],
+      "categories": [
+        "ferris_wheel",
+        "tourist_attraction",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Fun & Games",
+        "Active & Outdoors"
+      ],
+      "parent_category": "Arts and Entertainment"
+    },
+    {
+      "title": "Underground Atlanta",
+      "description": "This historic area is now a shopping & entertainment center with eateries, events & tours.",
+      "start_local": "2026-02-21T18:00:00",
+      "end_local": "2026-02-22T02:00:00",
+      "location": [
+        33.7525477,
+        -84.3901514
+      ],
+      "categories": [
+        "tourist_attraction",
+        "historical_landmark",
+        "historical_place",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Shopping",
+        "Food & Drink",
+        "Culture",
+        "Social"
+      ],
+      "parent_category": "Retail"
+    },
+    {
+      "title": "Children's Museum of Atlanta",
+      "description": "Recommended for kids age 2-8, this hands-on museum features an indoor playground, sand table & more.",
+      "start_local": "2026-02-21T16:13:39.112836",
+      "end_local": "2026-02-21T16:30:00",
+      "location": [
+        33.7625707,
+        -84.39173269999999
+      ],
+      "categories": [
+        "tourist_attraction",
+        "museum",
+        "non_profit_organization",
+        "association_or_organization",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Fun & Games",
+        "Culture"
+      ],
+      "parent_category": "Arts and Entertainment"
+    },
+    {
+      "title": "Al-Farooq Mosque",
+      "description": "",
+      "start_local": "2026-02-21T16:13:39.112849",
+      "end_local": "2026-02-21T20:00:00",
+      "location": [
+        33.7858296,
+        -84.40155659999999
+      ],
+      "categories": [
+        "mosque",
+        "tourist_attraction",
+        "place_of_worship",
+        "association_or_organization",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Culture"
+      ],
+      "parent_category": "Community and Government"
+    },
+    {
+      "title": "College Football Hall of Fame",
+      "description": "Sleek modern museum offers exhibits on famous college football players & an indoor field for events.",
+      "start_local": "2026-02-21T16:13:39.112863",
+      "end_local": "2026-02-21T17:00:00",
+      "location": [
+        33.760276,
+        -84.39537330000002
+      ],
+      "categories": [
+        "museum",
+        "tourist_attraction",
+        "amusement_center",
+        "sports_complex",
+        "sports_activity_location",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Culture",
+        "Fun & Games"
+      ],
+      "parent_category": "Arts and Entertainment"
+    },
+    {
+      "title": "Jimmy Carter Presidential Library and Museum",
+      "description": "Housing documents of the 39th president, this museum also features a replica of the Oval Office.",
+      "start_local": "2026-02-21T16:13:39.112875",
+      "end_local": "2026-02-21T16:30:00",
+      "location": [
+        33.7663441,
+        -84.35625879999999
+      ],
+      "categories": [
+        "museum",
+        "tourist_attraction",
+        "government_office",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Culture",
+        "Professional"
+      ],
+      "parent_category": "Community and Government"
+    },
+    {
+      "title": "Center For Puppetry Arts",
+      "description": "Long-standing puppetry museum with a variety of exhibits, performances, workshops & classes.",
+      "start_local": "2026-02-21T16:13:39.112887",
+      "end_local": "2026-02-21T17:00:00",
+      "location": [
+        33.792874999999995,
+        -84.38985989999999
+      ],
+      "categories": [
+        "tourist_attraction",
+        "performing_arts_theater",
+        "museum",
+        "event_venue",
+        "non_profit_organization",
+        "association_or_organization",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Culture",
+        "Fun & Games"
+      ],
+      "parent_category": "Arts and Entertainment"
+    },
+    {
+      "title": "Cascade Springs Nature Preserve",
+      "description": "Forested 120-acre nature preserve with a trail, waterfall, streams, parking lot & picnic tables.",
+      "start_local": "2026-02-21T16:13:39.112900",
+      "end_local": "2026-02-21T23:00:00",
+      "location": [
+        33.719508999999995,
+        -84.4812907
+      ],
+      "categories": [
+        "nature_preserve",
+        "tourist_attraction",
+        "park",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Active & Outdoors",
+        "Chill & Study",
+        "Travel"
+      ],
+      "parent_category": "Landmarks and Outdoors"
+    },
+    {
+      "title": "Trap Music Museum",
+      "description": "Memorabilia, art & room sets, including a jail cell, tracing hip-hop culture, plus an escape room.",
+      "start_local": "2026-02-21T16:13:39.112915",
+      "end_local": "2026-02-21T20:00:00",
+      "location": [
+        33.7717788,
+        -84.4085049
+      ],
+      "categories": [
+        "museum",
+        "tourist_attraction",
+        "amusement_center",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Culture",
+        "Fun & Games"
+      ],
+      "parent_category": "Arts and Entertainment"
+    },
+    {
+      "title": "Regal Atlantic Station",
+      "description": "Theater complex with multiple screens featuring new release films, plush seating & concession stand.",
+      "start_local": "2026-02-21T16:13:40.254234",
+      "end_local": "2026-02-21T23:30:00",
+      "location": [
+        33.793451700000006,
+        -84.3961211
+      ],
+      "categories": [
+        "movie_theater",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Culture",
+        "Social",
+        "Food & Drink"
+      ],
+      "parent_category": "Arts and Entertainment"
+    },
+    {
+      "title": "Your 3rd Spot",
+      "description": "",
+      "start_local": "2026-02-21T16:13:40.254253",
+      "end_local": "2026-02-22T01:30:00",
+      "location": [
+        33.8036652,
+        -84.4305744
+      ],
+      "categories": [
+        "restaurant",
+        "video_arcade",
+        "bowling_alley",
+        "sports_complex",
+        "bar",
+        "sports_activity_location",
+        "food",
+        "point_of_interest",
+        "service",
+        "establishment"
+      ],
+      "vibes": [
+        "Social",
+        "Fun & Games",
+        "Food & Drink",
+        "Nightlife"
+      ],
+      "parent_category": "Arts and Entertainment"
+    },
+    {
+      "title": "IPIC Theaters",
+      "description": "Upscale cinema chain with plush seating, gourmet light bites & cocktails, plus in-theater service.",
+      "start_local": "2026-02-21T16:13:40.254277",
+      "end_local": "2026-02-21T23:00:00",
+      "location": [
+        33.787803,
+        -84.382131
+      ],
+      "categories": [
+        "movie_theater",
+        "event_venue",
+        "american_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Culture",
+        "Food & Drink",
+        "Social",
+        "Nightlife"
+      ],
+      "parent_category": "Arts and Entertainment"
+    },
+    {
+      "title": "Metro Diner and Bar",
+      "description": "Lively eatery with a classic diner menu featuring burgers, wraps & breakfast, plus a full bar.",
+      "start_local": "2026-02-21T16:13:40.254292",
+      "end_local": "2026-02-22T05:30:00",
+      "location": [
+        33.7597674,
+        -84.38621049999999
+      ],
+      "categories": [
+        "breakfast_restaurant",
+        "brunch_restaurant",
+        "karaoke",
+        "diner",
+        "night_club",
+        "bar",
+        "association_or_organization",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Food & Drink",
+        "Social"
+      ],
+      "parent_category": "Dining and Drinking"
+    },
+    {
+      "title": "Rock Steady - Atlanta",
+      "description": "Stylish restaurant & bar offering Caribbean plates & regular events, in addition to a music gallery.",
+      "start_local": "2026-02-21T16:13:40.254311",
+      "end_local": "2026-02-22T02:00:00",
+      "location": [
+        33.7771263,
+        -84.4078999
+      ],
+      "categories": [
+        "caribbean_restaurant",
+        "lounge_bar",
+        "night_club",
+        "bar",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Food & Drink",
+        "Social",
+        "Nightlife",
+        "Culture"
+      ],
+      "parent_category": "Dining and Drinking"
+    },
+    {
+      "title": "Center Stage Theater",
+      "description": "Intimate performing arts venue seats 1,050 with premier lighting & sound & separate lounge space.",
+      "start_local": "2026-02-22T10:00:00",
+      "end_local": "2026-02-22T17:00:00",
+      "location": [
+        33.7922155,
+        -84.3879559
+      ],
+      "categories": [
+        "performing_arts_theater",
+        "event_venue",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Culture",
+        "Social"
+      ],
+      "parent_category": "Arts and Entertainment"
+    },
+    {
+      "title": "Saints + Council",
+      "description": "",
+      "start_local": "2026-02-21T16:13:40.254344",
+      "end_local": "2026-02-21T23:00:00",
+      "location": [
+        33.7880934,
+        -84.3829003
+      ],
+      "categories": [
+        "american_restaurant",
+        "brunch_restaurant",
+        "lounge_bar",
+        "fine_dining_restaurant",
+        "breakfast_restaurant",
+        "night_club",
+        "bar",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Food & Drink",
+        "Social",
+        "Nightlife"
+      ],
+      "parent_category": "Dining and Drinking"
+    },
+    {
+      "title": "STK Steakhouse",
+      "description": "Sleek Southern outpost of famed NY-based steakhouse chain with cocktails & grilled meats.",
+      "start_local": "2026-02-21T16:13:40.254358",
+      "end_local": "2026-02-22T00:30:00",
+      "location": [
+        33.78415580000001,
+        -84.38293929999999
+      ],
+      "categories": [
+        "steak_house",
+        "cocktail_bar",
+        "lounge_bar",
+        "fine_dining_restaurant",
+        "night_club",
+        "bar",
+        "event_venue",
+        "american_restaurant",
+        "seafood_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Food & Drink",
+        "Nightlife",
+        "Social"
+      ],
+      "parent_category": "Dining and Drinking"
+    },
+    {
+      "title": "Magic City",
+      "description": "",
+      "start_local": "2026-02-21T16:13:40.254385",
+      "end_local": "2026-02-22T03:00:00",
+      "location": [
+        33.7482673,
+        -84.3973168
+      ],
+      "categories": [
+        "lounge_bar",
+        "night_club",
+        "bar",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Nightlife",
+        "Social",
+        "Culture"
+      ],
+      "parent_category": "Arts and Entertainment"
+    },
+    {
+      "title": "Tokyo Valentino",
+      "description": "",
+      "start_local": "2026-02-21T00:00:00",
+      "end_local": "2026-02-21T23:59:00",
+      "location": [
+        33.8077538,
+        -84.365279
+      ],
+      "categories": [
+        "womens_clothing_store",
+        "clothing_store",
+        "night_club",
+        "association_or_organization",
+        "store",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Shopping"
+      ],
+      "parent_category": "Retail"
+    },
+    {
+      "title": "Tara Atlanta",
+      "description": "Basic theater with stadium-style seating & snack bar, showing new releases & discounted matinees.",
+      "start_local": "2026-02-21T16:13:40.254408",
+      "end_local": "2026-02-21T23:30:00",
+      "location": [
+        33.818996,
+        -84.350464
+      ],
+      "categories": [
+        "movie_theater",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Culture",
+        "Social",
+        "Food & Drink"
+      ],
+      "parent_category": "Arts and Entertainment"
+    },
+    {
+      "title": "The Painted Duck",
+      "description": "Refined nightlife space offering bowling & other social games alongside cocktails & modern bar food.",
+      "start_local": "2026-02-21T16:13:40.254430",
+      "end_local": "2026-02-22T02:00:00",
+      "location": [
+        33.781520199999996,
+        -84.4137331
+      ],
+      "categories": [
+        "bowling_alley",
+        "lounge_bar",
+        "sports_complex",
+        "night_club",
+        "bar",
+        "sports_activity_location",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Nightlife",
+        "Fun & Games",
+        "Food & Drink",
+        "Social"
+      ],
+      "parent_category": "Arts and Entertainment"
+    },
+    {
+      "title": "State Farm Arena",
+      "description": "Home of the Hawks & the Dream, this state-of-the-art venue also hosts concerts & special events.",
+      "start_local": "2026-02-22T09:00:00",
+      "end_local": "2026-02-22T17:00:00",
+      "location": [
+        33.7574062,
+        -84.396233
+      ],
+      "categories": [
+        "arena",
+        "stadium",
+        "sports_complex",
+        "event_venue",
+        "sports_activity_location",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Culture",
+        "Fun & Games"
+      ],
+      "parent_category": "Sports and Recreation"
+    },
+    {
+      "title": "Centennial Olympic Park",
+      "description": "Home of the 1996 Olympic games now filled with walking paths, water gardens & the Fountain of Rings.",
+      "start_local": "2026-02-21T16:13:41.162909",
+      "end_local": "2026-02-21T23:00:00",
+      "location": [
+        33.760463,
+        -84.3930831
+      ],
+      "categories": [
+        "park",
+        "event_venue",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Active & Outdoors",
+        "Culture",
+        "Travel",
+        "Fun & Games"
+      ],
+      "parent_category": "Landmarks and Outdoors"
+    },
+    {
+      "title": "Bobby Dodd Stadium at Hyundai Field",
+      "description": "Home to the Georgia Tech Yellow Jackets, this arena is one of the oldest sites for college football.",
+      "start_local": "2026-02-21T16:13:41.162942",
+      "end_local": "2026-02-21T17:00:00",
+      "location": [
+        33.7725939,
+        -84.39325350000001
+      ],
+      "categories": [
+        "stadium",
+        "sports_complex",
+        "event_venue",
+        "athletic_field",
+        "sports_activity_location",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Active & Outdoors",
+        "Culture"
+      ],
+      "parent_category": "Sports and Recreation"
+    },
+    {
+      "title": "The Home Depot Backyard",
+      "description": "",
+      "start_local": "2026-02-21T16:13:41.162955",
+      "end_local": "2026-02-21T21:00:00",
+      "location": [
+        33.757638199999995,
+        -84.4009803
+      ],
+      "categories": [
+        "event_venue",
+        "park",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Active & Outdoors",
+        "Social",
+        "Fun & Games"
+      ],
+      "parent_category": "Landmarks and Outdoors"
+    },
+    {
+      "title": "Life Time",
+      "description": "",
+      "start_local": "2026-02-21T16:13:41.162965",
+      "end_local": "2026-02-21T23:00:00",
+      "location": [
+        33.8239707,
+        -84.33803879999999
+      ],
+      "categories": [
+        "gym",
+        "yoga_studio",
+        "fitness_center",
+        "sauna",
+        "cafe",
+        "tennis_court",
+        "sports_complex",
+        "spa",
+        "public_bath",
+        "athletic_field",
+        "swimming_pool",
+        "sports_school",
+        "health",
+        "sports_activity_location",
+        "food",
+        "point_of_interest",
+        "service",
+        "establishment"
+      ],
+      "vibes": [
+        "Health",
+        "Active & Outdoors"
+      ],
+      "parent_category": "Health and Medicine"
+    },
+    {
+      "title": "Westside Park",
+      "description": "",
+      "start_local": "2026-02-21T16:13:41.162989",
+      "end_local": "2026-02-21T23:00:00",
+      "location": [
+        33.7852803,
+        -84.4421212
+      ],
+      "categories": [
+        "park",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Active & Outdoors",
+        "Chill & Study",
+        "Social"
+      ],
+      "parent_category": "Landmarks and Outdoors"
+    },
+    {
+      "title": "Planet Fitness",
+      "description": "",
+      "start_local": "2026-02-21T16:13:41.162997",
+      "end_local": "2026-02-21T19:00:00",
+      "location": [
+        33.7462213,
+        -84.33535859999999
+      ],
+      "categories": [
+        "gym",
+        "fitness_center",
+        "tanning_studio",
+        "spa",
+        "health",
+        "sports_activity_location",
+        "point_of_interest",
+        "service",
+        "establishment"
+      ],
+      "vibes": [
+        "Health",
+        "Active & Outdoors"
+      ],
+      "parent_category": "Health and Medicine"
+    },
+    {
+      "title": "Mason Mill Park",
+      "description": "",
+      "start_local": "2026-02-21T16:13:41.163003",
+      "end_local": "2026-02-21T21:00:00",
+      "location": [
+        33.8072089,
+        -84.30629019999999
+      ],
+      "categories": [
+        "park",
+        "tourist_attraction",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Active & Outdoors",
+        "Chill & Study",
+        "Social"
+      ],
+      "parent_category": "Landmarks and Outdoors"
+    },
+    {
+      "title": "Flex Spas Atlanta",
+      "description": "",
+      "start_local": "2026-02-21T00:00:00",
+      "end_local": "2026-02-21T23:59:00",
+      "location": [
+        33.7748491,
+        -84.3897188
+      ],
+      "categories": [
+        "fitness_center",
+        "gym",
+        "spa",
+        "night_club",
+        "health",
+        "sports_activity_location",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Health",
+        "Social",
+        "Nightlife"
+      ],
+      "parent_category": "Health and Medicine"
+    },
+    {
+      "title": "Historic Fourth Ward Skatepark",
+      "description": "Public park featuring bowls, ramps & rails for skateboarders, plus a sports field & trail access.",
+      "start_local": "2026-02-21T16:13:41.163023",
+      "end_local": "2026-02-21T23:00:00",
+      "location": [
+        33.7646665,
+        -84.3604895
+      ],
+      "categories": [
+        "skateboard_park",
+        "sports_complex",
+        "park",
+        "sports_activity_location",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Active & Outdoors",
+        "Fun & Games"
+      ],
+      "parent_category": "Sports and Recreation"
+    },
+    {
+      "title": "Walmart Supercenter",
+      "description": "",
+      "start_local": "2026-02-21T16:13:42.249268",
+      "end_local": "2026-02-21T22:00:00",
+      "location": [
+        33.6788948,
+        -84.41671529999999
+      ],
+      "categories": [
+        "department_store",
+        "hardware_store",
+        "furniture_store",
+        "home_improvement_store",
+        "bakery",
+        "clothing_store",
+        "home_goods_store",
+        "toy_store",
+        "sporting_goods_store",
+        "building_materials_store",
+        "grocery_store",
+        "food_store",
+        "electronics_store",
+        "store",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Shopping"
+      ],
+      "parent_category": "Retail"
+    },
+    {
+      "title": "Topgolf Atlanta Midtown",
+      "description": "Sprawling entertainment venue with a high-tech driving range & swanky lounge with drinks & games.",
+      "start_local": "2026-02-21T16:13:42.249330",
+      "end_local": "2026-02-22T01:00:00",
+      "location": [
+        33.7989239,
+        -84.4280931
+      ],
+      "categories": [
+        "restaurant",
+        "sports_bar",
+        "sports_school",
+        "golf_course",
+        "bar",
+        "event_venue",
+        "american_restaurant",
+        "health",
+        "sports_coaching",
+        "athletic_field",
+        "sports_activity_location",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Fun & Games",
+        "Food & Drink",
+        "Social",
+        "Nightlife"
+      ],
+      "parent_category": "Sports and Recreation"
+    },
+    {
+      "title": "Walmart Neighborhood Market",
+      "description": "",
+      "start_local": "2026-02-21T16:13:42.249358",
+      "end_local": "2026-02-21T21:00:00",
+      "location": [
+        33.7557584,
+        -84.41369139999999
+      ],
+      "categories": [
+        "department_store",
+        "hardware_store",
+        "furniture_store",
+        "home_improvement_store",
+        "bakery",
+        "clothing_store",
+        "home_goods_store",
+        "toy_store",
+        "sporting_goods_store",
+        "building_materials_store",
+        "grocery_store",
+        "food_store",
+        "electronics_store",
+        "store",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Shopping"
+      ],
+      "parent_category": "Retail"
+    },
+    {
+      "title": "Whole Foods Market",
+      "description": "Eco-minded chain with natural & organic grocery items, housewares & other products (most sell wine).",
+      "start_local": "2026-02-21T16:13:42.249371",
+      "end_local": "2026-02-21T22:00:00",
+      "location": [
+        33.7862472,
+        -84.38875569999999
+      ],
+      "categories": [
+        "grocery_store",
+        "health_food_store",
+        "supermarket",
+        "deli",
+        "food_delivery",
+        "bakery",
+        "market",
+        "food_store",
+        "health",
+        "store",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Shopping",
+        "Food & Drink"
+      ],
+      "parent_category": "Retail"
+    },
+    {
+      "title": "The Varsity",
+      "description": "Long-running drive-in chain serving up burgers, hot dogs, fries, shakes & other American classics.",
+      "start_local": "2026-02-21T16:13:42.249396",
+      "end_local": "2026-02-21T21:00:00",
+      "location": [
+        33.7715946,
+        -84.3893032
+      ],
+      "categories": [
+        "fast_food_restaurant",
+        "hot_dog_restaurant",
+        "hamburger_restaurant",
+        "diner",
+        "meal_takeaway",
+        "family_restaurant",
+        "american_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Food & Drink",
+        "Social"
+      ],
+      "parent_category": "Dining and Drinking"
+    },
+    {
+      "title": "Hungry AF Downtown",
+      "description": "",
+      "start_local": "2026-02-21T16:13:42.249409",
+      "end_local": "2026-02-22T03:00:00",
+      "location": [
+        33.75530200000001,
+        -84.38205300000001
+      ],
+      "categories": [
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Food & Drink",
+        "Social"
+      ],
+      "parent_category": "Dining and Drinking"
+    },
+    {
+      "title": "QuikTrip",
+      "description": "Convenience store chain supplying snacks, sandwiches & fountain drinks, plus gasoline.",
+      "start_local": "2026-02-21T00:00:00",
+      "end_local": "2026-02-21T23:59:00",
+      "location": [
+        33.7807929,
+        -84.4077903
+      ],
+      "categories": [
+        "gas_station",
+        "snack_bar",
+        "breakfast_restaurant",
+        "liquor_store",
+        "convenience_store",
+        "meal_takeaway",
+        "food_store",
+        "store",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "service",
+        "establishment"
+      ],
+      "vibes": [
+        "Shopping",
+        "Food & Drink"
+      ],
+      "parent_category": "Retail"
+    },
+    {
+      "title": "Atlanta Breakfast Club",
+      "description": "Modern diner with retro seating for down-home breakfast fare, plus burgers and other American staples.",
+      "start_local": "2026-02-21T16:13:42.249437",
+      "end_local": "2026-02-21T22:00:00",
+      "location": [
+        33.7648612,
+        -84.39543809999999
+      ],
+      "categories": [
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Food & Drink",
+        "Social"
+      ],
+      "parent_category": "Dining and Drinking"
+    },
+    {
+      "title": "Publix Super Market at Piedmont",
+      "description": "Supermarket chain with a wide selection of groceries, plus deli & bakery departments.",
+      "start_local": "2026-02-21T16:13:42.249450",
+      "end_local": "2026-02-21T22:00:00",
+      "location": [
+        33.770375,
+        -84.3811762
+      ],
+      "categories": [
+        "supermarket",
+        "florist",
+        "liquor_store",
+        "deli",
+        "bakery",
+        "market",
+        "grocery_store",
+        "food_store",
+        "store",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Shopping",
+        "Food & Drink"
+      ],
+      "parent_category": "Retail"
+    },
+    {
+      "title": "Publix Super Market at The Plaza Midtown",
+      "description": "Supermarket chain with a wide selection of groceries, plus deli & bakery departments.",
+      "start_local": "2026-02-21T16:13:42.249464",
+      "end_local": "2026-02-21T22:00:00",
+      "location": [
+        33.7804802,
+        -84.388809
+      ],
+      "categories": [
+        "supermarket",
+        "florist",
+        "liquor_store",
+        "deli",
+        "bakery",
+        "market",
+        "grocery_store",
+        "food_store",
+        "store",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Shopping",
+        "Food & Drink"
+      ],
+      "parent_category": "Retail"
+    },
+    {
+      "title": "Ladybird Grove & Mess Hall",
+      "description": "Hip New American bar & restaurant offering a campfire-&-lodge theme, screened porches & local beers.",
+      "start_local": "2026-02-21T16:13:42.249477",
+      "end_local": "2026-02-22T02:00:00",
+      "location": [
+        33.7595612,
+        -84.36422999999999
+      ],
+      "categories": [
+        "beer_garden",
+        "barbecue_restaurant",
+        "bar",
+        "american_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Food & Drink",
+        "Social",
+        "Nightlife"
+      ],
+      "parent_category": "Dining and Drinking"
+    },
+    {
+      "title": "Rreal Tacos - Midtown",
+      "description": "Brightly colored Mexican kitchen specializing in customizable tacos made with local ingredients.",
+      "start_local": "2026-02-21T16:13:42.249490",
+      "end_local": "2026-02-22T00:00:00",
+      "location": [
+        33.7774831,
+        -84.3834533
+      ],
+      "categories": [
+        "mexican_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Food & Drink",
+        "Social"
+      ],
+      "parent_category": "Dining and Drinking"
+    },
+    {
+      "title": "Loews Atlanta Hotel",
+      "description": "Chic rooms with city views in a landmark high-rise hotel with a spa, a fitness center & dining.",
+      "start_local": "2026-02-21T00:00:00",
+      "end_local": "2026-02-21T23:59:00",
+      "location": [
+        33.783499,
+        -84.38334549999999
+      ],
+      "categories": [
+        "hotel",
+        "wedding_venue",
+        "lodging",
+        "event_venue",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "service",
+        "establishment"
+      ],
+      "vibes": [
+        "Travel",
+        "Health",
+        "Food & Drink",
+        "Social"
+      ],
+      "parent_category": "Travel and Transportation"
+    },
+    {
+      "title": "Delbar - Inman Park",
+      "description": "Traditional Middle Eastern cuisine served in a relaxed restaurant with a terrace.",
+      "start_local": "2026-02-21T16:13:42.249523",
+      "end_local": "2026-02-21T23:00:00",
+      "location": [
+        33.7615997,
+        -84.36020649999999
+      ],
+      "categories": [
+        "persian_restaurant",
+        "middle_eastern_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Food & Drink",
+        "Social",
+        "Culture"
+      ],
+      "parent_category": "Dining and Drinking"
+    },
+    {
+      "title": "Fox Bros Bar-B-Q",
+      "description": "Texan brothers' slow-roast ribs, pulled pork & Southern sides in an informal space with a patio.",
+      "start_local": "2026-02-21T16:13:42.249536",
+      "end_local": "2026-02-21T23:00:00",
+      "location": [
+        33.76106600000001,
+        -84.347476
+      ],
+      "categories": [
+        "barbecue_restaurant",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Food & Drink",
+        "Social"
+      ],
+      "parent_category": "Dining and Drinking"
+    },
+    {
+      "title": "Publix Super Market at Summerhill",
+      "description": "Supermarket chain with a wide selection of groceries, plus deli & bakery departments.",
+      "start_local": "2026-02-21T16:13:42.249551",
+      "end_local": "2026-02-21T22:00:00",
+      "location": [
+        33.7388547,
+        -84.38743199999999
+      ],
+      "categories": [
+        "supermarket",
+        "florist",
+        "liquor_store",
+        "deli",
+        "bakery",
+        "market",
+        "grocery_store",
+        "food_store",
+        "store",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Shopping",
+        "Food & Drink"
+      ],
+      "parent_category": "Retail"
+    },
+    {
+      "title": "Chattahoochee Food Works",
+      "description": "Large food court representing American & international specialties in a historic industrial space.",
+      "start_local": "2026-02-21T16:13:42.249563",
+      "end_local": "2026-02-21T22:00:00",
+      "location": [
+        33.8028215,
+        -84.4285915
+      ],
+      "categories": [
+        "food_court",
+        "bar",
+        "restaurant",
+        "food",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Food & Drink",
+        "Social",
+        "Culture"
+      ],
+      "parent_category": "Dining and Drinking"
+    },
+    {
+      "title": "Ponce City Market",
+      "description": "Vibrant converted historic Sears building, now a market with a food hall, shops & living space.",
+      "start_local": "2026-02-21T16:13:43.017581",
+      "end_local": "2026-02-21T21:00:00",
+      "location": [
+        33.772768299999996,
+        -84.3655967
+      ],
+      "categories": [
+        "shopping_mall",
+        "historical_landmark",
+        "market",
+        "historical_place",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Shopping",
+        "Food & Drink",
+        "Social",
+        "Culture"
+      ],
+      "parent_category": "Retail"
+    },
+    {
+      "title": "Target",
+      "description": "Retail chain offering home goods, clothing, electronics & more, plus exclusive designer collections.",
+      "start_local": "2026-02-21T16:13:43.017628",
+      "end_local": "2026-02-21T22:00:00",
+      "location": [
+        33.7932856,
+        -84.39933669999999
+      ],
+      "categories": [
+        "department_store",
+        "toy_store",
+        "shoe_store",
+        "child_care_agency",
+        "electronics_store",
+        "supplier",
+        "furniture_store",
+        "home_improvement_store",
+        "home_goods_store",
+        "clothing_store",
+        "service",
+        "store",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Shopping"
+      ],
+      "parent_category": "Retail"
+    },
+    {
+      "title": "Colony Square",
+      "description": "Mixed-use complex featuring professional offices, shops, services, restaurants & frequent events.",
+      "start_local": "2026-02-21T16:13:43.017707",
+      "end_local": "2026-02-21T21:00:00",
+      "location": [
+        33.787346299999996,
+        -84.38246629999999
+      ],
+      "categories": [
+        "shopping_mall",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Professional",
+        "Shopping",
+        "Food & Drink",
+        "Social"
+      ],
+      "parent_category": "Retail"
+    },
+    {
+      "title": "Atlantic Station",
+      "description": "Upmarket retail complex with department & specialty stores, a multiplex & a range of dining options.",
+      "start_local": "2026-02-21T16:13:43.017724",
+      "end_local": "2026-02-21T20:00:00",
+      "location": [
+        33.792498300000005,
+        -84.39651820000002
+      ],
+      "categories": [
+        "shopping_mall",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Shopping",
+        "Food & Drink",
+        "Social"
+      ],
+      "parent_category": "Retail"
+    },
+    {
+      "title": "Best Buy",
+      "description": "Chain retailer with a large array of brand-name electronics, computers, appliances & more.",
+      "start_local": "2026-02-21T16:13:43.017740",
+      "end_local": "2026-02-21T20:00:00",
+      "location": [
+        33.7593111,
+        -84.34856289999999
+      ],
+      "categories": [
+        "electronics_store",
+        "home_goods_store",
+        "store",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Shopping"
+      ],
+      "parent_category": "Retail"
+    },
+    {
+      "title": "CVS",
+      "description": "Drugstore chain selling a variety of beauty & health products, plus some grocery & household items.",
+      "start_local": "2026-02-21T16:13:43.017754",
+      "end_local": "2026-02-22T00:00:00",
+      "location": [
+        33.7605323,
+        -84.3872341
+      ],
+      "categories": [
+        "drugstore",
+        "convenience_store",
+        "cosmetics_store",
+        "liquor_store",
+        "clothing_store",
+        "food_store",
+        "food",
+        "health",
+        "store",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Shopping",
+        "Health"
+      ],
+      "parent_category": "Retail"
+    },
+    {
+      "title": "Walgreens",
+      "description": "Drugstore chain with health & beauty aids, prescriptions & photo services, plus mini-mart basics.",
+      "start_local": "2026-02-21T16:13:43.017777",
+      "end_local": "2026-02-22T00:00:00",
+      "location": [
+        33.7707331,
+        -84.3812556
+      ],
+      "categories": [
+        "drugstore",
+        "convenience_store",
+        "cosmetics_store",
+        "clothing_store",
+        "food_store",
+        "food",
+        "health",
+        "store",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Shopping",
+        "Health"
+      ],
+      "parent_category": "Retail"
+    },
+    {
+      "title": "T.J. Maxx",
+      "description": "Retail chain featuring stylish brand-name apparel, shoes & accessories, plus housewares.",
+      "start_local": "2026-02-21T16:13:43.017805",
+      "end_local": "2026-02-21T21:30:00",
+      "location": [
+        33.774664099999995,
+        -84.3656919
+      ],
+      "categories": [
+        "department_store",
+        "womens_clothing_store",
+        "jewelry_store",
+        "clothing_store",
+        "store",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Shopping"
+      ],
+      "parent_category": "Retail"
+    },
+    {
+      "title": "Barnes & Noble at Georgia Tech",
+      "description": "Bookseller chain with a broad selection of titles for adults & kids, plus magazines & gifts.",
+      "start_local": "2026-02-21T16:13:43.017830",
+      "end_local": "2026-02-21T18:00:00",
+      "location": [
+        33.7766667,
+        -84.38861109999999
+      ],
+      "categories": [
+        "book_store",
+        "gift_shop",
+        "cafe",
+        "food",
+        "store",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Shopping",
+        "Chill & Study"
+      ],
+      "parent_category": "Retail"
+    },
+    {
+      "title": "Barnes & Noble",
+      "description": "Bookseller chain stocking housebrand eReader, plus a broad selection of titles for adults & kids.",
+      "start_local": "2026-02-21T16:13:43.017860",
+      "end_local": "2026-02-21T21:00:00",
+      "location": [
+        33.8352511,
+        -84.38271619999999
+      ],
+      "categories": [
+        "book_store",
+        "toy_store",
+        "store",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Shopping",
+        "Chill & Study"
+      ],
+      "parent_category": "Retail"
+    },
+    {
+      "title": "Ross Dress for Less",
+      "description": "Retail chain selling brand-name clothing, shoes, accessories & housewares at discount prices.",
+      "start_local": "2026-02-21T16:13:43.017889",
+      "end_local": "2026-02-21T22:30:00",
+      "location": [
+        33.7579336,
+        -84.3473856
+      ],
+      "categories": [
+        "clothing_store",
+        "department_store",
+        "shoe_store",
+        "womens_clothing_store",
+        "store",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Shopping"
+      ],
+      "parent_category": "Retail"
+    },
+    {
+      "title": "Buckhead Village",
+      "description": "Sophisticated, 6-block enclave featuring 60+ designer boutiques, posh restaurants & trendy cafes.",
+      "start_local": "2026-02-21T16:13:43.017902",
+      "end_local": "2026-02-21T19:00:00",
+      "location": [
+        33.8380361,
+        -84.3799806
+      ],
+      "categories": [
+        "shopping_mall",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Shopping",
+        "Food & Drink",
+        "Social"
+      ],
+      "parent_category": "Retail"
+    },
+    {
+      "title": "Trader Joe's",
+      "description": "Grocery chain with a variety of signature items, plus produce, dairy & more (most sell wine & beer).",
+      "start_local": "2026-02-21T16:13:43.845372",
+      "end_local": "2026-02-21T21:00:00",
+      "location": [
+        33.7796552,
+        -84.36791029999999
+      ],
+      "categories": [
+        "grocery_store",
+        "supermarket",
+        "health_food_store",
+        "liquor_store",
+        "market",
+        "health",
+        "food_store",
+        "store",
+        "point_of_interest",
+        "food",
+        "establishment"
+      ],
+      "vibes": [
+        "Shopping",
+        "Food & Drink"
+      ],
+      "parent_category": "Retail"
+    },
+    {
+      "title": "Publix Super Market at East Lake",
+      "description": "Supermarket chain with a wide selection of groceries, plus deli & bakery departments.",
+      "start_local": "2026-02-21T16:13:43.845677",
+      "end_local": "2026-02-21T22:00:00",
+      "location": [
+        33.738635099999996,
+        -84.3131507
+      ],
+      "categories": [
+        "supermarket",
+        "deli",
+        "florist",
+        "bakery",
+        "liquor_store",
+        "market",
+        "grocery_store",
+        "food_store",
+        "store",
+        "point_of_interest",
+        "food",
+        "establishment"
+      ],
+      "vibes": [
+        "Shopping",
+        "Food & Drink"
+      ],
+      "parent_category": "Retail"
+    },
+    {
+      "title": "Publix Super Market at Madison Yards",
+      "description": "Supermarket chain with a wide selection of groceries, plus deli & bakery departments.",
+      "start_local": "2026-02-21T16:13:43.845700",
+      "end_local": "2026-02-21T22:00:00",
+      "location": [
+        33.745882099999996,
+        -84.3573905
+      ],
+      "categories": [
+        "supermarket",
+        "deli",
+        "florist",
+        "bakery",
+        "liquor_store",
+        "market",
+        "grocery_store",
+        "food_store",
+        "store",
+        "point_of_interest",
+        "food",
+        "establishment"
+      ],
+      "vibes": [
+        "Shopping",
+        "Food & Drink"
+      ],
+      "parent_category": "Retail"
+    },
+    {
+      "title": "Sprouts Farmers Market",
+      "description": "Specialty chain offering a range of natural & organic grocery items, including own-brand goods.",
+      "start_local": "2026-02-21T16:13:43.845716",
+      "end_local": "2026-02-21T22:00:00",
+      "location": [
+        33.806807,
+        -84.36618659999999
+      ],
+      "categories": [
+        "grocery_store",
+        "supermarket",
+        "health_food_store",
+        "market",
+        "food_delivery",
+        "health",
+        "food_store",
+        "store",
+        "point_of_interest",
+        "food",
+        "establishment"
+      ],
+      "vibes": [
+        "Shopping",
+        "Food & Drink",
+        "Health"
+      ],
+      "parent_category": "Retail"
+    },
+    {
+      "title": "Georgia Tech Library",
+      "description": "",
+      "start_local": "2026-02-21T00:00:00",
+      "end_local": "2026-02-21T23:59:00",
+      "location": [
+        33.7743872,
+        -84.39565209999999
+      ],
+      "categories": [
+        "library",
+        "service",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Chill & Study",
+        "Culture"
+      ],
+      "parent_category": "Community and Government"
+    },
+    {
+      "title": "Georgia Tech Campus Recreation Center",
+      "description": "Sport complex with fitness classes & courts for team sports, plus pools, waterslides & a lazy river.",
+      "start_local": "2026-02-21T16:13:44.749978",
+      "end_local": "2026-02-21T19:00:00",
+      "location": [
+        33.7755602,
+        -84.40356510000001
+      ],
+      "categories": [
+        "gym",
+        "sports_activity_location",
+        "health",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Active & Outdoors",
+        "Health",
+        "Fun & Games",
+        "Social"
+      ],
+      "parent_category": "Sports and Recreation"
+    },
+    {
+      "title": "Carl E. Sanders Family YMCA at Buckhead",
+      "description": "",
+      "start_local": "2026-02-21T16:13:44.750018",
+      "end_local": "2026-02-21T18:00:00",
+      "location": [
+        33.8312738,
+        -84.4251855
+      ],
+      "categories": [
+        "gym",
+        "non_profit_organization",
+        "government_office",
+        "sports_activity_location",
+        "service",
+        "health",
+        "association_or_organization",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Active & Outdoors",
+        "Health",
+        "Social"
+      ],
+      "parent_category": "Sports and Recreation"
+    },
+    {
+      "title": "East Lake Family YMCA",
+      "description": "",
+      "start_local": "2026-02-21T16:13:44.750117",
+      "end_local": "2026-02-21T18:00:00",
+      "location": [
+        33.7461736,
+        -84.3150162
+      ],
+      "categories": [
+        "gym",
+        "non_profit_organization",
+        "government_office",
+        "sports_activity_location",
+        "service",
+        "health",
+        "association_or_organization",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Active & Outdoors",
+        "Health",
+        "Social"
+      ],
+      "parent_category": "Sports and Recreation"
+    },
+    {
+      "title": "LA Fitness",
+      "description": "",
+      "start_local": "2026-02-21T16:13:44.750146",
+      "end_local": "2026-02-21T18:00:00",
+      "location": [
+        33.777443000000005,
+        -84.38912309999999
+      ],
+      "categories": [
+        "gym",
+        "sports_activity_location",
+        "health",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Active & Outdoors",
+        "Health"
+      ],
+      "parent_category": "Sports and Recreation"
+    },
+    {
+      "title": "Ulta Beauty",
+      "description": "Chain with a diverse selection of cosmetics & other beauty products, plus on-site salon services.",
+      "start_local": "2026-02-21T16:13:44.750167",
+      "end_local": "2026-02-21T21:00:00",
+      "location": [
+        33.8026586,
+        -84.41085869999999
+      ],
+      "categories": [
+        "cosmetics_store",
+        "hair_salon",
+        "hair_care",
+        "beauty_salon",
+        "service",
+        "store",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Shopping",
+        "Health"
+      ],
+      "parent_category": "Retail"
+    },
+    {
+      "title": "Decatur Family YMCA",
+      "description": "",
+      "start_local": "2026-02-21T16:13:44.750198",
+      "end_local": "2026-02-21T18:00:00",
+      "location": [
+        33.7873728,
+        -84.3074803
+      ],
+      "categories": [
+        "gym",
+        "non_profit_organization",
+        "sports_activity_location",
+        "service",
+        "health",
+        "association_or_organization",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Active & Outdoors",
+        "Health",
+        "Social"
+      ],
+      "parent_category": "Sports and Recreation"
+    },
+    {
+      "title": "Decatur Library, DeKalb County Public Library",
+      "description": "",
+      "start_local": "2026-02-21T16:13:44.750214",
+      "end_local": "2026-02-21T18:00:00",
+      "location": [
+        33.7743317,
+        -84.2939966
+      ],
+      "categories": [
+        "library",
+        "service",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Chill & Study",
+        "Culture"
+      ],
+      "parent_category": "Community and Government"
+    },
+    {
+      "title": "United States Postal Service",
+      "description": "",
+      "start_local": "2026-02-22T08:00:00",
+      "end_local": "2026-02-22T18:00:00",
+      "location": [
+        33.7747621,
+        -84.30399249999999
+      ],
+      "categories": [
+        "post_office",
+        "local_government_office",
+        "government_office",
+        "finance",
+        "service",
+        "association_or_organization",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Professional"
+      ],
+      "parent_category": "Community and Government"
+    },
+    {
+      "title": "Marlow's Tavern",
+      "description": "Local bar & grill chain offering a classic setting for American pub fare & sports on TV.",
+      "start_local": "2026-02-21T16:13:44.750269",
+      "end_local": "2026-02-21T23:00:00",
+      "location": [
+        33.7796863,
+        -84.3874931
+      ],
+      "categories": [
+        "cocktail_bar",
+        "wine_bar",
+        "beauty_salon",
+        "american_restaurant",
+        "restaurant",
+        "food",
+        "bar",
+        "service",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Food & Drink",
+        "Nightlife",
+        "Social",
+        "Fun & Games"
+      ],
+      "parent_category": "Dining and Drinking"
+    },
+    {
+      "title": "Central Library/Library System HQ",
+      "description": "",
+      "start_local": "2026-02-21T16:13:44.750284",
+      "end_local": "2026-02-21T18:00:00",
+      "location": [
+        33.7577804,
+        -84.3884149
+      ],
+      "categories": [
+        "library",
+        "service",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Chill & Study",
+        "Culture"
+      ],
+      "parent_category": "Community and Government"
+    },
+    {
+      "title": "E.F.F.E.C.T Fitness",
+      "description": "",
+      "start_local": "2026-02-21T07:00:00",
+      "end_local": "2026-02-21T11:00:00",
+      "location": [
+        33.6993113,
+        -84.40934940000001
+      ],
+      "categories": [
+        "gym",
+        "sports_activity_location",
+        "health",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Active & Outdoors",
+        "Health"
+      ],
+      "parent_category": "Sports and Recreation"
+    },
+    {
+      "title": "Omni Atlanta Hotel at Centennial Park",
+      "description": "Polished hotel with a restaurant & a bistro/lounge, plus a cafe & meeting rooms.",
+      "start_local": "2026-02-21T00:00:00",
+      "end_local": "2026-02-21T23:59:00",
+      "location": [
+        33.757912,
+        -84.39502739999999
+      ],
+      "categories": [
+        "hotel",
+        "lodging",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Travel",
+        "Food & Drink",
+        "Professional",
+        "Social"
+      ],
+      "parent_category": "Travel and Transportation"
+    },
+    {
+      "title": "The Georgian Terrace",
+      "description": "Chic, historic hotel with refined rooms & suites, plus a sleek restaurant, a cafe & a rooftop pool.",
+      "start_local": "2026-02-21T00:00:00",
+      "end_local": "2026-02-21T23:59:00",
+      "location": [
+        33.7728702,
+        -84.38458589999999
+      ],
+      "categories": [
+        "hotel",
+        "lodging",
+        "event_venue",
+        "point_of_interest",
+        "establishment"
+      ],
+      "vibes": [
+        "Travel",
+        "Food & Drink",
+        "Social",
+        "Culture",
+        "Active & Outdoors"
+      ],
+      "parent_category": "Travel and Transportation"
+    }
+  ]
+}
