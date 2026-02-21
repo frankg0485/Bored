@@ -80,7 +80,16 @@ generates top k recommendations for a user given their interests and constraints
 ```bash
 curl -X POST http://localhost:8000/plan \
   -H "Content-Type: application/json" \
-  -d '{"user_id":"u1","k":5,"days_ahead":30,"budget_max":80}'
+  -d '{"user_id":"u1","k":5,"days_ahead":3650,"budget_max":80}'
+```
+
+
+working command
+```bash
+curl -s -X POST http://localhost:8000/plan \
+  -H "Content-Type: application/json" \
+  -d '{"user_id":"u1","k":3,"days_ahead":3650}' \
+| jq '.results | to_entries | map({rank:(.key+1), event_id:.value.event_id, title:.value.event.title, score:.value.score, why:.value.why, tags:.value.event.tags})'
 ```
 
 ### `POST /feedback`
