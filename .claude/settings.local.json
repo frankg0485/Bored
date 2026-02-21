@@ -23,7 +23,11 @@
       "Bash(cd /c/Users/ittus/Desktop/Bored && python -c \"\nimport glob\nreplacements = [\\('\\\\u2192', '->'\\), \\('\\\\u2014', '--'\\), \\('\\\\u2190', '<-'\\)]\nfor path in glob.glob\\('scripts/*.py'\\):\n    text = open\\(path, encoding='utf-8'\\).read\\(\\)\n    new = text\n    for old, rep in replacements:\n        new = new.replace\\(old, rep\\)\n    if new != text:\n        open\\(path, 'w', encoding='utf-8'\\).write\\(new\\)\n        print\\('Fixed:', path\\)\n\" && python scripts/ingest.py sample_data/events.json 2>&1)",
       "Bash(cd /c/Users/ittus/Desktop/Bored && python scripts/set_interests.py u1 --vibes \"Nightlife:0.9,Food & Drink:0.7,Social:0.6\" 2>&1)",
       "Bash(cd /c/Users/ittus/Desktop/Bored && python scripts/recommend.py u1 2>&1)",
-      "Bash(grep:*)"
+      "Bash(grep:*)",
+      "Bash(curl:*)",
+      "Bash(python:*)",
+      "Bash(docker exec:*)",
+      "Bash(docker compose:*)"
     ]
   }
 }
