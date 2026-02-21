@@ -22,7 +22,6 @@ def admin_ingest() -> tuple:
     stats = ingest_source(
         source_path=source,
         source_name=source_name,
-        enable_gemini=bool(current_app.config.get("ENABLE_GEMINI", False)),
     )
     response = {"ingest": stats}
 

@@ -36,11 +36,11 @@ def create_app(config_object: Any | None = None) -> Flask:
 
 
 def register_routes(app: Flask) -> None:
-    from backend.routes.admin import admin_bp
-    from backend.routes.feedback import feedback_bp
-    from backend.routes.health import health_bp
-    from backend.routes.plan import plan_bp
-    from backend.routes.user import user_bp
+    from backend.pipeline.routes.admin import admin_bp
+    from backend.pipeline.routes.feedback import feedback_bp
+    from backend.pipeline.routes.health import health_bp
+    from backend.pipeline.routes.plan import plan_bp
+    from backend.pipeline.routes.user import user_bp
 
     app.register_blueprint(health_bp)
     app.register_blueprint(admin_bp)

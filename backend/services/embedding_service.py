@@ -100,13 +100,9 @@ def deterministic_embedding(text: str, dim: int) -> list[float]:
 
 
 def build_event_text(event: Event) -> str:
-    parts = [
-        event.title or "",
-        event.description or "",
-        event.category or "",
-        " ".join(event.tags or []),
-        event.venue_name or "",
-        event.city or "",
-        event.state or "",
-    ]
-    return clean_text("\n".join(parts))
+    """
+    Build text for embedding generation.
+    ONLY uses categories field as per requirements.
+    """
+    categories = event.categories or []
+    return clean_text(" ".join(categories))

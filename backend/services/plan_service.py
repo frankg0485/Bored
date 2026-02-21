@@ -12,6 +12,18 @@ from backend.services.embedding_service import InterestProfile, deterministic_em
 from backend.services.vector_store import VectorMatch, VectorStore
 
 
+def _parse_start_local(start_local: str) -> datetime:
+    """Parse start_local string to datetime with UTC timezone"""
+    try:
+        dt = datetime.fromisoformat(start_local)
+        if dt.tzinfo is None:
+            return dt.replace(tzinfo=timezone.utc)
+        return dt
+    except (ValueError, AttributeError):
+        # Fallback to current time if parsing fails
+        return datetime.now(timezone.utc)
+
+
 @dataclass
 class PlanRequest:
     user_id: str
@@ -20,8 +32,6 @@ class PlanRequest:
     k: int | None = None
     candidate_k: int | None = None
     days_ahead: int | None = None
-    budget_min: float | None = None
-    budget_max: float | None = None
     exclude_event_ids: list[int] | None = None
 
 
@@ -117,8 +127,6 @@ class PlanService:
         base_filters = {
             "start_time_epoch_gte": start_epoch,
             "start_time_epoch_lte": end_epoch,
-            "budget_min": request.budget_min,
-            "budget_max": request.budget_max,
             "exclude_event_ids": sorted(exclude_ids),
         }
 
@@ -129,6 +137,7 @@ class PlanService:
             strict_filters["tags_any"] = profile_interest.tags
 
         strict_matches = self.vector_store.search(user_vector, top_k=candidate_k, filters=strict_filters)
+        print("len strict matches:", len(strict_matches))
         strict_filtered = self._post_filter(
             strict_matches,
             profile_interest.tags,
@@ -137,7 +146,7 @@ class PlanService:
             now_utc,
             require_tag_overlap=has_tag_preferences,
         )
-
+        print("len strict filtered", len(strict_filtered))
         selected = self._rerank_with_diversity(strict_filtered, profile_interest.tags, now_utc, k)
 
         if has_tag_preferences and len(selected) < k:
@@ -248,21 +257,15 @@ class PlanService:
             if event is None:
                 continue
 
-            event_start = _as_aware(event.start_time)
+            event_start = _parse_start_local(event.start_local)
             if event_start < now_utc:
                 continue
 
             if end_time and event_start > end_time:
                 continue
 
-            if request.budget_min is not None and event.price_max is not None and event.price_max < request.budget_min:
-                continue
-
-            if request.budget_max is not None and event.price_min is not None and event.price_min > request.budget_max:
-                continue
-
             if require_tag_overlap and required:
-                if not set(event.tags or []).intersection(required):
+                if not set(event.categories or []).intersection(required):
                     continue
 
             previous = deduped.get(match.event_id)
@@ -295,19 +298,19 @@ class PlanService:
                 if event is None:
                     continue
 
-                event_tags = [tag.lower() for tag in event.tags or []]
+                event_categories = [cat.lower() for cat in event.categories or []]
                 overlap_penalty = 0.0
-                for tag in event_tags:
-                    repeats = tag_counts.get(tag, 0)
+                for cat in event_categories:
+                    repeats = tag_counts.get(cat, 0)
                     if repeats >= 2:
                         overlap_penalty += 0.03 * (repeats - 1)
 
                 soon_boost = 0.0
-                start_time = _as_aware(event.start_time)
+                start_time = _parse_start_local(event.start_local)
                 if start_time <= now_utc + soon_delta:
                     soon_boost = 0.05
 
-                tag_bonus = 0.01 if set(event_tags).intersection(set(user_tags)) else 0.0
+                tag_bonus = 0.01 if set(event_categories).intersection(set(user_tags)) else 0.0
                 adjusted = match.score + soon_boost + tag_bonus - overlap_penalty
 
                 if adjusted > best_score:
@@ -325,8 +328,8 @@ class PlanService:
 
             best_event = db.session.get(Event, best_match.event_id)
             if best_event:
-                for tag in best_event.tags or []:
-                    lowered = tag.lower()
+                for cat in best_event.categories or []:
+                    lowered = cat.lower()
                     tag_counts[lowered] = tag_counts.get(lowered, 0) + 1
 
         return selected
@@ -339,17 +342,13 @@ class PlanService:
         now_utc: datetime,
     ) -> list[str]:
         reasons: list[str] = []
-        overlap = sorted(set(user_tags).intersection(set(event.tags or [])))
+        overlap = sorted(set(user_tags).intersection(set(event.categories or [])))
         if overlap:
-            reasons.append(f"matches tags: {', '.join(overlap[:3])}")
+            reasons.append(f"matches categories: {', '.join(overlap[:3])}")
 
-        event_start = _as_aware(event.start_time)
+        event_start = _parse_start_local(event.start_local)
         if event_start <= now_utc + timedelta(hours=float(current_app.config["SOON_BOOST_HOURS"])):
             reasons.append("happening soon")
-
-        if request.budget_max is not None:
-            if event.price_min is None or event.price_min <= request.budget_max:
-                reasons.append("within budget")
 
         if not reasons:
             reasons.append("high semantic match")
@@ -368,21 +367,11 @@ def serialize_event(event: Event) -> dict[str, Any]:
         "id": event.id,
         "title": event.title,
         "description": event.description,
-        "start_time": event.start_time.isoformat() if event.start_time else None,
-        "end_time": event.end_time.isoformat() if event.end_time else None,
-        "venue_name": event.venue_name,
-        "address": event.address,
-        "city": event.city,
-        "state": event.state,
-        "country": event.country,
-        "postal_code": event.postal_code,
+        "start_local": event.start_local,
+        "end_local": event.end_local,
         "lat": event.lat,
         "lng": event.lng,
-        "price_min": event.price_min,
-        "price_max": event.price_max,
-        "currency": event.currency,
-        "category": event.category,
-        "tags": event.tags or [],
+        "categories": event.categories or [],
     }
 
 

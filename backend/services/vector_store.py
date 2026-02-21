@@ -96,16 +96,6 @@ def _passes_filters(payload: dict[str, Any], filters: dict[str, Any] | None) -> 
         if start_time_epoch > filters["start_time_epoch_lte"]:
             return False
 
-    price_min = payload.get("price_min")
-    price_max = payload.get("price_max")
-    if filters.get("budget_min") is not None:
-        if price_max is not None and price_max < filters["budget_min"]:
-            return False
-
-    if filters.get("budget_max") is not None:
-        if price_min is not None and price_min > filters["budget_max"]:
-            return False
-
     excluded_ids = set(filters.get("exclude_event_ids") or [])
     if payload.get("event_id") in excluded_ids:
         return False
@@ -173,6 +163,7 @@ class QdrantVectorStore(VectorStore):
                 query_filter=query_filter,
                 with_payload=True,
             )
+            print('num hits:', len(hits))
         except TypeError:
             # Compatibility with newer qdrant-client API.
             hits = self.client.query_points(
@@ -182,6 +173,7 @@ class QdrantVectorStore(VectorStore):
                 query_filter=query_filter,
                 with_payload=True,
             ).points
+            print('num hits with new api:', len(hits))
 
         matches: list[VectorMatch] = []
         for item in hits:
@@ -215,22 +207,6 @@ def _build_qdrant_filter(filters: dict[str, Any] | None):
             qmodels.FieldCondition(
                 key="start_time_epoch",
                 range=qmodels.Range(lte=float(filters["start_time_epoch_lte"])),
-            )
-        )
-
-    if filters.get("budget_min") is not None:
-        must.append(
-            qmodels.FieldCondition(
-                key="price_max",
-                range=qmodels.Range(gte=float(filters["budget_min"])),
-            )
-        )
-
-    if filters.get("budget_max") is not None:
-        must.append(
-            qmodels.FieldCondition(
-                key="price_min",
-                range=qmodels.Range(lte=float(filters["budget_max"])),
             )
         )
 
