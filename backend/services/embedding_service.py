@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 import hashlib
+import json
 import math
 import re
 from typing import Iterable
@@ -116,6 +117,45 @@ Best matching categories:"""
                 validated_categories.append(canonical)
 
     return validated_categories if validated_categories else ["General Entertainment"]
+
+
+def classify_text_to_vibes(text: str, api_key: str, model: str = "gemini-2.0-flash-exp") -> list[str]:
+    """
+    Classify activity text into canonical vibes using Gemini.
+    Mirrors api/categorize_activity.py but operates on the 11-dim vibe taxonomy.
+    """
+    from backend.services.vector_service import VIBES
+
+    genai.configure(api_key=api_key)
+    vibe_list = "\n".join(f"- {v}" for v in VIBES)
+
+    prompt = f"""You are an activity classifier. The user wants to do the following activity:
+
+"{text}"
+
+Your task is to classify this activity using the vibe taxonomy below.
+
+Rules:
+1. Return valid JSON with exactly one key: "vibes" (array of strings).
+2. "vibes" must contain one or more values copied verbatim from the Vibes list.
+3. Do NOT invent new values or modify any name.
+4. Return only the JSON object — no explanation or extra text.
+
+Vibes:
+{vibe_list}
+
+JSON:"""
+
+    gemini_model = genai.GenerativeModel(model)
+    response = gemini_model.generate_content(
+        prompt,
+        generation_config={"response_mime_type": "application/json"},
+    )
+
+    result = json.loads(response.text.strip())
+    result_vibes = result.get("vibes", [])
+    valid_vibes = [v for v in result_vibes if v in VIBES]
+    return valid_vibes or ["Social"]
 
 
 def extract_interest_profile(

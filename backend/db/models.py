@@ -50,6 +50,7 @@ class UserProfile(db.Model):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     user_id: Mapped[str] = mapped_column(String(128), unique=True, nullable=False, index=True)
+    display_name: Mapped[str | None] = mapped_column(String(128), nullable=True, index=True)
 
     raw_text: Mapped[str | None] = mapped_column(Text, nullable=True)
     cleaned_text: Mapped[str | None] = mapped_column(Text, nullable=True)
@@ -69,6 +70,17 @@ class UserProfile(db.Model):
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False
     )
+
+
+class Friendship(db.Model):
+    __tablename__ = "friendships"
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    friend_id: Mapped[str] = mapped_column(String(128), nullable=False, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+
+    __table_args__ = (db.UniqueConstraint("user_id", "friend_id", name="uq_friendship"),)
 
 
 class Feedback(db.Model):

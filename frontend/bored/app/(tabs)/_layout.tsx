@@ -14,7 +14,9 @@ function FloatingTabBar({ state, descriptors, navigation }: any) {
   const icons: Record<string, { name: any; label: string }> = {
     index: { name: 'magnifyingglass', label: 'Search' },
     results: { name: 'list.bullet', label: 'Results' },
-    explore: { name: 'paperplane.fill', label: 'Explore' },
+    explore: { name: 'person.2.fill', label: 'Friends' },
+    groups: { name: 'person.3.fill', label: 'Groups' },
+    profile: { name: 'person.crop.circle', label: 'Profile' },
   };
 
   if (!tabBarVisible) return null;
@@ -46,7 +48,7 @@ function FloatingTabBar({ state, descriptors, navigation }: any) {
             >
               <IconSymbol
                 name={icon.name}
-                size={24}
+                size={22}
                 color={isFocused ? '#2D2D2D' : '#BBBBBB'}
               />
               <Text
@@ -76,6 +78,8 @@ export default function TabLayout() {
       <Tabs.Screen name="index" />
       <Tabs.Screen name="results" />
       <Tabs.Screen name="explore" />
+      <Tabs.Screen name="groups" />
+      <Tabs.Screen name="profile" />
     </Tabs>
   );
 }
@@ -93,9 +97,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     backgroundColor: '#FFFFFF',
     borderRadius: 32,
-    paddingHorizontal: 32,
+    paddingHorizontal: 20,
     paddingVertical: 12,
-    gap: 36,
+    gap: 18,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.10,
@@ -107,9 +111,10 @@ const styles = StyleSheet.create({
   tabItem: {
     alignItems: 'center',
     gap: 2,
+    minWidth: 44,
   },
   tabLabel: {
-    fontSize: 11,
+    fontSize: 10,
     fontWeight: '600',
     fontFamily: Fonts.rounded,
   },

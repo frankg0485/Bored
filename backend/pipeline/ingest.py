@@ -11,6 +11,120 @@ from backend.db.models import Event
 from backend.extensions import db
 from backend.pipeline.schema import EventRecord
 
+# Maps Google Places API types → canonical vibes.
+# Used to auto-populate vibes when a record has no vibes but has Places-style categories.
+_PLACES_TYPE_TO_VIBES: dict[str, list[str]] = {
+    # Active & Outdoors
+    "park": ["Active & Outdoors"],
+    "national_park": ["Active & Outdoors", "Travel"],
+    "nature_preserve": ["Active & Outdoors"],
+    "botanical_garden": ["Active & Outdoors", "Culture"],
+    "athletic_field": ["Active & Outdoors"],
+    "sports_complex": ["Active & Outdoors"],
+    "sports_activity_location": ["Active & Outdoors"],
+    "swimming_pool": ["Active & Outdoors", "Health"],
+    "golf_course": ["Active & Outdoors"],
+    "tennis_court": ["Active & Outdoors", "Health"],
+    "skateboard_park": ["Active & Outdoors", "Fun & Games"],
+    "stadium": ["Active & Outdoors", "Social"],
+    "arena": ["Active & Outdoors", "Social"],
+    "ferris_wheel": ["Fun & Games", "Active & Outdoors"],
+    # Culture
+    "museum": ["Culture"],
+    "art_museum": ["Culture"],
+    "history_museum": ["Culture"],
+    "historical_landmark": ["Culture"],
+    "historical_place": ["Culture"],
+    "tourist_attraction": ["Culture", "Social"],
+    "sculpture": ["Culture"],
+    "zoo": ["Culture", "Fun & Games"],
+    "performing_arts_theater": ["Culture", "Nightlife"],
+    "library": ["Culture", "Chill & Study"],
+    # Food & Drink
+    "restaurant": ["Food & Drink"],
+    "american_restaurant": ["Food & Drink"],
+    "barbecue_restaurant": ["Food & Drink"],
+    "breakfast_restaurant": ["Food & Drink"],
+    "brunch_restaurant": ["Food & Drink"],
+    "hamburger_restaurant": ["Food & Drink"],
+    "caribbean_restaurant": ["Food & Drink"],
+    "deli": ["Food & Drink"],
+    "diner": ["Food & Drink"],
+    "family_restaurant": ["Food & Drink"],
+    "fast_food_restaurant": ["Food & Drink"],
+    "fine_dining_restaurant": ["Food & Drink"],
+    "hot_dog_restaurant": ["Food & Drink"],
+    "mexican_restaurant": ["Food & Drink"],
+    "middle_eastern_restaurant": ["Food & Drink"],
+    "persian_restaurant": ["Food & Drink"],
+    "seafood_restaurant": ["Food & Drink"],
+    "steak_house": ["Food & Drink"],
+    "cafe": ["Food & Drink", "Chill & Study"],
+    "bakery": ["Food & Drink"],
+    "snack_bar": ["Food & Drink"],
+    "food_court": ["Food & Drink"],
+    "food_store": ["Food & Drink"],
+    "grocery_store": ["Food & Drink", "Shopping"],
+    "supermarket": ["Food & Drink", "Shopping"],
+    "health_food_store": ["Food & Drink", "Health"],
+    "market": ["Food & Drink", "Shopping"],
+    "meal_takeaway": ["Food & Drink"],
+    # Nightlife
+    "bar": ["Nightlife", "Food & Drink"],
+    "cocktail_bar": ["Nightlife", "Food & Drink"],
+    "beer_garden": ["Nightlife", "Food & Drink"],
+    "lounge_bar": ["Nightlife", "Food & Drink"],
+    "sports_bar": ["Nightlife", "Food & Drink"],
+    "wine_bar": ["Nightlife", "Food & Drink"],
+    "night_club": ["Nightlife"],
+    "karaoke": ["Nightlife", "Fun & Games"],
+    # Fun & Games
+    "amusement_center": ["Fun & Games"],
+    "bowling_alley": ["Fun & Games"],
+    "movie_theater": ["Fun & Games", "Culture"],
+    "video_arcade": ["Fun & Games"],
+    "event_venue": ["Social", "Fun & Games"],
+    "wedding_venue": ["Social"],
+    # Health
+    "gym": ["Health", "Active & Outdoors"],
+    "fitness_center": ["Health", "Active & Outdoors"],
+    "yoga_studio": ["Health"],
+    "spa": ["Health"],
+    "sauna": ["Health"],
+    "public_bath": ["Health"],
+    "tanning_studio": ["Health"],
+    "sports_coaching": ["Health", "Active & Outdoors"],
+    "sports_school": ["Health", "Active & Outdoors"],
+    # Shopping
+    "shopping_mall": ["Shopping"],
+    "store": ["Shopping"],
+    "clothing_store": ["Shopping"],
+    "womens_clothing_store": ["Shopping"],
+    "electronics_store": ["Shopping"],
+    "jewelry_store": ["Shopping"],
+    "shoe_store": ["Shopping"],
+    "book_store": ["Shopping", "Chill & Study"],
+    "gift_shop": ["Shopping"],
+    "toy_store": ["Shopping", "Fun & Games"],
+    "home_goods_store": ["Shopping"],
+    "home_improvement_store": ["Shopping"],
+    "hardware_store": ["Shopping"],
+    "furniture_store": ["Shopping"],
+    "sporting_goods_store": ["Shopping", "Active & Outdoors"],
+    "cosmetics_store": ["Shopping"],
+    "florist": ["Shopping"],
+    "department_store": ["Shopping"],
+    "liquor_store": ["Shopping", "Food & Drink"],
+    "convenience_store": ["Shopping"],
+    "drugstore": ["Shopping"],
+    # Travel
+    "hotel": ["Travel"],
+    "lodging": ["Travel"],
+    # Social
+    "place_of_worship": ["Social"],
+    "mosque": ["Social"],
+}
+
 
 def _to_float(value: Any) -> float | None:
     """Convert value to float if possible"""
@@ -65,19 +179,36 @@ def _normalize_row(row: dict[str, Any], source_name: str | None = None) -> Event
     end_local = (row.get("end_local") or row.get("end_time") or "").strip() or None
     description = (row.get("description") or "").strip() or None
 
-    # Extract lat/lng from location array [lng, lat]
+    # Extract lat/lng. Default format is [lng, lat] but Google Places exports
+    # use [lat, lng]. Detect the order: if the first value is smaller in absolute
+    # magnitude it's almost certainly latitude (US cities: lat ~25-50, lng ~-65 to -125).
     location = row.get("location")
     lat = None
     lng = None
     if isinstance(location, list) and len(location) >= 2:
-        lng = _to_float(location[0])
-        lat = _to_float(location[1])
+        val0 = _to_float(location[0])
+        val1 = _to_float(location[1])
+        if val0 is not None and val1 is not None:
+            if abs(val0) < abs(val1):
+                # [lat, lng] order (Google Places style)
+                lat, lng = val0, val1
+            else:
+                # [lng, lat] order (standard pipeline style)
+                lng, lat = val0, val1
 
     categories = _as_categories(row.get("categories"))
 
     # v3 taxonomy fields: vibes (list) and parent_category (str)
     vibes = _as_categories(row.get("vibes"))
     parent_category = (row.get("parent_category") or "").strip() or None
+
+    # If no vibes were supplied, try to derive them from Google Places category types.
+    if not vibes and categories:
+        derived: dict[str, None] = {}  # ordered dedup
+        for cat in categories:
+            for vibe in _PLACES_TYPE_TO_VIBES.get(cat, []):
+                derived[vibe] = None
+        vibes = list(derived.keys())
 
     record = EventRecord(
         title=title,

@@ -3,46 +3,49 @@ import { StyleSheet, View, Text, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Fonts } from '@/constants/theme';
 
-const RESULTS = [
+type Result = {
+  id: string;
+  category: string;
+  title: string;
+  description: string;
+  time: string;
+};
+
+const RESULTS: Result[] = [
   {
     id: '1',
-    title: 'Jazz Night at The Blue Note',
     category: 'Music',
-    distance: '2.3 mi',
-    time: 'Tonight, 8 PM',
-    description: 'Live jazz trio performing classic standards and modern improvisation.',
+    title: 'Jazz Night at Kimball House',
+    description: 'Live jazz quartet performing classics and originals in an intimate candlelit setting.',
+    time: 'Tonight, 8:00 PM',
   },
   {
     id: '2',
-    title: 'Sunset Hike at Piedmont Park',
     category: 'Outdoors',
-    distance: '4.1 mi',
-    time: 'Tomorrow, 5 PM',
-    description: 'Guided sunset hike with amazing city skyline views.',
+    title: 'Sunset Hike at Stone Mountain',
+    description: 'Guided evening hike to the summit with panoramic Atlanta skyline views.',
+    time: 'Tonight, 6:30 PM',
   },
   {
     id: '3',
+    category: 'Workshop',
     title: 'Pottery Workshop',
-    category: 'Art',
-    distance: '1.8 mi',
-    time: 'Sat, 11 AM',
-    description: 'Hands-on wheel throwing class for all skill levels. Materials included.',
+    description: 'Beginner-friendly wheel throwing class. All materials provided. Small groups only.',
+    time: 'Tomorrow, 11:00 AM',
   },
   {
     id: '4',
-    title: 'Food Truck Festival',
     category: 'Food',
-    distance: '3.5 mi',
-    time: 'This Weekend',
-    description: '20+ local food trucks with live music and lawn games.',
+    title: 'Ponce City Market Food Truck Fest',
+    description: 'Over 20 local food trucks gathered for an evening of bites, drinks, and live music.',
+    time: 'Tomorrow, 5:00 PM',
   },
   {
     id: '5',
-    title: 'Morning Yoga in the Park',
-    category: 'Fitness',
-    distance: '0.8 mi',
-    time: 'Daily, 7 AM',
-    description: 'Free community yoga session. Bring your own mat.',
+    category: 'Wellness',
+    title: 'Morning Yoga in Piedmont Park',
+    description: 'All-levels outdoor flow session led by certified instructors. Bring your own mat.',
+    time: 'Sat, Mar 1, 8:00 AM',
   },
 ];
 
@@ -51,25 +54,26 @@ export default function ResultsScreen() {
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
-      <View style={styles.resultsHeader}>
-        <Text style={styles.resultsTitle}>Here's what we found</Text>
+      <View style={styles.header}>
+        <Text style={styles.headerTitle}>Results</Text>
+        <Text style={styles.headerSub}>Here's what's happening nearby</Text>
       </View>
+
       <ScrollView
-        style={styles.resultsList}
-        contentContainerStyle={styles.resultsListContent}
+        style={styles.list}
+        contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
       >
         {RESULTS.map((item) => (
-          <View key={item.id} style={styles.resultCard}>
-            <View style={styles.resultCardHeader}>
-              <View style={styles.resultCategoryBadge}>
-                <Text style={styles.resultCategoryText}>{item.category}</Text>
+          <View key={item.id} style={styles.card}>
+            <View style={styles.cardHeader}>
+              <View style={styles.badge}>
+                <Text style={styles.badgeText}>{item.category}</Text>
               </View>
-              <Text style={styles.resultDistance}>{item.distance}</Text>
             </View>
-            <Text style={styles.resultCardTitle}>{item.title}</Text>
-            <Text style={styles.resultCardDescription}>{item.description}</Text>
-            <Text style={styles.resultCardTime}>{item.time}</Text>
+            <Text style={styles.cardTitle}>{item.title}</Text>
+            <Text style={styles.cardDescription}>{item.description}</Text>
+            <Text style={styles.cardTime}>{item.time}</Text>
           </View>
         ))}
       </ScrollView>
@@ -82,27 +86,34 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: '#F5F0EB',
   },
-  resultsHeader: {
+  header: {
     paddingHorizontal: 24,
     paddingTop: 12,
-    paddingBottom: 12,
+    paddingBottom: 16,
   },
-  resultsTitle: {
-    fontSize: 28,
+  headerTitle: {
+    fontSize: 34,
     fontWeight: '800',
     fontFamily: Fonts.rounded,
     color: '#2D2D2D',
     letterSpacing: -0.5,
   },
-  resultsList: {
+  headerSub: {
+    fontSize: 14,
+    fontWeight: '500',
+    fontFamily: Fonts.rounded,
+    color: '#999',
+    marginTop: 4,
+  },
+  list: {
     flex: 1,
   },
-  resultsListContent: {
+  listContent: {
     paddingHorizontal: 20,
     paddingBottom: 120,
     gap: 14,
   },
-  resultCard: {
+  card: {
     backgroundColor: '#FFFFFF',
     borderRadius: 20,
     padding: 18,
@@ -112,19 +123,17 @@ const styles = StyleSheet.create({
     shadowRadius: 10,
     elevation: 3,
   },
-  resultCardHeader: {
+  cardHeader: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
     marginBottom: 8,
   },
-  resultCategoryBadge: {
+  badge: {
     backgroundColor: '#F3F3F3',
     borderRadius: 12,
     paddingHorizontal: 10,
     paddingVertical: 4,
   },
-  resultCategoryText: {
+  badgeText: {
     fontSize: 12,
     fontWeight: '600',
     fontFamily: Fonts.rounded,
@@ -132,27 +141,21 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: 0.5,
   },
-  resultDistance: {
-    fontSize: 13,
-    fontWeight: '500',
-    fontFamily: Fonts.rounded,
-    color: '#999',
-  },
-  resultCardTitle: {
+  cardTitle: {
     fontSize: 18,
     fontWeight: '700',
     fontFamily: Fonts.rounded,
     color: '#2D2D2D',
     marginBottom: 6,
   },
-  resultCardDescription: {
+  cardDescription: {
     fontSize: 14,
     fontFamily: Fonts.sans,
     color: '#666',
     lineHeight: 20,
-    marginBottom: 8,
+    marginBottom: 10,
   },
-  resultCardTime: {
+  cardTime: {
     fontSize: 13,
     fontWeight: '600',
     fontFamily: Fonts.rounded,

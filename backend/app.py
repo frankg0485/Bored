@@ -50,6 +50,8 @@ def register_routes(app: Flask) -> None:
     from backend.pipeline.routes.health import health_bp
     from backend.pipeline.routes.plan import plan_bp
     from backend.pipeline.routes.recommend import recommend_bp
+    from backend.pipeline.routes.friends import friends_bp
+    from backend.pipeline.routes.search import search_bp
     from backend.pipeline.routes.user import user_bp
 
     app.register_blueprint(health_bp)
@@ -59,6 +61,8 @@ def register_routes(app: Flask) -> None:
     app.register_blueprint(recommend_bp)
     app.register_blueprint(feedback_bp)
     app.register_blueprint(group_bp)
+    app.register_blueprint(search_bp)
+    app.register_blueprint(friends_bp)
 
 
 def register_error_handlers(app: Flask) -> None:
