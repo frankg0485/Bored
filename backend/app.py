@@ -1,0 +1,68 @@
+from __future__ import annotations
+
+import logging
+from typing import Any
+
+from flask import Flask, jsonify
+
+from backend.config import from_env
+from backend.extensions import db
+from backend.services.vector_store import create_vector_store
+
+
+def create_app(config_object: Any | None = None) -> Flask:
+    app = Flask(__name__)
+    app.config.from_mapping(from_env())
+
+    if config_object is not None:
+        if isinstance(config_object, dict):
+            app.config.update(config_object)
+        else:
+            app.config.from_object(config_object)
+
+    _configure_logging(app)
+
+    db.init_app(app)
+
+    with app.app_context():
+        from backend.db import models  # noqa: F401
+
+        db.create_all()
+        app.extensions["vector_store"] = create_vector_store(app.config)
+
+    register_routes(app)
+    register_error_handlers(app)
+    return app
+
+
+def register_routes(app: Flask) -> None:
+    from backend.routes.admin import admin_bp
+    from backend.routes.feedback import feedback_bp
+    from backend.routes.health import health_bp
+    from backend.routes.plan import plan_bp
+    from backend.routes.user import user_bp
+
+    app.register_blueprint(health_bp)
+    app.register_blueprint(admin_bp)
+    app.register_blueprint(user_bp)
+    app.register_blueprint(plan_bp)
+    app.register_blueprint(feedback_bp)
+
+
+def register_error_handlers(app: Flask) -> None:
+    @app.errorhandler(ValueError)
+    def handle_value_error(error: ValueError):
+        return jsonify({"error": str(error)}), 400
+
+    @app.errorhandler(404)
+    def handle_not_found(_error):
+        return jsonify({"error": "not found"}), 404
+
+    @app.errorhandler(Exception)
+    def handle_unknown_error(error: Exception):
+        app.logger.exception("Unhandled server error", exc_info=error)
+        return jsonify({"error": "internal server error"}), 500
+
+
+def _configure_logging(app: Flask) -> None:
+    logging.basicConfig(level=app.config.get("LOG_LEVEL", "INFO"))

@@ -1,0 +1,45 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: bored
+      POSTGRES_PASSWORD: bored
+      POSTGRES_DB: bored
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  qdrant:
+    image: qdrant/qdrant:v1.13.4
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  backend:
+    build: .
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://bored:bored@postgres:5432/bored
+      VECTOR_DB_PROVIDER: qdrant
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_COLLECTION: events
+      EMBEDDING_DIM: 64
+      DEFAULT_CANDIDATE_K: 100
+      DEFAULT_PLAN_K: 10
+      LOG_LEVEL: INFO
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./:/app
+    depends_on:
+      - postgres
+      - qdrant
+
+volumes:
+  postgres_data:
+  qdrant_data:
