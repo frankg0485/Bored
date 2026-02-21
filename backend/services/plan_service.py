@@ -1,15 +1,33 @@
 from __future__ import annotations
 
+import csv
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
+import os
 from typing import Any
 
 from flask import current_app
 
 from backend.db.models import Event, UserProfile
 from backend.extensions import db
-from backend.services.embedding_service import InterestProfile, deterministic_embedding, extract_interest_profile
+from backend.services.embedding_service import InterestProfile, build_event_embedding, extract_interest_profile
 from backend.services.vector_store import VectorMatch, VectorStore
+
+
+def _load_categories() -> list[str]:
+    """Load categories from CSV file"""
+    categories_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "api", "categories.csv")
+    categories = []
+    try:
+        with open(categories_path, 'r', encoding='utf-8') as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                if 'Category Name' in row:
+                    categories.append(row['Category Name'])
+    except Exception as e:
+        print(f"Warning: Failed to load categories from {categories_path}: {e}")
+        categories = ["General Entertainment"]  # Fallback
+    return categories
 
 
 def _parse_start_local(start_local: str) -> datetime:
@@ -52,15 +70,21 @@ class PlanService:
             profile = UserProfile(user_id=user_id)
             db.session.add(profile)
 
+        available_categories = _load_categories()
+        api_key = current_app.config.get("GEMINI_API_KEY")
+        model = current_app.config.get("GEMINI_MODEL", "gemini-2.0-flash-exp")
+
         interest = extract_interest_profile(
-            text or profile.raw_text,
-            tags or profile.tags,
-            enable_gemini=bool(current_app.config.get("ENABLE_GEMINI", False)),
+            text=text or profile.raw_text,
+            explicit_categories=tags or profile.tags,
+            available_categories=available_categories,
+            api_key=api_key,
+            model=model,
         )
 
         profile.raw_text = text if text is not None else profile.raw_text
         profile.cleaned_text = interest.cleaned_text
-        profile.tags = interest.tags
+        profile.tags = interest.categories
 
         merged_saved = set(profile.saved_event_ids or [])
         merged_ignored = set(profile.ignored_event_ids or [])
@@ -78,7 +102,7 @@ class PlanService:
 
         return {
             "user_id": profile.user_id,
-            "tags": profile.tags,
+            "categories": profile.tags,
             "saved_event_ids": profile.saved_event_ids,
             "ignored_event_ids": profile.ignored_event_ids,
         }
@@ -98,7 +122,7 @@ class PlanService:
                 user_id=request.user_id,
                 raw_text=request.text,
                 cleaned_text=profile_interest.cleaned_text,
-                tags=profile_interest.tags,
+                tags=profile_interest.categories,
                 embedding=user_vector,
                 saved_event_ids=[],
                 ignored_event_ids=[],
@@ -109,7 +133,7 @@ class PlanService:
             # Keep profile in sync when /plan receives fresher interests.
             profile.raw_text = request.text if request.text is not None else profile.raw_text
             profile.cleaned_text = profile_interest.cleaned_text
-            profile.tags = profile_interest.tags
+            profile.tags = profile_interest.categories
             profile.embedding = user_vector
             db.session.commit()
 
@@ -130,24 +154,24 @@ class PlanService:
             "exclude_event_ids": sorted(exclude_ids),
         }
 
-        has_tag_preferences = bool(profile_interest.tags)
+        has_tag_preferences = bool(profile_interest.categories)
 
         strict_filters = dict(base_filters)
         if has_tag_preferences:
-            strict_filters["tags_any"] = profile_interest.tags
+            strict_filters["tags_any"] = profile_interest.categories
 
         strict_matches = self.vector_store.search(user_vector, top_k=candidate_k, filters=strict_filters)
         print("len strict matches:", len(strict_matches))
         strict_filtered = self._post_filter(
             strict_matches,
-            profile_interest.tags,
+            profile_interest.categories,
             request,
             exclude_ids,
             now_utc,
             require_tag_overlap=has_tag_preferences,
         )
         print("len strict filtered", len(strict_filtered))
-        selected = self._rerank_with_diversity(strict_filtered, profile_interest.tags, now_utc, k)
+        selected = self._rerank_with_diversity(strict_filtered, profile_interest.categories, now_utc, k)
 
         if has_tag_preferences and len(selected) < k:
             selected_ids = {match.event_id for match, _score in selected}
@@ -162,7 +186,7 @@ class PlanService:
             )
             relaxed_filtered = self._post_filter(
                 relaxed_matches,
-                profile_interest.tags,
+                profile_interest.categories,
                 request,
                 relaxed_exclude_ids,
                 now_utc,
@@ -172,7 +196,7 @@ class PlanService:
             selected.extend(
                 self._rerank_with_diversity(
                     relaxed_filtered,
-                    profile_interest.tags,
+                    profile_interest.categories,
                     now_utc,
                     needed,
                 )
@@ -193,7 +217,7 @@ class PlanService:
                 {
                     "event_id": event.id,
                     "score": round(final_score, 6),
-                    "why": self._build_why(event, profile_interest.tags, request, now_utc),
+                    "why": self._build_why(event, profile_interest.categories, request, now_utc),
                     "event": serialize_event(event),
                 }
             )
@@ -214,14 +238,20 @@ class PlanService:
         if base_tags is None and profile is not None:
             base_tags = profile.tags
 
+        available_categories = _load_categories()
+        api_key = current_app.config.get("GEMINI_API_KEY")
+        model = current_app.config.get("GEMINI_MODEL", "gemini-2.0-flash-exp")
+
         return extract_interest_profile(
-            base_text,
-            base_tags,
-            enable_gemini=bool(current_app.config.get("ENABLE_GEMINI", False)),
+            text=base_text,
+            explicit_categories=base_tags,
+            available_categories=available_categories,
+            api_key=api_key,
+            model=model,
         )
 
     def _resolve_user_vector(self, profile: UserProfile | None, interest: InterestProfile) -> list[float]:
-        if profile and profile.embedding and interest.cleaned_text == (profile.cleaned_text or "") and interest.tags == (
+        if profile and profile.embedding and interest.cleaned_text == (profile.cleaned_text or "") and interest.categories == (
             profile.tags or []
         ):
             return list(profile.embedding)
@@ -232,9 +262,18 @@ class PlanService:
         return vector
 
     def _embed_interest(self, interest: InterestProfile) -> list[float]:
+        """Generate embedding for user interest using Gemini API"""
         dim = int(current_app.config["EMBEDDING_DIM"])
-        text = f"{interest.cleaned_text}\n{' '.join(interest.tags)}"
-        return deterministic_embedding(text, dim)
+        api_key = current_app.config.get("GEMINI_API_KEY")
+        embedding_model = current_app.config.get("GEMINI_EMBEDDING_MODEL", "text-embedding-004")
+
+        # Use categories for embedding (user interests are categorized)
+        return build_event_embedding(
+            categories=interest.categories,
+            api_key=api_key,
+            embedding_model=embedding_model,
+            dim=dim
+        )
 
     def _post_filter(
         self,
