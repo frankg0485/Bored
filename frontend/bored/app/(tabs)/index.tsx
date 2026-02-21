@@ -133,7 +133,7 @@ export default function HomeScreen() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           user_id: Config.USER_ID,
-          k: 5,
+          k: 15,
           days_ahead: 30,
           text: text || undefined,
           tags: selectedTags.length > 0 ? selectedTags : undefined,
