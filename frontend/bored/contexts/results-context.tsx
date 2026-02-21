@@ -1,65 +1,42 @@
 import React, { createContext, useContext, useState } from 'react';
 
-export type SearchEvent = {
-  id: number;
-  title: string;
-  description: string | null;
-  start_local: string;
-  end_local: string | null;
-  lat: number | null;
-  lng: number | null;
-  categories: string[];
-  vibes: string[];
-  parent_category: string | null;
-};
-
 export type EventResult = {
   event_id: number;
   score: number;
-  event: SearchEvent;
+  why: string;
+  event: {
+    id: number;
+    title: string;
+    description: string;
+    start_local: string;
+    end_local: string;
+    lat: number | null;
+    lng: number | null;
+    categories: string[];
+    vibes: string[];
+    parent_category: string | null;
+  };
 };
 
 type ResultsContextType = {
   results: EventResult[];
-  vibes: string[];
-  searchText: string;
-  apiError: string | null;
-  setSearchResults: (
-    results: EventResult[],
-    vibes: string[],
-    searchText: string,
-    apiError?: string | null
-  ) => void;
+  setResults: (results: EventResult[]) => void;
+  isLoading: boolean;
+  setIsLoading: (loading: boolean) => void;
 };
 
 const ResultsContext = createContext<ResultsContextType>({
   results: [],
-  vibes: [],
-  searchText: '',
-  apiError: null,
-  setSearchResults: () => {},
+  setResults: () => {},
+  isLoading: false,
+  setIsLoading: () => {},
 });
 
 export function ResultsProvider({ children }: { children: React.ReactNode }) {
   const [results, setResults] = useState<EventResult[]>([]);
-  const [vibes, setVibes] = useState<string[]>([]);
-  const [searchText, setSearchText] = useState('');
-  const [apiError, setApiError] = useState<string | null>(null);
-
-  const setSearchResults = (
-    r: EventResult[],
-    v: string[],
-    text: string,
-    error: string | null = null
-  ) => {
-    setResults(r);
-    setVibes(v);
-    setSearchText(text);
-    setApiError(error);
-  };
-
+  const [isLoading, setIsLoading] = useState(false);
   return (
-    <ResultsContext.Provider value={{ results, vibes, searchText, apiError, setSearchResults }}>
+    <ResultsContext.Provider value={{ results, setResults, isLoading, setIsLoading }}>
       {children}
     </ResultsContext.Provider>
   );

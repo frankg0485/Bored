@@ -57,6 +57,8 @@ class RecommendService:
     def recommend(
         self,
         user_id: str,
+        mode: str,
+        text: str | None = None,
         lat: float | None = None,
         lng: float | None = None,
         radius_km: float = DEFAULT_RADIUS_KM,
@@ -65,8 +67,11 @@ class RecommendService:
         """
         Return the single best event for a user.
 
+        Fuzzy mode: Uses user's stored vibe_weights (11-dim vibe vector)
+        Specific mode: Extracts categories from text and generates category embedding (64-dim)
+
         Steps:
-          1. Load user profile + embedding.
+          1. Determine mode and generate appropriate query vector
           2. Search vector store for upcoming candidates (time-filtered).
           3. Post-filter by geo radius if lat/lng are given.
           4. Return the top-scored candidate as the "decision".
@@ -74,12 +79,69 @@ class RecommendService:
         now_epoch = int(datetime.now(timezone.utc).timestamp())
         vs = get_vector_service()
 
-        # ── 1. User vector ────────────────────────────────────────────────────
-        profile = (
-            db.session.query(UserProfile).filter_by(user_id=user_id).one_or_none()
-        )
-        user_vector = list(profile.embedding) if (profile and profile.embedding) else None
-        top_vibes = vs.top_vibes(user_vector, n=3) if user_vector else []
+        # ── 1. User vector and mode selection ─────────────────────────────────
+        profile = db.session.query(UserProfile).filter_by(user_id=user_id).one_or_none()
+
+        if mode == "fuzzy":
+            # Fuzzy mode: requires stored vibe_weights
+            if not profile or not profile.vibe_weights:
+                raise ValueError(
+                    "Fuzzy mode requires vibe_weights. "
+                    "Please set your vibe preferences via /user/interests first."
+                )
+            user_vector = vs.user_vector(profile.vibe_weights)
+            vector_name = "vibe"
+            top_vibes = vs.top_vibes(user_vector, n=3)
+
+        elif mode == "specific":
+            # Specific mode: requires text input
+            if not text:
+                raise ValueError("Specific mode requires 'text' input to extract categories.")
+
+            # Extract categories from text
+            from backend.services.embedding_service import (
+                extract_interest_profile,
+                gemini_embedding,
+                deterministic_embedding,
+            )
+            from backend.services.plan_service import _load_categories
+
+            available_categories = _load_categories()
+            api_key = current_app.config.get("GEMINI_API_KEY")
+            model = current_app.config.get("GEMINI_MODEL", "gemini-2.0-flash-exp")
+            category_model = current_app.config.get("GEMINI_CATEGORY_EMBEDDING_MODEL", "gemini-embedding-001")
+            category_dim = int(current_app.config.get("CATEGORY_DIM", 64))
+
+            interest = extract_interest_profile(
+                text=text,
+                explicit_categories=None,
+                available_categories=available_categories,
+                api_key=api_key,
+                model=model,
+            )
+
+            # Generate category embedding
+            category_text = " ".join(interest.categories) if interest.categories else "general"
+
+            if api_key:
+                try:
+                    user_vector = gemini_embedding(
+                        text=category_text,
+                        api_key=api_key,
+                        model=category_model,
+                        dim=category_dim
+                    )
+                except Exception as e:
+                    print(f"Warning: Gemini category embedding failed, using fallback: {e}")
+                    user_vector = deterministic_embedding(category_text, category_dim)
+            else:
+                user_vector = deterministic_embedding(category_text, category_dim)
+
+            vector_name = "category"
+            top_vibes = []  # Not applicable for specific mode
+
+        else:
+            raise ValueError(f"Invalid mode: {mode}. Must be 'fuzzy' or 'specific'.")
 
         # ── 2. Exclusion set ──────────────────────────────────────────────────
         excluded: set[int] = set(exclude_event_ids or [])
@@ -93,9 +155,8 @@ class RecommendService:
             "exclude_event_ids": sorted(excluded),
         }
 
-        query_vector = user_vector if user_vector else vs.zero_vector()
         candidates = self.vector_store.search(
-            query_vector, top_k=candidate_k, filters=filters
+            user_vector, top_k=candidate_k, filters=filters, vector_name=vector_name
         )
 
         # ── 4. Location filter ────────────────────────────────────────────────
@@ -110,6 +171,7 @@ class RecommendService:
         if not candidates:
             return {
                 "user_id": user_id,
+                "mode": mode,
                 "top_vibes": top_vibes,
                 "location_filtered": location_filtered,
                 "decision": None,
@@ -126,17 +188,20 @@ class RecommendService:
             # Stale index entry — shouldn't normally happen
             return {
                 "user_id": user_id,
+                "mode": mode,
                 "top_vibes": top_vibes,
                 "location_filtered": location_filtered,
                 "decision": None,
                 "message": "No matching events found.",
             }
 
-        # Which of the event's vibes does the user actually care about?
-        vibe_match = [
-            v for v in (event.vibes or [])
-            if v in VIBE_INDEX and user_vector and user_vector[VIBE_INDEX[v]] > 0.0
-        ]
+        # Which of the event's vibes does the user actually care about? (fuzzy mode only)
+        vibe_match = []
+        if mode == "fuzzy":
+            vibe_match = [
+                v for v in (event.vibes or [])
+                if v in VIBE_INDEX and user_vector[VIBE_INDEX[v]] > 0.0
+            ]
 
         # Distance to the event (only computed when the user provided location)
         distance_km: float | None = None
@@ -145,6 +210,7 @@ class RecommendService:
 
         return {
             "user_id": user_id,
+            "mode": mode,
             "top_vibes": top_vibes,
             "location_filtered": location_filtered,
             "decision": {
