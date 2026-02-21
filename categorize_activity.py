@@ -42,9 +42,10 @@ def build_prompt(user_input: str, categories: list[str]) -> str:
 Your task is to pick the single best matching category from the list below.
 
 Rules:
-1. You MUST return exactly one category name, copied verbatim from the list.
-2. Do NOT invent a new category or modify any category name.
-3. Do NOT include any explanation, punctuation, or extra text — only the category name.
+1. You MUST return exactly one or more category names, copied verbatim from the list.
+2. The categories should be a comma separated list (no spaces).
+3. Do NOT invent a new category or modify any category name.
+4. Do NOT include any explanation, punctuation, or extra text — only the category name.
 
 Categories:
 {category_list}
@@ -93,18 +94,20 @@ def main() -> None:
     response = model.generate_content(prompt)
     result = response.text.strip()
 
+    result_categories = result.split(',')
     # Validate the response is actually from the list
-    if result in categories:
-        print(f"\nCategory: {result}")
-    else:
-        # Try a case-insensitive match as a fallback
-        lower_map = {c.lower(): c for c in categories}
-        canonical = lower_map.get(result.lower())
-        if canonical:
-            print(f"\nCategory: {canonical}")
+    for category in result_categories:
+        if category in categories:
+            print(f"\nCategory: {category}")
         else:
-            print(f"\nGemini returned an unrecognized category: '{result}'")
-            print("(The model did not follow instructions — try rephrasing your activity.)")
+            # Try a case-insensitive match as a fallback
+            lower_map = {c.lower(): c for c in categories}
+            canonical = lower_map.get(category.lower())
+            if canonical:
+                print(f"\nCategory: {canonical}")
+            else:
+                print(f"\nGemini returned an unrecognized category: '{category}'")
+                print("(The model did not follow instructions — try rephrasing your activity.)")
 
 
 if __name__ == "__main__":
