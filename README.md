@@ -61,6 +61,8 @@ curl -X POST http://localhost:8000/admin/ingest \
 
 ### `POST /user/interests`
 
+stores users interests as vector for later retrieval and filtering in `/plan` endpoint
+
 ```bash
 curl -X POST http://localhost:8000/user/interests \
   -H "Content-Type: application/json" \
@@ -68,6 +70,8 @@ curl -X POST http://localhost:8000/user/interests \
 ```
 
 ### `POST /plan`
+
+generates top k recommendations for a user given their interests and constraints (time, budget, etc)
 
 ```bash
 curl -X POST http://localhost:8000/plan \
