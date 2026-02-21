@@ -19,8 +19,6 @@ def plan() -> tuple:
         k=payload.get("k"),
         candidate_k=payload.get("candidate_k"),
         days_ahead=payload.get("days_ahead"),
-        budget_min=payload.get("budget_min"),
-        budget_max=payload.get("budget_max"),
         exclude_event_ids=payload.get("exclude_event_ids"),
     )
 

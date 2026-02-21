@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
-Categorize events using Gemini AI
-Reads filtered events JSON, categorizes each event, and saves with categories field
+Categorize events using Gemini AI.
+Reads filtered events JSON, categorizes each event by vibe and parent category
+using the taxonomy from categories_v3.csv, and saves the enriched events.
 """
 
 import json
@@ -27,124 +28,111 @@ def load_env_file(path: str) -> dict[str, str]:
     return env
 
 
-def load_categories(csv_path: Path) -> list[str]:
-    """Load categories from CSV file"""
-    categories = []
+def load_categories_v3(csv_path: Path) -> dict:
+    """Load unique vibes and parent categories from categories_v3.csv."""
+    vibes: set[str] = set()
+    parent_categories: set[str] = set()
     with open(csv_path, newline="", encoding="utf-8") as f:
-        reader = csv.reader(f)
-        next(reader)  # skip header
+        reader = csv.DictReader(f)
         for row in reader:
-            if row and row[0].strip():
-                categories.append(row[0].strip())
-    return categories
+            if row.get("Vibe"):
+                vibes.add(row["Vibe"].strip())
+            if row.get("Parent_Category"):
+                parent_categories.add(row["Parent_Category"].strip())
+    return {
+        "vibes": sorted(vibes),
+        "parent_categories": sorted(parent_categories),
+    }
 
 
-def build_categorization_prompt(title: str, description: str, categories: list[str]) -> str:
-    """Build prompt for Gemini to categorize an event"""
-    category_list = "\n".join(f"- {c}" for c in categories)
-
-    # Combine title and description for context
-    event_info = f"Title: {title}\nDescription: {description}"
-
-    return f"""You are an event classifier. You need to categorize the following event:
-
-{event_info}
-
-Your task is to pick one or more best matching categories from the list below.
-
-Rules:
-1. You MUST return one or more category names, copied verbatim from the list.
-2. The categories should be a comma separated list (no spaces after commas).
-3. Do NOT invent a new category or modify any category name.
-4. Do NOT include any explanation, punctuation, or extra text — only the category names.
-5. Choose the most specific categories that apply to this event.
-6. You may return multiple categories if the event fits multiple types (e.g., a music festival could be "Music Festival,Concert Hall").
-
-Categories:
-{category_list}
-
-Best matching categories:"""
-
-
-def categorize_events_in_batches(events: list[dict], categories: list[str], model, batch_size: int = 30) -> list[dict]:
+def categorize_events_in_batches(
+    events: list[dict],
+    vibes: list[str],
+    parent_categories: list[str],
+    model,
+    batch_size: int = 30,
+) -> list[dict]:
     """
-    Process events in batches to respect the 15 RPM free tier limit 
+    Process events in batches to respect the 15 RPM free tier limit
     while maximizing the 1M token context window.
+    Each event is enriched with "vibes" (list) and "parent_category" (str).
     """
-    category_list = "\n".join(f"- {c}" for c in categories)
+    vibe_list = "\n".join(f"- {v}" for v in vibes)
+    parent_list = "\n".join(f"- {p}" for p in parent_categories)
     categorized_events = []
-    
+
     print("-" * 80)
     print(f"Categorizing {len(events)} events in batches of {batch_size}...")
-    
+
     for i in range(0, len(events), batch_size):
-        batch = events[i:i + batch_size]
+        batch = events[i : i + batch_size]
         batch_num = i // batch_size + 1
         total_batches = (len(events) + batch_size - 1) // batch_size
         print(f"Processing batch {batch_num}/{total_batches} ({len(batch)} events)...")
-        
-        # Prepare a lightweight version of events for the prompt to save tokens
+
         events_for_prompt = [
             {
-                "id": j, # Use a local index to map responses back to the original event
-                "title": ev.get("title", "Untitled"), 
-                "description": ev.get("description", "")
+                "id": j,
+                "title": ev.get("title", "Untitled"),
+                "description": ev.get("description", ""),
             }
             for j, ev in enumerate(batch)
         ]
-        
-        prompt = f"""You are an expert event classifier. You are provided with a JSON list of events. 
-Categorize each event using ONLY the following categories. 
+
+        prompt = f"""You are an expert event classifier. Categorize each event using ONLY the taxonomy below.
 
 Rules:
-1. Choose the most specific categories that apply.
-2. You MUST return a JSON array where each object has exactly two keys: "id" (matching the input id) and "categories" (an array of strings).
-3. Do NOT invent new categories. Copy them exactly as provided.
+1. Return a JSON array where each object has exactly three keys:
+   - "id": matching the input id (integer)
+   - "vibes": array of one or more strings from the Vibes list
+   - "parent_category": exactly one string from the Parent Categories list
+2. Do NOT invent new values. Copy them verbatim.
 
-Categories:
-{category_list}
+Vibes:
+{vibe_list}
+
+Parent Categories:
+{parent_list}
 
 Events to categorize:
 {json.dumps(events_for_prompt, indent=2)}
 """
         try:
-            # Force Gemini to return structured JSON
             response = model.generate_content(
                 prompt,
-                generation_config={"response_mime_type": "application/json"}
+                generation_config={"response_mime_type": "application/json"},
             )
-            
-            # Parse the JSON response directly
+
             batch_results = json.loads(response.text.strip())
-            
-            # Map the results back to the original events in the batch
-            # We sort by ID just in case the LLM returns them out of order
             batch_results.sort(key=lambda x: x.get("id", 0))
-            
+
             for result, original_event in zip(batch_results, batch):
                 categorized_event = original_event.copy()
-                
-                # Extract and validate categories
-                raw_cats = result.get("categories", [])
-                valid_cats = [c for c in raw_cats if c in categories]
-                
-                categorized_event["categories"] = valid_cats if valid_cats else ["General Entertainment"]
+
+                raw_vibes = result.get("vibes", [])
+                raw_parent = result.get("parent_category", "")
+
+                categorized_event["vibes"] = [v for v in raw_vibes if v in vibes] or ["Culture"]
+                categorized_event["parent_category"] = (
+                    raw_parent if raw_parent in parent_categories else "Arts and Entertainment"
+                )
                 categorized_events.append(categorized_event)
-                
+
         except Exception as e:
             print(f"  ERROR processing batch {batch_num}: {e}")
-            # Fallback for the whole batch on failure so the script doesn't completely die
             for original_event in batch:
                 categorized_event = original_event.copy()
-                categorized_event["categories"] = ["General Entertainment"]
+                categorized_event["vibes"] = ["Culture"]
+                categorized_event["parent_category"] = "Arts and Entertainment"
                 categorized_events.append(categorized_event)
-                
+
     return categorized_events
 
 
 def categorize_events_file(input_file: str, output_file: str, delay: float = 0.5):
     """
-    Read filtered events JSON, categorize each event, and save with categories
+    Read filtered events JSON, categorize each event by vibe and parent category,
+    and save the enriched results.
 
     Args:
         input_file: Path to filtered events JSON
@@ -153,9 +141,8 @@ def categorize_events_file(input_file: str, output_file: str, delay: float = 0.5
     """
     print(f"Reading filtered events from: {input_file}")
 
-    # Load input file
     try:
-        with open(input_file, 'r', encoding='utf-8') as f:
+        with open(input_file, "r", encoding="utf-8") as f:
             data = json.load(f)
     except FileNotFoundError:
         print(f"ERROR: File not found: {input_file}")
@@ -164,14 +151,12 @@ def categorize_events_file(input_file: str, output_file: str, delay: float = 0.5
         print(f"ERROR: Invalid JSON in {input_file}: {e}")
         return
 
-    # Extract events
     events = data.get("events", [])
     if not events:
         print("ERROR: No events found in file")
         return
 
-    print(f"Found {len(events)} events to categorize")
-    print()
+    print(f"Found {len(events)} events to categorize\n")
 
     # Setup Gemini
     script_dir = Path(__file__).parent
@@ -183,17 +168,17 @@ def categorize_events_file(input_file: str, output_file: str, delay: float = 0.5
         print("ERROR: GEMINI_API_KEY not found. Set it in .env or as an env var.")
         return
 
-    # Load categories
-    csv_path = script_dir / "categories.csv"
+    # Load taxonomy from categories_v3.csv
+    csv_path = script_dir / "categories_v3.csv"
     if not csv_path.exists():
-        print(f"ERROR: categories.csv not found at {csv_path}")
+        print(f"ERROR: categories_v3.csv not found at {csv_path}")
         return
 
-    categories = load_categories(csv_path)
-    print(f"Loaded {len(categories)} categories")
-    print()
+    taxonomy = load_categories_v3(csv_path)
+    vibes = taxonomy["vibes"]
+    parent_categories = taxonomy["parent_categories"]
+    print(f"Loaded {len(vibes)} vibes and {len(parent_categories)} parent categories\n")
 
-    # Import Gemini
     try:
         import google.generativeai as genai
     except ImportError:
@@ -203,43 +188,42 @@ def categorize_events_file(input_file: str, output_file: str, delay: float = 0.5
     genai.configure(api_key=api_key)
     model = genai.GenerativeModel(model_name)
 
-    # Categorize each event
     print("Categorizing events...")
     print("-" * 80)
 
-    categorized_events = categorize_events_in_batches(events, categories, model, batch_size=50)
+    categorized_events = categorize_events_in_batches(
+        events, vibes, parent_categories, model, batch_size=50
+    )
 
     print("-" * 80)
-    print(f"Categorized {len(categorized_events)} events")
-    print()
+    print(f"Categorized {len(categorized_events)} events\n")
 
-    # Save to output file
     output_data = {
         "metadata": {
             "total_events": len(categorized_events),
             "source_file": input_file,
-            "fields": ["title", "description", "start_local", "end_local", "location", "geo", "categories"],
-            "categorization_model": model_name
+            "fields": ["title", "description", "start_local", "end_local", "location", "geo", "vibes", "parent_category"],
+            "categorization_model": model_name,
+            "taxonomy": "categories_v3.csv",
         },
-        "events": categorized_events
+        "events": categorized_events,
     }
 
     print(f"Saving categorized events to: {output_file}")
-    with open(output_file, 'w', encoding='utf-8') as f:
+    with open(output_file, "w", encoding="utf-8") as f:
         json.dump(output_data, f, indent=2, ensure_ascii=False)
 
-    print(f"Done!")
-    print()
+    print("Done!\n")
 
-    # Show sample
     if categorized_events:
         print("Sample categorized event:")
         print("-" * 80)
         sample = categorized_events[0]
-        print(f"Title: {sample.get('title')}")
-        print(f"Categories: {sample.get('categories')}")
-        if sample.get('description'):
-            desc = sample['description']
+        print(f"Title:           {sample.get('title')}")
+        print(f"Vibe(s):         {sample.get('vibes')}")
+        print(f"Parent Category: {sample.get('parent_category')}")
+        if sample.get("description"):
+            desc = sample["description"]
             print(f"Description: {desc[:100]}..." if len(desc) > 100 else f"Description: {desc}")
 
 

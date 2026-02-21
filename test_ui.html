@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bored API Tester</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0d0d17;
+      color: #e0e0f0;
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(135deg, #6c3fc5, #c0397a);
+      padding: 20px 32px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    header h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: 0.5px; }
+    header span { font-size: 0.85rem; opacity: 0.75; }
+
+    .base-url-bar {
+      background: #161625;
+      border-bottom: 1px solid #2a2a40;
+      padding: 12px 32px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .base-url-bar label { font-size: 0.8rem; opacity: 0.6; white-space: nowrap; }
+    .base-url-bar input {
+      flex: 1;
+      background: #1e1e30;
+      border: 1px solid #3a3a55;
+      border-radius: 6px;
+      color: #e0e0f0;
+      padding: 7px 12px;
+      font-size: 0.9rem;
+      font-family: monospace;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      height: calc(100vh - 105px);
+    }
+
+    nav {
+      background: #111120;
+      border-right: 1px solid #2a2a40;
+      padding: 16px 0;
+      overflow-y: auto;
+    }
+    nav .section-label {
+      padding: 8px 18px 4px;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.4;
+    }
+    nav button {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      color: #b0b0d0;
+      padding: 9px 18px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s, color 0.15s;
+    }
+    nav button:hover { background: #1e1e30; color: #e0e0f0; }
+    nav button.active { background: #1e1e35; color: #a78bfa; border-right: 2px solid #a78bfa; }
+    nav button .method {
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 3px;
+      font-family: monospace;
+    }
+    .get  { background: #1a3a1a; color: #4ade80; }
+    .post { background: #2a1a3a; color: #a78bfa; }
+
+    main {
+      overflow-y: auto;
+      padding: 24px 32px;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .panel h2 {
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+      color: #c4b5fd;
+    }
+    .panel .desc {
+      font-size: 0.82rem;
+      color: #888;
+      margin-bottom: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .form-grid.wide { grid-template-columns: 1fr; }
+    .form-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 0.75rem; opacity: 0.6; }
+    .field input, .field textarea, .field select {
+      background: #1e1e30;
+      border: 1px solid #3a3a55;
+      border-radius: 6px;
+      color: #e0e0f0;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      font-family: monospace;
+      resize: vertical;
+    }
+    .field input:focus, .field textarea:focus, .field select:focus {
+      outline: none;
+      border-color: #7c5cf6;
+    }
+    .field textarea { min-height: 90px; }
+
+    .btn {
+      background: linear-gradient(135deg, #6c3fc5, #c0397a);
+      border: none;
+      color: white;
+      padding: 10px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.88; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .response-box {
+      margin-top: 20px;
+      background: #111120;
+      border: 1px solid #2a2a40;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .response-box .resp-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: #161628;
+      border-bottom: 1px solid #2a2a40;
+      font-size: 0.8rem;
+    }
+    .resp-header .status {
+      font-weight: 700;
+      font-family: monospace;
+    }
+    .status.ok   { color: #4ade80; }
+    .status.err  { color: #f87171; }
+    .status.idle { color: #666; }
+    .resp-time { opacity: 0.5; }
+
+    .response-box pre {
+      padding: 16px;
+      font-size: 0.82rem;
+      font-family: "Fira Code", "Cascadia Code", monospace;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: #c9d1d9;
+      max-height: 420px;
+      overflow-y: auto;
+    }
+
+    .hint {
+      background: #1a1a2e;
+      border-left: 3px solid #6c3fc5;
+      padding: 10px 14px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.78rem;
+      color: #888;
+      margin-bottom: 16px;
+      line-height: 1.6;
+    }
+    .hint code { color: #c4b5fd; background: #252540; padding: 1px 5px; border-radius: 3px; }
+
+    hr { border: none; border-top: 1px solid #2a2a40; margin: 20px 0; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Bored API Tester</h1>
+  <span>Interactive test panel for all backend endpoints</span>
+</header>
+
+<div class="base-url-bar">
+  <label>Base URL</label>
+  <input id="baseUrl" value="http://localhost:5000" />
+</div>
+
+<div class="layout">
+  <nav>
+    <div class="section-label">System</div>
+    <button class="active" onclick="show('health')"><span class="method get">GET</span>/health</button>
+
+    <div class="section-label">Events</div>
+    <button onclick="show('ingest')"><span class="method post">POST</span>/admin/ingest</button>
+
+    <div class="section-label">User</div>
+    <button onclick="show('interests')"><span class="method post">POST</span>/user/interests</button>
+
+    <div class="section-label">Plan</div>
+    <button onclick="show('plan')"><span class="method post">POST</span>/plan</button>
+
+    <div class="section-label">Recommend</div>
+    <button onclick="show('recommend')"><span class="method post">POST</span>/recommend</button>
+    <button onclick="show('group')"><span class="method post">POST</span>/group/decide</button>
+
+    <div class="section-label">Feedback</div>
+    <button onclick="show('feedback')"><span class="method post">POST</span>/feedback</button>
+    <button onclick="show('veto')"><span class="method post">POST</span>/feedback/veto</button>
+  </nav>
+
+  <main>
+
+    <!-- HEALTH -->
+    <div id="panel-health" class="panel active">
+      <h2>GET /health</h2>
+      <p class="desc">Verify the server is up and the database is reachable.</p>
+      <button class="btn" onclick="call('health', 'GET', '/health')">Send Request</button>
+      <div class="response-box">
+        <div class="resp-header">
+          <span class="status idle" id="status-health">—</span>
+          <span class="resp-time" id="time-health"></span>
+        </div>
+        <pre id="resp-health">No response yet.</pre>
+      </div>
+    </div>
+
+    <!-- INGEST -->
+    <div id="panel-ingest" class="panel">
+      <h2>POST /admin/ingest</h2>
+      <p class="desc">Ingest events from a JSON file on the server and optionally rebuild the vector index.</p>
+      <div class="hint">
+        Default source path points to <code>sample_data/events.json</code> inside the project.
+        Use the absolute path as seen from the server.
+      </div>
+      <div class="form-grid wide">
+        <div class="field">
+          <label>source (absolute path on server)</label>
+          <input id="ingest-source" value="" placeholder="e.g. C:\Users\ittus\Desktop\Bored\sample_data\events.json" />
+        </div>
+        <div class="field">
+          <label>source_name</label>
+          <input id="ingest-source-name" value="sample" />
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>build_index</label>
+          <select id="ingest-build-index">
+            <option value="true">true</option>
+            <option value="false">false</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn" onclick="submitIngest()">Send Request</button>
+      <div class="response-box">
+        <div class="resp-header">
+          <span class="status idle" id="status-ingest">—</span>
+          <span class="resp-time" id="time-ingest"></span>
+        </div>
+        <pre id="resp-ingest">No response yet.</pre>
+      </div>
+    </div>
+
+    <!-- USER INTERESTS -->
+    <div id="panel-interests" class="panel">
+      <h2>POST /user/interests</h2>
+      <p class="desc">Set or update a user's vibe preferences. Vibes are the 11-dimensional preference space.</p>
+      <div class="hint">
+        <strong>Vibes:</strong>
+        <code>Active &amp; Outdoors</code> <code>Chill &amp; Study</code> <code>Culture</code>
+        <code>Food &amp; Drink</code> <code>Fun &amp; Games</code> <code>Health</code>
+        <code>Nightlife</code> <code>Professional</code> <code>Shopping</code>
+        <code>Social</code> <code>Travel</code>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>user_id</label>
+          <input id="int-user" value="u1" />
+        </div>
+        <div class="field">
+          <label>text (optional — for Gemini categorisation)</label>
+          <input id="int-text" placeholder="e.g. I love rooftop bars and live music" />
+        </div>
+      </div>
+      <div class="form-grid wide">
+        <div class="field">
+          <label>vibe_weights (JSON object — values 0.0–1.0)</label>
+          <textarea id="int-vibes">{"Nightlife": 0.9, "Food & Drink": 0.6, "Social": 0.5}</textarea>
+        </div>
+      </div>
+      <button class="btn" onclick="submitInterests()">Send Request</button>
+      <div class="response-box">
+        <div class="resp-header">
+          <span class="status idle" id="status-interests">—</span>
+          <span class="resp-time" id="time-interests"></span>
+        </div>
+        <pre id="resp-interests">No response yet.</pre>
+      </div>
+    </div>
+
+    <!-- PLAN -->
+    <div id="panel-plan" class="panel">
+      <h2>POST /plan</h2>
+      <p class="desc">Get a ranked list of personalised upcoming events for a user.</p>
+      <div class="form-grid three">
+        <div class="field">
+          <label>user_id</label>
+          <input id="plan-user" value="u1" />
+        </div>
+        <div class="field">
+          <label>k (max results)</label>
+          <input id="plan-k" type="number" value="5" />
+        </div>
+        <div class="field">
+          <label>days_ahead</label>
+          <input id="plan-days" type="number" value="3650" />
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>text (optional interest override)</label>
+          <input id="plan-text" placeholder="e.g. outdoor adventure" />
+        </div>
+        <div class="field">
+          <label>exclude_event_ids (comma-separated)</label>
+          <input id="plan-exclude" placeholder="1,2,3" />
+        </div>
+      </div>
+      <button class="btn" onclick="submitPlan()">Send Request</button>
+      <div class="response-box">
+        <div class="resp-header">
+          <span class="status idle" id="status-plan">—</span>
+          <span class="resp-time" id="time-plan"></span>
+        </div>
+        <pre id="resp-plan">No response yet.</pre>
+      </div>
+    </div>
+
+    <!-- RECOMMEND -->
+    <div id="panel-recommend" class="panel">
+      <h2>POST /recommend</h2>
+      <p class="desc">The "I'm Bored" button — returns exactly one best-match event for a user.</p>
+      <div class="form-grid">
+        <div class="field">
+          <label>user_id</label>
+          <input id="rec-user" value="u1" />
+        </div>
+        <div class="field">
+          <label>radius_km (leave blank for no geo filter)</label>
+          <input id="rec-radius" type="number" placeholder="50" />
+        </div>
+      </div>
+      <div class="form-grid three">
+        <div class="field">
+          <label>lat (optional)</label>
+          <input id="rec-lat" placeholder="33.749" />
+        </div>
+        <div class="field">
+          <label>lng (optional)</label>
+          <input id="rec-lng" placeholder="-84.388" />
+        </div>
+        <div class="field">
+          <label>exclude_event_ids (comma-separated)</label>
+          <input id="rec-exclude" placeholder="1,2" />
+        </div>
+      </div>
+      <button class="btn" onclick="submitRecommend()">Send Request</button>
+      <div class="response-box">
+        <div class="resp-header">
+          <span class="status idle" id="status-recommend">—</span>
+          <span class="resp-time" id="time-recommend"></span>
+        </div>
+        <pre id="resp-recommend">No response yet.</pre>
+      </div>
+    </div>
+
+    <!-- GROUP DECIDE -->
+    <div id="panel-group" class="panel">
+      <h2>POST /group/decide</h2>
+      <p class="desc">Find one event that best satisfies a group — computed as the centroid of all members' vibe vectors.</p>
+      <div class="form-grid wide">
+        <div class="field">
+          <label>user_ids (comma-separated, minimum 2)</label>
+          <input id="grp-users" value="u1,u2,u3" />
+        </div>
+      </div>
+      <div class="form-grid three">
+        <div class="field">
+          <label>lat (optional)</label>
+          <input id="grp-lat" placeholder="33.749" />
+        </div>
+        <div class="field">
+          <label>lng (optional)</label>
+          <input id="grp-lng" placeholder="-84.388" />
+        </div>
+        <div class="field">
+          <label>radius_km</label>
+          <input id="grp-radius" type="number" placeholder="50" />
+        </div>
+      </div>
+      <div class="form-grid wide">
+        <div class="field">
+          <label>exclude_event_ids (comma-separated)</label>
+          <input id="grp-exclude" placeholder="1,2" />
+        </div>
+      </div>
+      <button class="btn" onclick="submitGroup()">Send Request</button>
+      <div class="response-box">
+        <div class="resp-header">
+          <span class="status idle" id="status-group">—</span>
+          <span class="resp-time" id="time-group"></span>
+        </div>
+        <pre id="resp-group">No response yet.</pre>
+      </div>
+    </div>
+
+    <!-- FEEDBACK -->
+    <div id="panel-feedback" class="panel">
+      <h2>POST /feedback</h2>
+      <p class="desc">Record a user action on an event: save, like, or ignore.</p>
+      <div class="form-grid">
+        <div class="field">
+          <label>user_id</label>
+          <input id="fb-user" value="u1" />
+        </div>
+        <div class="field">
+          <label>event_id</label>
+          <input id="fb-event" type="number" value="1" />
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>action</label>
+          <select id="fb-action">
+            <option>save</option>
+            <option>like</option>
+            <option>ignore</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn" onclick="submitFeedback()">Send Request</button>
+      <div class="response-box">
+        <div class="resp-header">
+          <span class="status idle" id="status-feedback">—</span>
+          <span class="resp-time" id="time-feedback"></span>
+        </div>
+        <pre id="resp-feedback">No response yet.</pre>
+      </div>
+    </div>
+
+    <!-- VETO -->
+    <div id="panel-veto" class="panel">
+      <h2>POST /feedback/veto</h2>
+      <p class="desc">Hard-skip an event. The user's vibe weights are nudged away from that event's vibes and the event is permanently excluded from future results.</p>
+      <div class="form-grid">
+        <div class="field">
+          <label>user_id</label>
+          <input id="veto-user" value="u1" />
+        </div>
+        <div class="field">
+          <label>event_id</label>
+          <input id="veto-event" type="number" value="1" />
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>alpha — penalty strength (0.0–1.0, default 0.20)</label>
+          <input id="veto-alpha" type="number" step="0.05" min="0.05" max="1.0" value="0.20" />
+        </div>
+      </div>
+      <button class="btn" onclick="submitVeto()">Send Request</button>
+      <div class="response-box">
+        <div class="resp-header">
+          <span class="status idle" id="status-veto">—</span>
+          <span class="resp-time" id="time-veto"></span>
+        </div>
+        <pre id="resp-veto">No response yet.</pre>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  const base = () => document.getElementById('baseUrl').value.replace(/\/$/, '');
+
+  // Nav switching
+  const panels = ['health','ingest','interests','plan','recommend','group','feedback','veto'];
+  function show(id) {
+    panels.forEach(p => {
+      document.getElementById('panel-' + p).classList.toggle('active', p === id);
+    });
+    document.querySelectorAll('nav button').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('onclick') === `show('${id}')`);
+    });
+  }
+
+  // Core fetch helper
+  async function call(key, method, path, body) {
+    const statusEl = document.getElementById('status-' + key);
+    const respEl   = document.getElementById('resp-'   + key);
+    const timeEl   = document.getElementById('time-'   + key);
+
+    statusEl.className = 'status idle';
+    statusEl.textContent = 'Sending…';
+    respEl.textContent = '';
+    timeEl.textContent = '';
+
+    const t0 = Date.now();
+    try {
+      const opts = { method, headers: { 'Content-Type': 'application/json' } };
+      if (body) opts.body = JSON.stringify(body);
+
+      const res = await fetch(base() + path, opts);
+      const ms  = Date.now() - t0;
+      const data = await res.json();
+
+      statusEl.className = 'status ' + (res.ok ? 'ok' : 'err');
+      statusEl.textContent = res.status + ' ' + res.statusText;
+      timeEl.textContent = ms + ' ms';
+      respEl.textContent = JSON.stringify(data, null, 2);
+    } catch (e) {
+      const ms = Date.now() - t0;
+      statusEl.className = 'status err';
+      statusEl.textContent = 'Network error';
+      timeEl.textContent = ms + ' ms';
+      respEl.textContent = e.message + '\n\nMake sure the server is running and CORS is enabled.';
+    }
+  }
+
+  // Helpers
+  function parseIds(str) {
+    return str.split(',').map(s => parseInt(s.trim())).filter(n => !isNaN(n));
+  }
+
+  // Endpoint handlers
+  function submitIngest() {
+    const source = document.getElementById('ingest-source').value.trim();
+    const body = {
+      source: source || undefined,
+      source_name: document.getElementById('ingest-source-name').value.trim(),
+      build_index: document.getElementById('ingest-build-index').value === 'true',
+    };
+    if (!body.source) delete body.source;
+    call('ingest', 'POST', '/admin/ingest', body);
+  }
+
+  function submitInterests() {
+    let vibes = null;
+    const raw = document.getElementById('int-vibes').value.trim();
+    if (raw) {
+      try { vibes = JSON.parse(raw); }
+      catch { alert('vibe_weights is not valid JSON.\nExample: {"Nightlife": 0.9, "Food & Drink": 0.5}'); return; }
+    }
+    const body = { user_id: document.getElementById('int-user').value.trim() };
+    const text = document.getElementById('int-text').value.trim();
+    if (text) body.text = text;
+    if (vibes) body.vibe_weights = vibes;
+    call('interests', 'POST', '/user/interests', body);
+  }
+
+  function submitPlan() {
+    const body = {
+      user_id: document.getElementById('plan-user').value.trim(),
+      k: parseInt(document.getElementById('plan-k').value) || 5,
+      days_ahead: parseInt(document.getElementById('plan-days').value) || 3650,
+    };
+    const text = document.getElementById('plan-text').value.trim();
+    const excl = document.getElementById('plan-exclude').value.trim();
+    if (text) body.text = text;
+    if (excl)  body.exclude_event_ids = parseIds(excl);
+    call('plan', 'POST', '/plan', body);
+  }
+
+  function submitRecommend() {
+    const body = { user_id: document.getElementById('rec-user').value.trim() };
+    const lat = document.getElementById('rec-lat').value.trim();
+    const lng = document.getElementById('rec-lng').value.trim();
+    const radius = document.getElementById('rec-radius').value.trim();
+    const excl = document.getElementById('rec-exclude').value.trim();
+    if (lat && lng) { body.lat = parseFloat(lat); body.lng = parseFloat(lng); }
+    if (radius)  body.radius_km = parseFloat(radius);
+    if (excl)    body.exclude_event_ids = parseIds(excl);
+    call('recommend', 'POST', '/recommend', body);
+  }
+
+  function submitGroup() {
+    const uids = document.getElementById('grp-users').value.split(',').map(s => s.trim()).filter(Boolean);
+    if (uids.length < 2) { alert('Enter at least 2 user IDs.'); return; }
+    const body = { user_ids: uids };
+    const lat    = document.getElementById('grp-lat').value.trim();
+    const lng    = document.getElementById('grp-lng').value.trim();
+    const radius = document.getElementById('grp-radius').value.trim();
+    const excl   = document.getElementById('grp-exclude').value.trim();
+    if (lat && lng) { body.lat = parseFloat(lat); body.lng = parseFloat(lng); }
+    if (radius) body.radius_km = parseFloat(radius);
+    if (excl)   body.exclude_event_ids = parseIds(excl);
+    call('group', 'POST', '/group/decide', body);
+  }
+
+  function submitFeedback() {
+    call('feedback', 'POST', '/feedback', {
+      user_id: document.getElementById('fb-user').value.trim(),
+      event_id: parseInt(document.getElementById('fb-event').value),
+      action: document.getElementById('fb-action').value,
+    });
+  }
+
+  function submitVeto() {
+    call('veto', 'POST', '/feedback/veto', {
+      user_id: document.getElementById('veto-user').value.trim(),
+      event_id: parseInt(document.getElementById('veto-event').value),
+      alpha: parseFloat(document.getElementById('veto-alpha').value),
+    });
+  }
+</script>
+</body>
+</html>

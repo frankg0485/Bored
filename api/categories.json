@@ -1,0 +1,6177 @@
+[
+  {
+    "Category": "Amusement Park",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Attraction",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Aquarium",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Arcade",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Fun & Games"
+  },
+  {
+    "Category": "Art Gallery",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Bingo Center",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Bowling Alley",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Fun & Games"
+  },
+  {
+    "Category": "Carnival",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Casino",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Circus",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Comedy Club",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Country Club",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Country Dance Club",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Dance Hall",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Disc Golf",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Disc Golf Course",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Escape Room",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Fun & Games"
+  },
+  {
+    "Category": "Exhibit",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Fair",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Gaming Cafe",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Fun & Games"
+  },
+  {
+    "Category": "General Entertainment",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Go Kart Track",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Internet Cafe",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Chill & Study"
+  },
+  {
+    "Category": "Karaoke Box",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Laser Tag Center",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Fun & Games"
+  },
+  {
+    "Category": "Mini Golf Course",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Fun & Games"
+  },
+  {
+    "Category": "Movie Theater",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Drive-in Theater",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Indie Movie Theater",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Multiplex",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Museum",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Art Museum",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Erotic Museum",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "History Museum",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Science Museum",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Night Club",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Pachinko Parlor",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Party Center",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Performing Arts Venue",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Amphitheater",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Concert Hall",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Indie Theater",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Music Venue",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Jazz and Blues Venue",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Rock Club",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Opera House",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Theater",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Planetarium",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Pool Hall",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Psychic and Astrologer",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Public Art",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Outdoor Sculpture",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Street Art",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Roller Rink",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Salsa Club",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Samba School",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Stadium",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Baseball Stadium",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Basketball Stadium",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Football Stadium",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Hockey Stadium",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Rugby Stadium",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Soccer Stadium",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Tennis Stadium",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Track Stadium",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Strip Club",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Ticket Seller",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "VR Cafe",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Chill & Study"
+  },
+  {
+    "Category": "Water Park",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Zoo",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Zoo Exhibit",
+    "Parent_Category": "Arts and Entertainment",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "Advertising Agency",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Agriculture and Forestry Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Appraiser",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Architecture Firm",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Art Restoration Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Art Studio",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Audiovisual Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Auditorium",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Automation and Control System",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Automotive Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Automotive Repair Shop",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Car Wash and Detail",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Motorcycle Repair Shop",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Oil Change Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Smog Check Shop",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Tire Repair Shop",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Towing Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Transmissions Shop",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Vehicle Inspection Station",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Ballroom",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Business Center",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Business Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Career Counselor",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Chemicals and Gasses Manufacturer",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Child Care Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Daycare",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Computer Repair Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Construction",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Convention Center",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Conference Room",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Creative Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Design Studio",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Direct Mail and Email Marketing Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Distribution Center",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Electrical Equipment Supplier",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Employment Agency",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Engineer",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Entertainment Agency",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Entertainment Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Equipment Rental Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Event Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Event Space",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Factory",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Film Studio",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Financial Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Accounting and Bookkeeping Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Banking and Finance",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "ATM",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Bank",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Credit Union",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Business Broker",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Check Cashing Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Collections Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Credit Counseling and Bankruptcy Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Currency Exchange",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Financial Planner",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Loans Agency",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Stock Broker",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Food and Beverage Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Caterer",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Food Distribution Center",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Funeral Home",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Geological Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Health and Beauty Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Barbershop",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Bath House",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Body Piercing Shop",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Dry Cleaner",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Hair Removal Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Hair Salon",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Massage Clinic",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Nail Salon",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Skin Care Clinic",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Spa",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Tanning Salon",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Tattoo Parlor",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Home Improvement Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Bathroom Contractor",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Carpenter",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Carpet and Flooring Contractor",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Chimney Sweep",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Deck and Patio Contractor",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Doors and Windows Contractor",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Electrician",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Fence Contractor",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Garage Door Supplier",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "General Contractor",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Heating, Ventilating and Air Conditioning Contractor",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Home Inspection",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Home Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Interior Designer",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Kitchen Remodeler",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Landscaper and Gardener",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Mover",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Painter",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Pest Control Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Plumber",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Professional Cleaning Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Roofer",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Sewer Contractor",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Swimming Pool Maintenance and Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Tree Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Upholstery Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Human Resources Agency",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Import and Export Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Industrial Equipment Supplier",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Industrial Estate",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Insurance Agency",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Laboratory",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Laundromat",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Laundry Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Leather Supplier",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Legal Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Immigration Attorney",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Law Office",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Notary",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Locksmith",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Logging Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Lottery Retailer",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Machine Shop",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Management Consultant",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Manufacturer",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Market Research and Consulting Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Media Agency",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Metals Supplier",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Mobile Company",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Office",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Business and Strategy Consulting Office",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Campaign Office",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Corporate Amenity",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Corporate Cafeteria",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Chill & Study"
+  },
+  {
+    "Category": "Corporate Coffee Shop",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Chill & Study"
+  },
+  {
+    "Category": "Corporate Housing Agency",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Coworking Space",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Meeting Room",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Office Building",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Tech Startup",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Online Advertising Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Outdoor Event Space",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Paper Supplier",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Pet Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Pet Grooming Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Pet Sitting and Boarding Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Petroleum Supplier",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Photography Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Photographer",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Photography Lab",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Photography Studio",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Plastics Supplier",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Power Plant",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Print, TV, Radio and Outdoor Advertising Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Promotional Item Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Public Relations Firm",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Publisher",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Radio Station",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Real Estate Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Building and Land Surveyor",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Commercial Real Estate Developer",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Property Management Office",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Real Estate Agency",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Real Estate Appraiser",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Real Estate Development and Title Company",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Recording Studio",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Recycling Facility",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Refrigeration and Ice Supplier",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Renewable Energy Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Rental Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Repair Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Research Laboratory",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Research Station",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Rubber Supplier",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Salvage Yard",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Scientific Equipment Supplier",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Search Engine Marketing and Optimization Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Security and Safety",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Shipping, Freight, and Material Transportation Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Shoe Repair Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Storage Facility",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "TV Station",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Tailor",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Technology Business",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "IT Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Software Company",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Website Designer",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Telecommunication Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Translation Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Tutoring Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Warehouse",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Waste Management Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Water Treatment Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Wedding Hall",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Welding Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Wholesaler",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Writing, Copywriting and Technical Writing Service",
+    "Parent_Category": "Business and Professional Services",
+    "Vibe": "Professional"
+  },
+  {
+    "Category": "Addiction Treatment Center",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Animal Shelter",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Assisted Living",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Cemetery",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Community Center",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Cultural Center",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Disabled Persons Service",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Domestic Abuse Treatment Center",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Dump",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Education",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Adult Education",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Art School",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Circus School",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "College and University",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "College Academic Building",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "College Administrative Building",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "College Arts Building",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "College Auditorium",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "College Baseball Diamond",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "College Basketball Court",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "College Bookstore",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "College Cafeteria",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Chill & Study"
+  },
+  {
+    "Category": "College Classroom",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "College Communications Building",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "College Cricket Pitch",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "College Engineering Building",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "College Football Field",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "College Gym",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "College History Building",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "College Hockey Rink",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "College Lab",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "College Library",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "College Math Building",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "College Quad",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "College Rec Center",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "College Residence Hall",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "College Science Building",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "College Soccer Field",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "College Stadium",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "College Technology Building",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "College Tennis Court",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "College Theater",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Culture"
+  },
+  {
+    "Category": "College Track",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Community College",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Fraternity House",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "General College & University",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Law School",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Medical School",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Sorority House",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Student Center",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "University",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Computer Training School",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Culinary School",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Driving School",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Flight School",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Language School",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Music School",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Nursery School",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Preschool",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Primary and Secondary School",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Elementary School",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "High School",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Middle School",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Private School",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Religious School",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Trade School",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Government Building",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Capitol Building",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "City Hall",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Courthouse",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Embassy or Consulate",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Government Department",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Law Enforcement and Public Safety",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Fire Station",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Police Station",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Probation Office",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Rescue Service",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Military",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Military Base",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Post Office",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Government Lobbyist",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Homeless Shelter",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Housing Authority",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Housing Development",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Library",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Observatory",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Organization",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Charity",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Club House",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Environmental Organization",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "LGBTQ Organization",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Labor Union",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Non-Profit Organization",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Social Services Organization",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Veterans' Organization",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Youth Organization",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Polling Place",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Prison",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Public Bathroom",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Public and Social Service",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Rehabilitation Center",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Residential Building",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Apartment or Condo",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Home (private)",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Retirement Home",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Senior Citizen Service",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Social Club",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Spiritual Center",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Buddhist Temple",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Cemevi",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Church",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Confucian Temple",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Hindu Temple",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Kingdom Hall",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Monastery",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Mosque",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Prayer Room",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Shrine",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Sikh Temple",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Synagogue",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Temple",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Terreiro",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Summer Camp",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Town Hall",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Trailer Park",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Utility Company",
+    "Parent_Category": "Community and Government",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Bagel Shop",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Bakery",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Chill & Study"
+  },
+  {
+    "Category": "Bar",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Apres Ski Bar",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Beach Bar",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Beer Bar",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Beer Garden",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Champagne Bar",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Cocktail Bar",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Dive Bar",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Gay Bar",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Hookah Bar",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Hotel Bar",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Ice Bar",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Irish Pub",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Karaoke Bar",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Lounge",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Piano Bar",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Pub",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Rooftop Bar",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Sake Bar",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Speakeasy",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Sports Bar",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Tiki Bar",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Whisky Bar",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Wine Bar",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Breakfast Spot",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Brewery",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Cafe, Coffee, and Tea House",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Chill & Study"
+  },
+  {
+    "Category": "Bubble Tea Shop",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Chill & Study"
+  },
+  {
+    "Category": "Caf\u00e9",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Coffee Shop",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Chill & Study"
+  },
+  {
+    "Category": "Pet Caf\u00e9",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Tea Room",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Chill & Study"
+  },
+  {
+    "Category": "Cafeteria",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Chill & Study"
+  },
+  {
+    "Category": "Cidery",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Creperie",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Dessert Shop",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Cupcake Shop",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Frozen Yogurt Shop",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Gelato Shop",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Ice Cream Parlor",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Pastry Shop",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Pie Shop",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Waffle Shop",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Distillery",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Donut Shop",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Food Court",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Food Stand",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Food Truck",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Juice Bar",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Meadery",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Night Market",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Afghan Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "African Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Ethiopian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Mauritian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "American Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "New American Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Armenian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Asian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Burmese Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Cambodian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Chinese Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Anhui Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Beijing Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Cantonese Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Cha Chaan Teng",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Chinese Aristocrat Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Chinese Breakfast Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Dim Sum Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Dongbei Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Fujian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Guizhou Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Hainan Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Hakka Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Henan Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Hong Kong Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Huaiyang Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Hubei Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Hunan Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Imperial Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Jiangsu Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Jiangxi Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Macanese Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Manchu Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Peking Duck Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Shaanxi Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Shandong Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Shanghai Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Shanxi Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Szechuan Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Taiwanese Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Tianjin Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Xinjiang Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Yunnan Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Zhejiang Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Filipino Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Himalayan Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Hotpot Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Indonesian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Acehnese Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Balinese Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Betawinese Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Indonesian Meatball Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Javanese Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Manadonese Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Padangnese Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Sundanese Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Japanese Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Donburi Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Japanese Curry Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Japanese Family Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Kaiseki Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Kushikatsu Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Monjayaki Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Nabe Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Okonomiyaki Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Ramen Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Shabu-Shabu Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Soba Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Sukiyaki Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Sushi Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Takoyaki Place",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Teishoku Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Tempura Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Tonkatsu Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Udon Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Unagi Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Wagashi Place",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Yakitori Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Yoshoku Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Korean Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Bossam/Jokbal Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Bunsik Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Gukbap Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Janguh Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Korean BBQ Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Samgyetang Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Malay Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Mamak Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Mongolian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Noodle Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Satay Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Singaporean Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Thai Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Som Tum Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Tibetan Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Vietnamese Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Australian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Austrian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "BBQ Joint",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Bangladeshi Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Belgian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Bistro",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Buffet",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Burger Joint",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Cajun and Creole Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Caribbean Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Cuban Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Puerto Rican Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Caucasian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Comfort Food Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Czech Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Deli",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Diner",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Dumpling Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Dutch Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Eastern European Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Belarusian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Bosnian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Bulgarian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Romanian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Tatar Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "English Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Falafel Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Fast Food Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Fish and Chips Shop",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Fondue Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "French Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Alsatian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Auvergne Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Basque Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Brasserie",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Breton Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Burgundian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Catalan Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Ch'ti Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Corsican Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Estaminet",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Labour Canteen",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Lyonese Bouchon",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Norman Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Proven\u00e7al Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Savoyard Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Southwestern French Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Fried Chicken Joint",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Friterie",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Gastropub",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "German Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Apple Wine Pub",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Bavarian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Batwurst Joint",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Currywurst Joint",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Franconian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "German Pop-Up Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Palatine Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Rhenisch Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Schnitzel Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Silesian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Swabian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Gluten-Free Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Greek Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Bougatsa Shop",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Cretan Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Fish Taverna",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Grilled Meat Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Kafenio",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Magirio",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Meze Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Modern Greek Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Ouzeri",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Patsa Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Souvlaki Shop",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Taverna",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Tsipouro Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Halal Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Hawaiian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Poke Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Hot Dog Joint",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Hungarian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Indian Chinese Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Indian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Andhra Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Awadhi Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Bengali Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Chaat Place",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Chettinad Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Dhaba",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Dosa Place",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Goan Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Gujarati Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Hyderabadi Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Indian Sweet Shop",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Irani Cafe",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Chill & Study"
+  },
+  {
+    "Category": "Jain Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Karnataka Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Kerala Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Maharashtrian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Mughlai Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Multicuisine Indian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "North Indian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Northeast Indian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Parsi Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Punjabi Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Rajasthani Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "South Indian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Udupi Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Italian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Abruzzo Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Agriturismo",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Aosta Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Basilicata Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Calabria Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Campanian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Emilia Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Friuli Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Ligurian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Lombard Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Malga",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Marche Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Molise Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Piadineria",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Piedmontese Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Puglia Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Romagna Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Roman Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Sardinian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Sicilian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "South Tyrolean Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Trattoria",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Trentino Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Tuscan Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Umbrian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Veneto Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Jewish Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Kosher Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Kebab Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Latin American Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Arepa Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Empanada Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Honduran Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Salvadoran Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "South American Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Argentinian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Brazilian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Acai House",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Baiano Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Central Brazilian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Churrascaria",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Empada House",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Goiano Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Mineiro Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Northeastern Brazilian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Northern Brazilian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Pastelaria",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Southeastern Brazilian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Southern Brazilian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Tapiocaria",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Colombian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Peruvian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Peruvian Roast Chicken Joint",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Venezuelan Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Mac and Cheese Joint",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Mediterranean Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Mexican Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Botanero",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Burrito Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Taco Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Tex-Mex Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Yucatecan Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Middle Eastern Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Egyptian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Iraqi Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Israeli Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Kurdish Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Lebanese Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Persian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Ash and Haleem Place",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Dizi Place",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Gilaki Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Jegaraki",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Kale Pache Place",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Tabbakhi",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Shawarma Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Syrian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Yemeni Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Modern European Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Molecular Gastronomy Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Moroccan Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Pakistani Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Pizzeria",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Polish Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Portuguese Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Poutine Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Russian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Blini House",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Pelmeni House",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Salad Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Sandwich Spot",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Scandinavian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Scottish Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Seafood Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Slovak Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Soup Spot",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Southern Food Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Spanish Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Paella Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Tapas Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Sri Lankan Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Steakhouse",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Chill & Study"
+  },
+  {
+    "Category": "Swiss Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Theme Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Turkish Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Borek Place",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Cigkofte Place",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Doner Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Gozleme Place",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Kofte Place",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Kokore\u00e7 Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Kumpir Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Kumru Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Manti Place",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Meyhane",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Pide Place",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Pilavc\u0131",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "S\u00f6\u011f\u00fc\u015f Place",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Tantuni Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Turkish Coffeehouse",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Chill & Study"
+  },
+  {
+    "Category": "Turkish Home Cooking Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "\u00c7\u00f6p \u015ei\u015f Place",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Ukrainian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Varenyky Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "West-Ukrainian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Vegan and Vegetarian Restaurant",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Wings Joint",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Smoothie Shop",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Snack Place",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Vineyard",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Winery",
+    "Parent_Category": "Dining and Drinking",
+    "Vibe": "Food & Drink"
+  },
+  {
+    "Category": "Conference",
+    "Parent_Category": "Event",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Convention",
+    "Parent_Category": "Event",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Entertainment Event",
+    "Parent_Category": "Event",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Festival",
+    "Parent_Category": "Event",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Beer Festival",
+    "Parent_Category": "Event",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Music Festival",
+    "Parent_Category": "Event",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Parade",
+    "Parent_Category": "Event",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Sporting Event",
+    "Parent_Category": "Event",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Line",
+    "Parent_Category": "Event",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Marketplace",
+    "Parent_Category": "Event",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Christmas Market",
+    "Parent_Category": "Event",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Stoop Sale",
+    "Parent_Category": "Event",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Street Fair",
+    "Parent_Category": "Event",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Street Food Gathering",
+    "Parent_Category": "Event",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Trade Fair",
+    "Parent_Category": "Event",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "Other Event",
+    "Parent_Category": "Event",
+    "Vibe": "Social"
+  },
+  {
+    "Category": "AIDS Resource",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Acupuncture Clinic",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Alternative Medicine Clinic",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Assisted Living Service",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Blood Bank",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Chiropractor",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Dentist",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Emergency Service",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Ambulance Service",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Emergency Room",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Healthcare Clinic",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Home Health Care Service",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Hospice",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Hospital",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Children's Hospital",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Hospital Unit",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Maternity Clinic",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Medical Center",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Medical Lab",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Mental Health Service",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Mental Health Clinic",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Psychologist",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Nurse",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Nursing Home",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Nutritionist",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Optometrist",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Other Healthcare Professional",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Physical Therapy Clinic",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Physician",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Anesthesiologist",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Cardiologist",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Dermatologist",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Doctor's Office",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Ear, Nose and Throat Doctor",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Family Medicine Doctor",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Gastroenterologist",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "General Surgeon",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Geriatric Doctor",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Internal Medicine Doctor",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Neurologist",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Obstetrician Gynecologist (Ob-gyn)",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Oncologist",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Ophthalmologist",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Oral Surgeon",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Orthopedic Surgeon",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Pathologist",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Pediatrician",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Plastic Surgeon",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Psychiatrist",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Radiologist",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Respiratory Doctor",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Urologist",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Podiatrist",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Sports Medicine Clinic",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Urgent Care Center",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Veterinarian",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Weight Loss Center",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Women's Health Clinic",
+    "Parent_Category": "Health and Medicine",
+    "Vibe": "Health"
+  },
+  {
+    "Category": "Bathing Area",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Bay",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Beach",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Bike Trail",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Boat Launch",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Botanical Garden",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Bridge",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Campground",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Canal",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Canal Lock",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Castle",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Cave",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Dam",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Dive Spot",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Farm",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Field",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Forest",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Fountain",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Garden",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Harbor or Marina",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Hiking Trail",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Hill",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Historic and Protected Site",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Hot Spring",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Island",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Lake",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Lighthouse",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Memorial Site",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Monument",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Mountain",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Mountain Hut",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Nature Preserve",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Nudist Beach",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Other Great Outdoors",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Palace",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Park",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Dog Park",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "National Park",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Natural Park",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Picnic Area",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Playground",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "State or Provincial Park",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Urban Park",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Pedestrian Plaza",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Picnic Shelter",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Plaza",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Reservoir",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "River",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Rock Climbing Spot",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Roof Deck",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Scenic Lookout",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Sculpture Garden",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Stable",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "States and Municipalities",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "City",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Country",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "County",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Neighborhood",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "State",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Town",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Village",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Structure",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Surf Spot",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Tree",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Tunnel",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Volcano",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Waterfall",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Waterfront",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Well",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Windmill",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Nightlife Spot",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Other Nightlife",
+    "Parent_Category": "Landmarks and Outdoors",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Adult Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Antique Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Arts and Crafts Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Auction House",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Auto Workshop",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Automotive Retail",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Car Dealership",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Classic and Antique Car Dealership",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "New Car Dealership",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "RV and Motorhome Dealership",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Used Car Dealership",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Car Parts and Accessories",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Moped Dealership",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Motor Scooter Dealership",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Motorcycle Dealership",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Motorsports Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Automotive Shop",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Baby Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Betting Shop",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Big Box Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Board Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Bookstore",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Used Bookstore",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Boutique",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Cannabis Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Comic Book Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Computers and Electronics Retail",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Camera Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Electronics Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Mobile Phone Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Video Games Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Construction Supplies Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Convenience Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Cosmetics Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Costume Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Dance Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Department Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Discount Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Drugstore",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Duty-free Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Eyecare Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Fashion Retail",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Batik Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Bridal Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Children's Clothing Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Clothing Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Fashion Accessories Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Jewelry Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Lingerie Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Men's Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Shoe Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Sunglasses Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Swimwear Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Watch Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Women's Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Financial or Legal Service",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Fireworks Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Flea Market",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Floating Market",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Flower Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Food and Beverage Retail",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Beer Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Butcher",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Candy Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Cheese Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Chocolate Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Coffee Roaster",
+    "Parent_Category": "Retail",
+    "Vibe": "Chill & Study"
+  },
+  {
+    "Category": "Dairy Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Farmers Market",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Fish Market",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Fruit and Vegetable Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Gourmet Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Grocery Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Organic Grocery",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Health Food Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Herbs and Spices Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Imported Food Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Kosher Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Kuruyemi\u015f\u00e7i Shop",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Liquor Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Meat and Seafood Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Sausage Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Supermarket",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Tur\u015fucu Shop",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Wine Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Framing Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Furniture and Home Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Carpet Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Home Appliance Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Housewares Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Kitchen Supply Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Lighting Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Mattress Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Garden Center",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Gift Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Hardware Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Hobby Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Knitting Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Leather Goods Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Luggage Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Marijuana Dispensary",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Market",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Medical Supply Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Miscellaneous Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Mobility Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Music Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Newsagent",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Newsstand",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Office Supply Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Outdoor Supply Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Outlet Mall",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Outlet Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Packaging Supply Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Party Supply Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Pawn Shop",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Perfume Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Pet Supplies Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Pharmacy",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Pop-Up Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Print Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Record Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Shopping Mall",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Shopping Plaza",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Smoke Shop",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Souvenir Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Sporting Goods Retail",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Baseball Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Bicycle Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Dive Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Fishing Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Golf Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Gun Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Hunting Supply Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Running Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Skate Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Ski Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Soccer Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Surf Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Tennis Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Stationery Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Supplement Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Swimming Pool Supply Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Textiles Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Tobacco Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Toy Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Vape Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Video Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Vintage and Thrift Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Warehouse or Wholesale Store",
+    "Parent_Category": "Retail",
+    "Vibe": "Shopping"
+  },
+  {
+    "Category": "Athletic Field",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Baseball",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Baseball Club",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Baseball Field",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Batting Cages",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Basketball",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Basketball Club",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Basketball Court",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Bowling Green",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Fun & Games"
+  },
+  {
+    "Category": "Cricket Ground",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Curling Ice",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Equestrian Facility",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Fishing Area",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Football",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Football Club",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Football Field",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Golf",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Golf Club",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Golf Course",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Golf Driving Range",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Gun Range",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Gym and Studio",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Boxing Gym",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Climbing Gym",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Cycle Studio",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Dance Studio",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Gym",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Gym Pool",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Outdoor Gym",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Pilates Studio",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Yoga Studio",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Gymnastics",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Gymnastics Center",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Hockey",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Hockey Club",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Hockey Field",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Hockey Rink",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Hunting Area",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Indoor Play Area",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Martial Arts Dojo",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Paintball Field",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Personal Trainer",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Race Track",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Racecourse",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Racquet Sports",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Badminton Court",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Racquet Sport Club",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Racquetball Club",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Squash Court",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Tennis",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Tennis Club",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Tennis Court",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Recreation Center",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Rugby",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Rugby Pitch",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Running and Track",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Running Club",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Track",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Sauna",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Skating",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Skate Park",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Skating Rink",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Skydiving Center",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Skydiving Drop Zone",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Snow Sports",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Ski Chalet",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Ski Lodge",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Ski Resort and Area",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Ski Chairlift",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Ski Trail",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Soccer",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Soccer Club",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Soccer Field",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Sports Club",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Volleyball Court",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Water Sports",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Canoe and Kayak Rental",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Rafting Outfitter",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Rafting Spot",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Sailing Club",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Scuba Diving Instructor",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Surfing",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Swimming",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Swim School",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Swimming Club",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Swimming Pool",
+    "Parent_Category": "Sports and Recreation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Baggage Locker",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Bike Rental",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Boat Rental",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Boat or Ferry",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Border Crossing",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Cable Car",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Cruise",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Electric Vehicle Charging Station",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Fuel Station",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "General Travel",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Hot Air Balloon Tour Agency",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Lodging",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Bed and Breakfast",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Boarding House",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Cabin",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Hostel",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Hotel",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Hotel Pool",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Inn",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Lodge",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Motel",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Resort",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Vacation Rental",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Moving Target",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Parking",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Pier",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Platform",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Port",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "RV Park",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Active & Outdoors"
+  },
+  {
+    "Category": "Rest Area",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Road",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Intersection",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Street",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Toll Booth",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Toll Plaza",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Tourist Information and Service",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Tour Provider",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Train",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Transport Hub",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Airport",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Airfield",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Airport Food Court",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Airport Gate",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Airport Lounge",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Airport Service",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Airport Terminal",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Airport Ticket Counter",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Airport Tram Station",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Baggage Claim",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "International Airport",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Plane",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Private Airport",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Bus Station",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Bus Stop",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Heliport",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Light Rail Station",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Marine Terminal",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Metro Station",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Rail Station",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Rental Car Location",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Taxi Stand",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Tram Station",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Transportation Service",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Charter Bus",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Limo Service",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Public Transportation",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Bus Line",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Taxi",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Travel Agency",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  },
+  {
+    "Category": "Travel Lounge",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Nightlife"
+  },
+  {
+    "Category": "Truck Stop",
+    "Parent_Category": "Travel and Transportation",
+    "Vibe": "Travel"
+  }
+]

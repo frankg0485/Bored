@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import csv
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
+import os
 from typing import Any
 
 from flask import current_app
@@ -9,7 +11,36 @@ from flask import current_app
 from backend.db.models import Event, UserProfile
 from backend.extensions import db
 from backend.services.embedding_service import InterestProfile, deterministic_embedding, extract_interest_profile
+from backend.services.vector_service import get_vector_service
 from backend.services.vector_store import VectorMatch, VectorStore
+
+
+def _load_categories() -> list[str]:
+    """Load categories from CSV file"""
+    categories_path = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(__file__))), "api", "categories.csv")
+    categories = []
+    try:
+        with open(categories_path, 'r', encoding='utf-8') as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                if 'Category Name' in row:
+                    categories.append(row['Category Name'])
+    except Exception as e:
+        print(f"Warning: Failed to load categories from {categories_path}: {e}")
+        categories = ["General Entertainment"]  # Fallback
+    return categories
+
+
+def _parse_start_local(start_local: str) -> datetime:
+    """Parse start_local string to datetime with UTC timezone"""
+    try:
+        dt = datetime.fromisoformat(start_local)
+        if dt.tzinfo is None:
+            return dt.replace(tzinfo=timezone.utc)
+        return dt
+    except (ValueError, AttributeError):
+        # Fallback to current time if parsing fails
+        return datetime.now(timezone.utc)
 
 
 @dataclass
@@ -20,8 +51,6 @@ class PlanRequest:
     k: int | None = None
     candidate_k: int | None = None
     days_ahead: int | None = None
-    budget_min: float | None = None
-    budget_max: float | None = None
     exclude_event_ids: list[int] | None = None
 
 
@@ -34,6 +63,7 @@ class PlanService:
         user_id: str,
         text: str | None,
         tags: list[str] | None,
+        vibe_weights: dict[str, float] | None = None,
         saved_event_ids: list[int] | None = None,
         ignored_event_ids: list[int] | None = None,
     ) -> dict[str, Any]:
@@ -42,15 +72,27 @@ class PlanService:
             profile = UserProfile(user_id=user_id)
             db.session.add(profile)
 
+        available_categories = _load_categories()
+        api_key = current_app.config.get("GEMINI_API_KEY")
+        model = current_app.config.get("GEMINI_MODEL", "gemini-2.0-flash-exp")
+
         interest = extract_interest_profile(
-            text or profile.raw_text,
-            tags or profile.tags,
-            enable_gemini=bool(current_app.config.get("ENABLE_GEMINI", False)),
+            text=text or profile.raw_text,
+            explicit_categories=tags or profile.tags,
+            available_categories=available_categories,
+            api_key=api_key,
+            model=model,
         )
 
         profile.raw_text = text if text is not None else profile.raw_text
         profile.cleaned_text = interest.cleaned_text
-        profile.tags = interest.tags
+        profile.tags = interest.categories
+
+        # Merge vibe_weights: incoming values overwrite existing ones per vibe
+        if vibe_weights is not None:
+            merged_weights = dict(profile.vibe_weights or {})
+            merged_weights.update({k: float(v) for k, v in vibe_weights.items()})
+            profile.vibe_weights = merged_weights
 
         merged_saved = set(profile.saved_event_ids or [])
         merged_ignored = set(profile.ignored_event_ids or [])
@@ -63,12 +105,16 @@ class PlanService:
         profile.saved_event_ids = sorted(merged_saved)
         profile.ignored_event_ids = sorted(merged_ignored)
 
-        profile.embedding = self._embed_interest(interest)
+        # Build embedding: prefer vibe_weights when available, fall back to tag-based SHA256
+        profile.embedding = self._build_embedding(profile.vibe_weights, interest)
         db.session.commit()
 
+        vs = get_vector_service()
         return {
             "user_id": profile.user_id,
-            "tags": profile.tags,
+            "categories": profile.tags,
+            "vibe_weights": profile.vibe_weights or {},
+            "top_vibes": vs.top_vibes(profile.embedding, n=3) if profile.embedding else [],
             "saved_event_ids": profile.saved_event_ids,
             "ignored_event_ids": profile.ignored_event_ids,
         }
@@ -88,7 +134,7 @@ class PlanService:
                 user_id=request.user_id,
                 raw_text=request.text,
                 cleaned_text=profile_interest.cleaned_text,
-                tags=profile_interest.tags,
+                tags=profile_interest.categories,
                 embedding=user_vector,
                 saved_event_ids=[],
                 ignored_event_ids=[],
@@ -99,7 +145,7 @@ class PlanService:
             # Keep profile in sync when /plan receives fresher interests.
             profile.raw_text = request.text if request.text is not None else profile.raw_text
             profile.cleaned_text = profile_interest.cleaned_text
-            profile.tags = profile_interest.tags
+            profile.tags = profile_interest.categories
             profile.embedding = user_vector
             db.session.commit()
 
@@ -117,28 +163,27 @@ class PlanService:
         base_filters = {
             "start_time_epoch_gte": start_epoch,
             "start_time_epoch_lte": end_epoch,
-            "budget_min": request.budget_min,
-            "budget_max": request.budget_max,
             "exclude_event_ids": sorted(exclude_ids),
         }
 
-        has_tag_preferences = bool(profile_interest.tags)
+        has_tag_preferences = bool(profile_interest.categories)
 
         strict_filters = dict(base_filters)
         if has_tag_preferences:
-            strict_filters["tags_any"] = profile_interest.tags
+            strict_filters["tags_any"] = profile_interest.categories
 
         strict_matches = self.vector_store.search(user_vector, top_k=candidate_k, filters=strict_filters)
+        print("len strict matches:", len(strict_matches))
         strict_filtered = self._post_filter(
             strict_matches,
-            profile_interest.tags,
+            profile_interest.categories,
             request,
             exclude_ids,
             now_utc,
             require_tag_overlap=has_tag_preferences,
         )
-
-        selected = self._rerank_with_diversity(strict_filtered, profile_interest.tags, now_utc, k)
+        print("len strict filtered", len(strict_filtered))
+        selected = self._rerank_with_diversity(strict_filtered, profile_interest.categories, now_utc, k)
 
         if has_tag_preferences and len(selected) < k:
             selected_ids = {match.event_id for match, _score in selected}
@@ -153,7 +198,7 @@ class PlanService:
             )
             relaxed_filtered = self._post_filter(
                 relaxed_matches,
-                profile_interest.tags,
+                profile_interest.categories,
                 request,
                 relaxed_exclude_ids,
                 now_utc,
@@ -163,7 +208,7 @@ class PlanService:
             selected.extend(
                 self._rerank_with_diversity(
                     relaxed_filtered,
-                    profile_interest.tags,
+                    profile_interest.categories,
                     now_utc,
                     needed,
                 )
@@ -184,7 +229,7 @@ class PlanService:
                 {
                     "event_id": event.id,
                     "score": round(final_score, 6),
-                    "why": self._build_why(event, profile_interest.tags, request, now_utc),
+                    "why": self._build_why(event, profile_interest.categories, request, now_utc),
                     "event": serialize_event(event),
                 }
             )
@@ -205,26 +250,60 @@ class PlanService:
         if base_tags is None and profile is not None:
             base_tags = profile.tags
 
+        available_categories = _load_categories()
+        api_key = current_app.config.get("GEMINI_API_KEY")
+        model = current_app.config.get("GEMINI_MODEL", "gemini-2.0-flash-exp")
+
         return extract_interest_profile(
-            base_text,
-            base_tags,
-            enable_gemini=bool(current_app.config.get("ENABLE_GEMINI", False)),
+            text=base_text,
+            explicit_categories=base_tags,
+            available_categories=available_categories,
+            api_key=api_key,
+            model=model,
         )
 
     def _resolve_user_vector(self, profile: UserProfile | None, interest: InterestProfile) -> list[float]:
-        if profile and profile.embedding and interest.cleaned_text == (profile.cleaned_text or "") and interest.tags == (
-            profile.tags or []
+        """Return the user's current embedding, recomputing only when the profile has changed."""
+        # If the profile has vibe_weights, those are always authoritative
+        if profile and profile.vibe_weights and profile.embedding:
+            return list(profile.embedding)
+
+        # Legacy path: interest text / categories haven't changed → reuse cached embedding
+        if (
+            profile
+            and profile.embedding
+            and interest.cleaned_text == (profile.cleaned_text or "")
+            and interest.categories == (profile.tags or [])
         ):
             return list(profile.embedding)
 
-        vector = self._embed_interest(interest)
+        vector = self._build_embedding(profile.vibe_weights if profile else None, interest)
         if profile:
             profile.embedding = vector
         return vector
 
-    def _embed_interest(self, interest: InterestProfile) -> list[float]:
+    def _build_embedding(
+        self,
+        vibe_weights: dict[str, float] | None,
+        interest: InterestProfile,
+    ) -> list[float]:
+        """
+        Build the user's preference vector.
+
+        Priority:
+          1. vibe_weights (set via /user/interests) → 11-dim VectorService
+          2. Gemini text embedding of interest categories (uses EMBEDDING_DIM)
+          3. Deterministic SHA256 fallback (no API key available)
+        """
+        if vibe_weights:
+            return get_vector_service().user_vector(vibe_weights)
+
+        # Fallback for users who haven't set vibe_weights: produce a consistent
+        # 11-dim hash vector so it lives in the same space as event vibe vectors.
+        # Gemini text embeddings cannot be used here because an arbitrary 11-dim
+        # Gemini output is not aligned to the vibe dimension axes.
         dim = int(current_app.config["EMBEDDING_DIM"])
-        text = f"{interest.cleaned_text}\n{' '.join(interest.tags)}"
+        text = f"{interest.cleaned_text}\n{' '.join(interest.categories)}"
         return deterministic_embedding(text, dim)
 
     def _post_filter(
@@ -248,21 +327,15 @@ class PlanService:
             if event is None:
                 continue
 
-            event_start = _as_aware(event.start_time)
+            event_start = _parse_start_local(event.start_local)
             if event_start < now_utc:
                 continue
 
             if end_time and event_start > end_time:
                 continue
 
-            if request.budget_min is not None and event.price_max is not None and event.price_max < request.budget_min:
-                continue
-
-            if request.budget_max is not None and event.price_min is not None and event.price_min > request.budget_max:
-                continue
-
             if require_tag_overlap and required:
-                if not set(event.tags or []).intersection(required):
+                if not set(event.categories or []).intersection(required):
                     continue
 
             previous = deduped.get(match.event_id)
@@ -295,19 +368,19 @@ class PlanService:
                 if event is None:
                     continue
 
-                event_tags = [tag.lower() for tag in event.tags or []]
+                event_categories = [cat.lower() for cat in event.categories or []]
                 overlap_penalty = 0.0
-                for tag in event_tags:
-                    repeats = tag_counts.get(tag, 0)
+                for cat in event_categories:
+                    repeats = tag_counts.get(cat, 0)
                     if repeats >= 2:
                         overlap_penalty += 0.03 * (repeats - 1)
 
                 soon_boost = 0.0
-                start_time = _as_aware(event.start_time)
+                start_time = _parse_start_local(event.start_local)
                 if start_time <= now_utc + soon_delta:
                     soon_boost = 0.05
 
-                tag_bonus = 0.01 if set(event_tags).intersection(set(user_tags)) else 0.0
+                tag_bonus = 0.01 if set(event_categories).intersection(set(user_tags)) else 0.0
                 adjusted = match.score + soon_boost + tag_bonus - overlap_penalty
 
                 if adjusted > best_score:
@@ -325,8 +398,8 @@ class PlanService:
 
             best_event = db.session.get(Event, best_match.event_id)
             if best_event:
-                for tag in best_event.tags or []:
-                    lowered = tag.lower()
+                for cat in best_event.categories or []:
+                    lowered = cat.lower()
                     tag_counts[lowered] = tag_counts.get(lowered, 0) + 1
 
         return selected
@@ -339,17 +412,19 @@ class PlanService:
         now_utc: datetime,
     ) -> list[str]:
         reasons: list[str] = []
-        overlap = sorted(set(user_tags).intersection(set(event.tags or [])))
-        if overlap:
-            reasons.append(f"matches tags: {', '.join(overlap[:3])}")
 
-        event_start = _as_aware(event.start_time)
+        # Prefer vibe-level explanation when the event has been categorised
+        if event.vibes:
+            reasons.append(f"vibe match: {', '.join(event.vibes[:3])}")
+        else:
+            # Legacy: tag/category overlap
+            overlap = sorted(set(user_tags).intersection(set(event.categories or [])))
+            if overlap:
+                reasons.append(f"matches categories: {', '.join(overlap[:3])}")
+
+        event_start = _parse_start_local(event.start_local)
         if event_start <= now_utc + timedelta(hours=float(current_app.config["SOON_BOOST_HOURS"])):
             reasons.append("happening soon")
-
-        if request.budget_max is not None:
-            if event.price_min is None or event.price_min <= request.budget_max:
-                reasons.append("within budget")
 
         if not reasons:
             reasons.append("high semantic match")
@@ -368,21 +443,13 @@ def serialize_event(event: Event) -> dict[str, Any]:
         "id": event.id,
         "title": event.title,
         "description": event.description,
-        "start_time": event.start_time.isoformat() if event.start_time else None,
-        "end_time": event.end_time.isoformat() if event.end_time else None,
-        "venue_name": event.venue_name,
-        "address": event.address,
-        "city": event.city,
-        "state": event.state,
-        "country": event.country,
-        "postal_code": event.postal_code,
+        "start_local": event.start_local,
+        "end_local": event.end_local,
         "lat": event.lat,
         "lng": event.lng,
-        "price_min": event.price_min,
-        "price_max": event.price_max,
-        "currency": event.currency,
-        "category": event.category,
-        "tags": event.tags or [],
+        "categories": event.categories or [],
+        "vibes": event.vibes or [],
+        "parent_category": event.parent_category,
     }
 
 

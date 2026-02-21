@@ -8,15 +8,10 @@ from backend.pipeline.ingest import ingest_source
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Ingest events from a JSON or CSV source")
-    parser.add_argument("--source", required=True, help="Path to JSON or CSV source")
-    parser.add_argument("--source-name", default="manual", help="Source label stored on rows")
+    parser = argparse.ArgumentParser(description="Ingest events from a JSON source with categories")
+    parser.add_argument("--source", required=True, help="Path to categorized JSON source")
+    parser.add_argument("--source-name", default="predicthq", help="Source label stored on rows")
     parser.add_argument("--build-index", action="store_true", help="Build vector index after ingestion")
-    parser.add_argument(
-        "--enable-gemini",
-        action="store_true",
-        help="Enable optional Gemini enrichment hook (currently a stub).",
-    )
     return parser.parse_args()
 
 
@@ -28,7 +23,6 @@ def main() -> None:
         stats = ingest_source(
             source_path=args.source,
             source_name=args.source_name,
-            enable_gemini=bool(args.enable_gemini or app.config.get("ENABLE_GEMINI", False)),
         )
         print(f"Ingest complete: {stats}")
 

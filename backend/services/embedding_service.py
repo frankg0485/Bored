@@ -6,26 +6,15 @@ import math
 import re
 from typing import Iterable
 
+import google.generativeai as genai
+
 from backend.db.models import Event
-
-
-DEFAULT_TAG_HINTS: dict[str, tuple[str, ...]] = {
-    "music": ("music", "concert", "live", "band", "dj", "jazz", "rock", "hip hop"),
-    "art": ("art", "gallery", "museum", "exhibit", "painting"),
-    "food": ("food", "dinner", "restaurant", "tasting", "brunch", "wine"),
-    "sports": ("sports", "game", "match", "fitness", "run", "soccer", "basketball"),
-    "tech": ("tech", "startup", "ai", "coding", "developer", "hackathon"),
-    "comedy": ("comedy", "standup", "improv"),
-    "outdoors": ("hike", "trail", "outdoor", "camp", "park"),
-    "networking": ("network", "meetup", "mixer", "professional"),
-    "wellness": ("wellness", "yoga", "meditation", "mindfulness", "health"),
-}
 
 
 @dataclass
 class InterestProfile:
     cleaned_text: str
-    tags: list[str]
+    categories: list[str]  # Changed from tags to categories
 
 
 def clean_text(text: str | None) -> str:
@@ -34,47 +23,150 @@ def clean_text(text: str | None) -> str:
     return re.sub(r"\s+", " ", text).strip().lower()
 
 
-def _extract_tags_from_text(cleaned_text: str) -> list[str]:
-    tags: list[str] = []
-    for tag, hints in DEFAULT_TAG_HINTS.items():
-        if any(_contains_hint(cleaned_text, hint) for hint in hints):
-            tags.append(tag)
-    return tags
+def gemini_embedding(
+    text: str | list[str],
+    api_key: str,
+    model: str = "text-embedding-004",
+    dim: int = 768
+) -> list[float] | list[list[float]]:
+    """
+    Generate embedding(s) using Gemini API
+
+    Supports both single and batch embedding requests.
+
+    Args:
+        text: Single text string or list of texts to embed
+        api_key: Gemini API key
+        model: Embedding model name
+        dim: Embedding dimension (768, 1536, or 3072)
+
+    Returns:
+        Single embedding vector if text is a string,
+        or list of embedding vectors if text is a list
+    """
+    genai.configure(api_key=api_key)
+
+    result = genai.embed_content(
+        model=f"models/{model}",
+        content=text,
+        task_type="retrieval_document",  # For indexing documents
+        output_dimensionality=dim
+    )
+
+    # If input was a list, result['embedding'] contains multiple embeddings
+    # If input was a string, result['embedding'] contains a single embedding
+    return result['embedding']
 
 
-def _contains_hint(cleaned_text: str, hint: str) -> bool:
-    normalized_hint = hint.strip().lower()
-    if not normalized_hint:
-        return False
+def categorize_text_with_gemini(text: str, categories: list[str], api_key: str, model: str = "gemini-2.0-flash-exp") -> list[str]:
+    """
+    Categorize user text using Gemini API
+    Similar to api/categorize_activity.py logic
 
-    escaped = re.escape(normalized_hint).replace(r"\ ", r"\s+")
-    pattern = rf"(?<!\w){escaped}(?!\w)"
-    return re.search(pattern, cleaned_text) is not None
+    Args:
+        text: User's interest text
+        categories: List of valid categories
+        api_key: Gemini API key
+        model: Gemini model name for text generation
+
+    Returns:
+        List of matching category names
+    """
+    genai.configure(api_key=api_key)
+
+    category_list = "\n".join(f"- {c}" for c in categories)
+
+    prompt = f"""You are an activity classifier. The user is interested in:
+
+"{text}"
+
+Your task is to pick one or more best matching categories from the list below.
+
+Rules:
+1. You MUST return one or more category names, copied verbatim from the list.
+2. The categories should be a comma separated list (no spaces after commas).
+3. Do NOT invent a new category or modify any category name.
+4. Do NOT include any explanation, punctuation, or extra text — only the category names.
+5. Choose the most specific categories that apply to this interest.
+
+Categories:
+{category_list}
+
+Best matching categories:"""
+
+    gemini_model = genai.GenerativeModel(model)
+    response = gemini_model.generate_content(prompt)
+    result = response.text.strip()
+
+    # Parse comma-separated categories
+    result_categories = [cat.strip() for cat in result.split(',')]
+
+    # Validate and normalize categories
+    validated_categories = []
+    lower_map = {c.lower(): c for c in categories}
+
+    for category in result_categories:
+        # Exact match
+        if category in categories:
+            validated_categories.append(category)
+        else:
+            # Case-insensitive fallback
+            canonical = lower_map.get(category.lower())
+            if canonical:
+                validated_categories.append(canonical)
+
+    return validated_categories if validated_categories else ["General Entertainment"]
 
 
 def extract_interest_profile(
     text: str | None,
-    explicit_tags: Iterable[str] | None,
-    enable_gemini: bool = False,
+    explicit_categories: Iterable[str] | None,
+    available_categories: list[str],
+    api_key: str | None = None,
+    model: str = "gemini-2.0-flash-exp",
 ) -> InterestProfile:
-    # Gemini integration is intentionally optional for MVP.
-    # We keep deterministic local tagging so tests and local runs stay stable.
+    """
+    Extract user interest profile by categorizing text with Gemini
+
+    Args:
+        text: User's interest text
+        explicit_categories: User-provided categories (optional)
+        available_categories: List of all valid categories
+        api_key: Gemini API key
+        model: Gemini model for categorization
+
+    Returns:
+        InterestProfile with cleaned text and categories
+    """
     cleaned_text = clean_text(text)
-    tag_set = {t.strip().lower() for t in explicit_tags or [] if t and t.strip()}
-    for inferred in _extract_tags_from_text(cleaned_text):
-        tag_set.add(inferred)
+    category_set = {c.strip() for c in explicit_categories or [] if c and c.strip()}
 
-    tags = sorted(tag_set)
+    # Use Gemini to categorize if API key is available and text exists
+    if api_key and cleaned_text:
+        try:
+            gemini_categories = categorize_text_with_gemini(
+                cleaned_text,
+                available_categories,
+                api_key,
+                model
+            )
+            category_set.update(gemini_categories)
+        except Exception as e:
+            print(f"Warning: Gemini categorization failed: {e}")
+            # Fallback to General Entertainment if categorization fails
+            if not category_set:
+                category_set.add("General Entertainment")
 
-    if enable_gemini:
-        # Stub hook for future Gemini classification/tagging integration.
-        # Keep deterministic behavior for now.
-        pass
+    categories = sorted(category_set)
 
-    return InterestProfile(cleaned_text=cleaned_text, tags=tags)
+    return InterestProfile(cleaned_text=cleaned_text, categories=categories)
 
 
 def deterministic_embedding(text: str, dim: int) -> list[float]:
+    """
+    Fallback deterministic embedding using hash-based approach
+    Used when Gemini API is unavailable
+    """
     payload = clean_text(text)
     if not payload:
         payload = "empty"
@@ -99,14 +191,40 @@ def deterministic_embedding(text: str, dim: int) -> list[float]:
     return [v / norm for v in values]
 
 
+def build_event_embedding(
+    categories: list[str],
+    api_key: str | None,
+    embedding_model: str = "text-embedding-004",
+    dim: int = 768
+) -> list[float]:
+    """
+    Build embedding for event categories using Gemini API
+
+    Args:
+        categories: List of event categories
+        api_key: Gemini API key
+        embedding_model: Gemini embedding model name
+        dim: Embedding dimension
+
+    Returns:
+        Embedding vector
+    """
+    text = " ".join(categories) if categories else "general event"
+
+    if api_key:
+        try:
+            return gemini_embedding(text, api_key, embedding_model, dim)
+        except Exception as e:
+            print(f"Warning: Gemini embedding failed, using fallback: {e}")
+            return deterministic_embedding(text, dim)
+    else:
+        return deterministic_embedding(text, dim)
+
+
 def build_event_text(event: Event) -> str:
-    parts = [
-        event.title or "",
-        event.description or "",
-        event.category or "",
-        " ".join(event.tags or []),
-        event.venue_name or "",
-        event.city or "",
-        event.state or "",
-    ]
-    return clean_text("\n".join(parts))
+    """
+    Build text representation from event categories.
+    ONLY uses categories field as per requirements.
+    """
+    categories = event.categories or []
+    return " ".join(categories)
