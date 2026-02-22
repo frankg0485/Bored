@@ -27,7 +27,8 @@
       "Bash(curl:*)",
       "Bash(python:*)",
       "Bash(docker exec:*)",
-      "Bash(docker compose:*)"
+      "Bash(docker compose:*)",
+      "Bash(npx expo install expo-location)"
     ]
   }
 }

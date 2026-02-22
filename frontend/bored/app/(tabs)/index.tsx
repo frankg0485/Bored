@@ -11,11 +11,13 @@ import {
   Modal,
   Dimensions,
   Keyboard,
+  Switch,
 } from 'react-native';
 import Slider from '@react-native-community/slider';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import * as Haptics from 'expo-haptics';
+import * as Location from 'expo-location';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -94,7 +96,9 @@ export default function HomeScreen() {
   const [text, setText] = useState('');
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [selectedDistance, setSelectedDistance] = useState(10);
+  const [useLocationFilter, setUseLocationFilter] = useState(false);
   const [phase, setPhase] = useState<'idle' | 'charging' | 'expanding' | 'loading'>('idle');
+  const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
 
   // Category search state
   const [tagSearch, setTagSearch] = useState('');
@@ -162,16 +166,31 @@ export default function HomeScreen() {
   const submitAndFetchResults = useCallback(async () => {
     setIsLoading(true);
     try {
+      // Only include location params if we have user location
+      const requestBody: any = {
+        user_id: Config.USER_ID,
+        k: 20,
+        text: text || undefined,
+        tags: selectedTags.length > 0 ? selectedTags : undefined,
+      };
+
+      if (useLocationFilter && userLocation) {
+        console.log('Using location:', userLocation);
+        const radiusKm = selectedDistance * 1.60934;
+        requestBody.lat = userLocation.lat;
+        requestBody.lng = userLocation.lng;
+        requestBody.radius_km = radiusKm;
+      } else if (useLocationFilter && !userLocation) {
+        console.log('Location filter enabled but location not available');
+      } else {
+        console.log('Location filter disabled, searching without location filter');
+      }
+
       // Query for plan/results
       const planRes = await fetch(`${Config.API_BASE}/plan`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          user_id: Config.USER_ID,
-          k: 20,
-          text: text || undefined,
-          tags: selectedTags.length > 0 ? selectedTags : undefined,
-        }),
+        body: JSON.stringify(requestBody),
       });
       if (!planRes.ok) {
         console.error('Plan API error:', planRes.status, await planRes.text());
@@ -188,7 +207,7 @@ export default function HomeScreen() {
     } finally {
       setIsLoading(false);
     }
-  }, [text, selectedTags, setResults, setIsLoading]);
+  }, [text, selectedTags, selectedDistance, useLocationFilter, userLocation, setResults, setIsLoading, setSearchTags]);
 
   // Track the API promise so we can wait for it in showLoading
   const apiPromiseRef = useRef<Promise<void> | null>(null);
@@ -259,6 +278,32 @@ export default function HomeScreen() {
       stopHaptics();
       if (chargeTimerRef.current) clearTimeout(chargeTimerRef.current);
     };
+  }, []);
+
+  // Request location permission and get location on mount
+  useEffect(() => {
+    (async () => {
+      try {
+        console.log('Requesting location permission...');
+        const { status } = await Location.requestForegroundPermissionsAsync();
+        console.log('Location permission status:', status);
+        if (status !== 'granted') {
+          console.warn('Location permission denied');
+          return;
+        }
+        console.log('Getting current position...');
+        const location = await Location.getCurrentPositionAsync({
+          accuracy: Location.Accuracy.Balanced,
+        });
+        console.log('Location obtained:', location.coords.latitude, location.coords.longitude);
+        setUserLocation({
+          lat: location.coords.latitude,
+          lng: location.coords.longitude,
+        });
+      } catch (error) {
+        console.error('Error getting location:', error);
+      }
+    })();
   }, []);
 
   // Expanding overlay style — positioned at button center
@@ -362,25 +407,35 @@ export default function HomeScreen() {
 
             {/* Distance Selector */}
             <View style={styles.distanceSection}>
-              <Text style={styles.sectionLabel}>Distance</Text>
-              <View style={styles.sliderContainer}>
-                <View style={styles.sliderLabels}>
-                  <Text style={styles.sliderLabel}>1 mi</Text>
-                  <Text style={styles.sliderLabel}>50 mi</Text>
-                </View>
-                <Slider
-                  style={styles.slider}
-                  minimumValue={1}
-                  maximumValue={50}
-                  step={1}
-                  value={selectedDistance}
-                  onValueChange={setSelectedDistance}
-                  minimumTrackTintColor="#2D2D2D"
-                  maximumTrackTintColor="#E8E8E8"
-                  thumbTintColor="#2D2D2D"
+              <View style={styles.distanceHeader}>
+                <Text style={styles.sectionLabel}>Distance Filter</Text>
+                <Switch
+                  value={useLocationFilter}
+                  onValueChange={setUseLocationFilter}
+                  trackColor={{ false: '#E8E8E8', true: '#2D2D2D' }}
+                  thumbColor="#FFFFFF"
                 />
-                <Text style={styles.sliderValue}>{selectedDistance} mi</Text>
               </View>
+              {useLocationFilter && (
+                <View style={styles.sliderContainer}>
+                  <View style={styles.sliderLabels}>
+                    <Text style={styles.sliderLabel}>1 mi</Text>
+                    <Text style={styles.sliderLabel}>50 mi</Text>
+                  </View>
+                  <Slider
+                    style={styles.slider}
+                    minimumValue={1}
+                    maximumValue={50}
+                    step={1}
+                    value={selectedDistance}
+                    onValueChange={setSelectedDistance}
+                    minimumTrackTintColor="#2D2D2D"
+                    maximumTrackTintColor="#E8E8E8"
+                    thumbTintColor="#2D2D2D"
+                  />
+                  <Text style={styles.sliderValue}>{selectedDistance} mi</Text>
+                </View>
+              )}
             </View>
           </View>
         </View>
@@ -751,6 +806,12 @@ const styles = StyleSheet.create({
   },
   distanceSection: {
     marginBottom: 4,
+  },
+  distanceHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 8,
   },
   sliderContainer: {
     paddingTop: 8,

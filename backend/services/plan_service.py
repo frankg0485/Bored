@@ -3,6 +3,7 @@ from __future__ import annotations
 import csv
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
+import math
 import os
 from typing import Any
 
@@ -12,6 +13,8 @@ from backend.db.models import Event, UserProfile
 from backend.extensions import db
 from backend.services.embedding_service import InterestProfile, deterministic_embedding, extract_interest_profile, gemini_embedding
 from backend.services.vector_store import VectorMatch, VectorStore
+
+EARTH_RADIUS_KM = 6371.0
 
 
 def _load_categories() -> list[str]:
@@ -42,12 +45,28 @@ def _parse_start_local(start_local: str) -> datetime:
         return datetime.now(timezone.utc)
 
 
+def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    """Great-circle distance in kilometres between two (lat, lon) pairs."""
+    phi1 = math.radians(lat1)
+    phi2 = math.radians(lat2)
+    dphi = math.radians(lat2 - lat1)
+    dlambda = math.radians(lon2 - lon1)
+    a = (
+        math.sin(dphi / 2) ** 2
+        + math.cos(phi1) * math.cos(phi2) * math.sin(dlambda / 2) ** 2
+    )
+    return 2 * EARTH_RADIUS_KM * math.asin(math.sqrt(a))
+
+
 @dataclass
 class PlanRequest:
     user_id: str
     text: str | None = None
     tags: list[str] | None = None
     k: int | None = None
+    lat: float | None = None
+    lng: float | None = None
+    radius_km: float | None = None
     candidate_k: int | None = None
     days_ahead: int | None = None
     exclude_event_ids: list[int] | None = None
@@ -227,6 +246,18 @@ class PlanService:
 
         selected = selected[:k]
 
+        # Apply location filtering if user provided location
+        if request.lat is not None and request.lng is not None:
+            radius_km = request.radius_km if request.radius_km is not None else 50.0
+            location_filtered = []
+            for match, final_score in selected:
+                event = db.session.get(Event, match.event_id)
+                if event and event.lat is not None and event.lng is not None:
+                    distance = haversine_km(request.lat, request.lng, event.lat, event.lng)
+                    if distance <= radius_km:
+                        location_filtered.append((match, final_score))
+            selected = location_filtered
+
         event_ids = [item[0].event_id for item in selected]
         events = db.session.query(Event).filter(Event.id.in_(event_ids)).all() if event_ids else []
         event_by_id = {event.id: event for event in events}
@@ -236,10 +267,17 @@ class PlanService:
             event = event_by_id.get(match.event_id)
             if not event:
                 continue
+
+            # Calculate distance if user location was provided
+            distance_km = None
+            if request.lat is not None and request.lng is not None and event.lat is not None and event.lng is not None:
+                distance_km = round(haversine_km(request.lat, request.lng, event.lat, event.lng), 1)
+
             results.append(
                 {
                     "event_id": event.id,
                     "score": round(final_score, 6),
+                    "distance_km": distance_km,
                     "why": self._build_why(event, search_categories, request, now_utc),
                     "event": serialize_event(event),
                 }

@@ -3,6 +3,7 @@ import React, { createContext, useContext, useState } from 'react';
 export type EventResult = {
   event_id: number;
   score: number;
+  distance_km: number | null;
   why: string[];
   event: {
     id: number;

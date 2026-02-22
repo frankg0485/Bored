@@ -95,6 +95,11 @@ export default function ResultsScreen() {
                 ))}
               </View>
             )}
+            {item.distance_km != null && (
+              <Text style={styles.cardDistance}>
+                {(item.distance_km * 0.621371).toFixed(1)} mi away
+              </Text>
+            )}
             <Text style={styles.cardTime}>{formatTime(item.event.start_local)}</Text>
           </View>
         ))}
@@ -207,6 +212,13 @@ const styles = StyleSheet.create({
     color: '#8B7355',
     fontWeight: '500',
     lineHeight: 18,
+  },
+  cardDistance: {
+    fontSize: 13,
+    fontWeight: '600',
+    fontFamily: Fonts.rounded,
+    color: '#8B7355',
+    marginBottom: 4,
   },
   cardTime: {
     fontSize: 13,
