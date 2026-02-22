@@ -35,6 +35,9 @@ class Event(db.Model):
     # Flat categories from categories.csv via categorize_events.py
     categories: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
 
+    # Weekly opening-hours schedule from Google Places (null for PredictHQ events)
+    opening_hours: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False

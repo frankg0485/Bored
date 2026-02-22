@@ -90,6 +90,9 @@ def _normalize_row(row: dict[str, Any], source_name: str | None = None) -> Event
 
     categories = _as_categories(row.get("categories"))
 
+    # opening_hours: pass through the JSON dict as-is (None for non-Places data)
+    opening_hours = row.get("opening_hours") or None
+
     record = EventRecord(
         title=title,
         description=description,
@@ -98,6 +101,7 @@ def _normalize_row(row: dict[str, Any], source_name: str | None = None) -> Event
         lat=lat,
         lng=lng,
         categories=categories,
+        opening_hours=opening_hours,
         external_id=row.get("event_id") or row.get("id") or row.get("external_id"),
         source=source_name,
     )
@@ -172,6 +176,7 @@ def ingest_source(
                 lat=record.lat,
                 lng=record.lng,
                 categories=record.categories,
+                opening_hours=record.opening_hours,
                 external_id=str(record.external_id) if record.external_id else None,
                 source=record.source,
             )
@@ -187,6 +192,7 @@ def ingest_source(
         existing.lat = record.lat
         existing.lng = record.lng
         existing.categories = record.categories
+        existing.opening_hours = record.opening_hours
         existing.external_id = str(record.external_id) if record.external_id else existing.external_id
         existing.source = record.source or existing.source
         updated += 1
@@ -226,6 +232,7 @@ def ingest_events(
                 lat=record.lat,
                 lng=record.lng,
                 categories=record.categories,
+                opening_hours=record.opening_hours,
                 external_id=str(record.external_id) if record.external_id else None,
                 source=record.source,
             )
@@ -239,6 +246,7 @@ def ingest_events(
             existing.lat = record.lat
             existing.lng = record.lng
             existing.categories = record.categories
+            existing.opening_hours = record.opening_hours
             existing.external_id = str(record.external_id) if record.external_id else existing.external_id
             existing.source = record.source or existing.source
             updated += 1

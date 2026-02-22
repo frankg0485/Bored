@@ -315,30 +315,109 @@ def calculate_event_times(regular_opening_hours, current_time=None):
     return start_local, end_local
 
 
-def fetch_all_google_places(client, latitude, longitude, radius=10000.0, existing_place_titles=None):
+def _build_atlanta_grid(rows=7, cols=7):
     """
-    Fetch all places from Google Places within radius
+    Build a grid of (lat, lng) center-points covering metro Atlanta.
 
-    Since Google Places API only returns max 20 results per query, we'll make
-    multiple queries with different type filters to get better coverage.
+    Bounding box (approx):
+        NW corner: 33.88, -84.55
+        SE corner: 33.65, -84.25
 
-    Filters places to only include those with:
-    - displayName (extracted as title)
-    - editorialSummary (extracted as description)
-    - regularOpeningHours (converted to start_local and end_local)
-    - location
-    - types (saved as categories)
+    Returns list of (lat, lng) tuples and recommended per-point radius in meters.
+    """
+    lat_min, lat_max = 33.65, 33.88
+    lng_min, lng_max = -84.55, -84.25
+
+    lat_step = (lat_max - lat_min) / (rows - 1)
+    lng_step = (lng_max - lng_min) / (cols - 1)
+
+    points = []
+    for r in range(rows):
+        for c in range(cols):
+            lat = lat_min + r * lat_step
+            lng = lng_min + c * lng_step
+            points.append((round(lat, 5), round(lng, 5)))
+
+    # Each cell is ~2.6 km lat × 3.3 km lng; radius 2.5 km gives good overlap
+    return points, 2500.0
+
+
+def _extract_weekly_hours(regular_opening_hours):
+    """
+    Extract a clean weekly-schedule dict from the Google Places
+    regularOpeningHours object.
+
+    Returns a dict like:
+    {
+        "periods": [
+            {"open": {"day": 0, "hour": 9, "minute": 0},
+             "close": {"day": 0, "hour": 17, "minute": 0}},
+            ...
+        ],
+        "weekday_text": ["Monday: 9:00 AM – 5:00 PM", ...]
+    }
+    or None if the data is missing / unparseable.
+    """
+    if not regular_opening_hours:
+        return None
+
+    periods = regular_opening_hours.get("periods")
+    weekday_text = regular_opening_hours.get("weekdayDescriptions", [])
+
+    if not periods:
+        return None
+
+    clean_periods = []
+    for p in periods:
+        open_info = p.get("open")
+        if not open_info:
+            continue
+        entry = {
+            "open": {
+                "day": open_info.get("day", 0),
+                "hour": open_info.get("hour", 0),
+                "minute": open_info.get("minute", 0),
+            }
+        }
+        close_info = p.get("close")
+        if close_info:
+            entry["close"] = {
+                "day": close_info.get("day", 0),
+                "hour": close_info.get("hour", 0),
+                "minute": close_info.get("minute", 0),
+            }
+        else:
+            # 24-hour period — no close
+            entry["close"] = None
+        clean_periods.append(entry)
+
+    return {
+        "periods": clean_periods,
+        "weekday_text": weekday_text,
+    }
+
+
+def fetch_all_google_places(client, latitude=None, longitude=None, radius=10000.0, existing_place_titles=None):
+    """
+    Fetch places from Google Places across a 7×7 grid covering metro Atlanta.
+
+    Uses 3 broad type-group batches per grid point (~147 API calls total).
+    Stores:
+      - title, description (optional), start_local, end_local
+      - location [lat, lng], categories (Google types)
+      - opening_hours: full weekly schedule JSON (or null)
+
+    Places WITHOUT regularOpeningHours are kept (opening_hours=null,
+    start/end still set to 2099 sentinel so they appear as "always open").
 
     Args:
         client: GooglePlacesClient instance
-        latitude: Center latitude
-        longitude: Center longitude
-        radius: Search radius in meters (default 10km)
-        existing_place_titles: Set of place titles already in file (to skip)
+        latitude / longitude: ignored (grid covers all of Atlanta)
+        radius: ignored (grid uses its own radius)
+        existing_place_titles: Set of titles already fetched (skip dupes)
 
     Returns:
-        List of unique filtered places with fields: title, description,
-        start_local, end_local, lat, lng, categories
+        List of place dicts ready for ingestion.
     """
     all_places = []
     seen_titles = existing_place_titles.copy() if existing_place_titles else set()
@@ -346,160 +425,156 @@ def fetch_all_google_places(client, latitude, longitude, radius=10000.0, existin
     duplicates_skipped = 0
     filtered_out = 0
 
-    print(f"Fetching places from Google Places...")
-    print(f"Location: {latitude}, {longitude}")
-    print(f"Radius: {radius/1000:.1f}km")
-    print(f"Types: All (comprehensive search)")
-    print(f"Filters: Requires displayName, editorialSummary, regularOpeningHours, location, types")
-    print(f"Converts opening hours to start_local/end_local timestamps")
-    print("-" * 80)
+    # --- Grid ---
+    grid_points, grid_radius = _build_atlanta_grid(rows=10, cols=10)
 
-    # Define common place types to search for better coverage
-    # Google Places limits to 20 results per query, so we search by type
-    place_type_groups = [
-        # Entertainment & Attractions
-        ["tourist_attraction", "museum", "art_gallery", "amusement_park", "aquarium", "zoo"],
-        ["movie_theater", "night_club", "casino", "bowling_alley", "performing_arts_theater"],
-        ["park", "stadium", "spa"],
-
-        # Food & Drink
-        ["restaurant", "cafe", "bar", "bakery", "meal_takeaway", "meal_delivery"],
-
-        # Shopping & Retail
-        ["shopping_mall", "department_store", "clothing_store", "book_store", "electronics_store"],
-        ["jewelry_store", "shoe_store", "supermarket", "convenience_store"],
-
-        # Services & Activities
-        ["gym", "beauty_salon", "hair_care", "library", "post_office"],
-        # ["bank", "atm", "pharmacy", "gas_station"],
-
-        # Cultural & Educational
-        # ["church", "mosque", "synagogue", "hindu_temple"],
-        # ["school", "university", "primary_school", "secondary_school"],
-
-        # Health & Wellness
-        # ["hospital", "doctor", "dentist", "veterinary_care"],
-
-        # Lodging
-        ["lodging", "hotel", "campground", "rv_park"],
-
-        # Other
-        ["store", "point_of_interest", "establishment"]
+    # --- Type batches (6 groups for broader coverage) ---
+    type_batches = [
+        # Batch 1 — Entertainment & attractions
+        [
+            "tourist_attraction", "museum", "art_gallery", "amusement_park",
+            "aquarium", "zoo", "movie_theater", "night_club", "casino",
+            "bowling_alley", "performing_arts_theater", "stadium", "spa",
+        ],
+        # Batch 2 — Food & drink
+        [
+            "restaurant", "cafe", "bar", "bakery", "meal_takeaway",
+            "meal_delivery", "ice_cream_shop", "coffee_shop",
+        ],
+        # Batch 3 — Shopping & retail
+        [
+            "shopping_mall", "department_store", "clothing_store", "book_store",
+            "electronics_store", "jewelry_store", "shoe_store", "gift_shop",
+            "pet_store", "sporting_goods_store", "store",
+        ],
+        # Batch 4 — Fitness, wellness & outdoors
+        [
+            "gym", "park", "hiking_area", "golf_course", "swimming_pool",
+            "ski_resort", "skateboard_park", "dog_park", "playground",
+            "campground", "marina", "national_park",
+        ],
+        # Batch 5 — Culture, education & services
+        [
+            "library", "church", "hindu_temple", "mosque", "synagogue",
+            "university", "community_center", "convention_center",
+            "visitor_center", "city_hall",
+        ],
+        # Batch 6 — Lodging & nightlife
+        [
+            "lodging", "hotel", "bed_and_breakfast", "resort_hotel",
+            "event_venue", "banquet_hall", "beauty_salon", "hair_salon",
+            "barbershop", "nail_salon",
+        ],
     ]
 
-    total_queries = len(place_type_groups)
+    total_queries = len(grid_points) * len(type_batches)
     query_num = 0
 
-    for type_group in place_type_groups:
-        query_num += 1
+    print(f"Fetching places from Google Places (grid search)...")
+    print(f"Grid: {len(grid_points)} points × {len(type_batches)} type batches = {total_queries} queries")
+    print(f"Per-point radius: {grid_radius/1000:.1f} km")
+    print(f"Stores: opening_hours as full weekly schedule JSON")
+    print("-" * 80)
 
-        try:
-            print(f"Query {query_num}/{total_queries}: Searching for {', '.join(type_group[:2])}{'...' if len(type_group) > 2 else ''}")
+    for pt_idx, (pt_lat, pt_lng) in enumerate(grid_points):
+        for batch_idx, type_group in enumerate(type_batches):
+            query_num += 1
 
-            results = client.search_nearby(
-                latitude=latitude,
-                longitude=longitude,
-                radius=radius,
-                included_types=type_group,
-                max_results=50,  # API max
-                rank_preference="POPULARITY"
-            )
+            try:
+                if query_num % 10 == 1 or query_num == total_queries:
+                    print(
+                        f"Query {query_num}/{total_queries}  "
+                        f"grid[{pt_idx}] ({pt_lat},{pt_lng})  "
+                        f"batch {batch_idx+1}/{len(type_batches)}  "
+                        f"unique so far: {len(all_places)}"
+                    )
 
-            places = results.get("places", [])
+                results = client.search_nearby(
+                    latitude=pt_lat,
+                    longitude=pt_lng,
+                    radius=grid_radius,
+                    included_types=type_group,
+                    max_results=20,
+                    rank_preference="POPULARITY",
+                )
 
-            if not places:
-                print(f"  → No results")
+                places = results.get("places", [])
+                if not places:
+                    continue
+
+                for place in places:
+                    display_name = place.get("displayName")
+                    location = place.get("location")
+                    types = place.get("types")
+
+                    # Minimum required: name + location + types
+                    if not display_name or not location or not types:
+                        filtered_out += 1
+                        continue
+
+                    title = display_name.get("text") if isinstance(display_name, dict) else None
+                    if not title:
+                        filtered_out += 1
+                        continue
+
+                    # Deduplicate
+                    if title in seen_titles:
+                        duplicates_skipped += 1
+                        continue
+
+                    # Description (optional)
+                    editorial_summary = place.get("editorialSummary")
+                    description = ""
+                    if isinstance(editorial_summary, dict):
+                        description = editorial_summary.get("text", "")
+
+                    # Coordinates
+                    lat = location.get("latitude") if isinstance(location, dict) else None
+                    lng = location.get("longitude") if isinstance(location, dict) else None
+                    if lat is None or lng is None:
+                        filtered_out += 1
+                        continue
+
+                    # Opening hours — store full weekly schedule
+                    raw_hours = place.get("regularOpeningHours")
+                    opening_hours = _extract_weekly_hours(raw_hours)
+
+                    # start/end: derive from hours or use sentinel
+                    if raw_hours:
+                        start_local, end_local = calculate_event_times(raw_hours)
+                        if not start_local or not end_local:
+                            # Fallback sentinel — treat as always open
+                            start_local = "2099-12-31T00:00:00"
+                            end_local = "2099-12-31T23:59:59"
+                    else:
+                        # No hours data — treat as always open
+                        start_local = "2099-12-31T00:00:00"
+                        end_local = "2099-12-31T23:59:59"
+
+                    filtered_place = {
+                        "title": title,
+                        "description": description,
+                        "start_local": start_local,
+                        "end_local": end_local,
+                        "location": [lat, lng],
+                        "categories": types,
+                        "opening_hours": opening_hours,
+                    }
+
+                    seen_titles.add(title)
+                    all_places.append(filtered_place)
+
+                # Rate-limit: 0.3 s between requests
+                if query_num < total_queries:
+                    time.sleep(0.3)
+
+            except Exception as e:
+                print(f"  → Error on query {query_num}: {e}")
                 continue
-
-            # Filter, transform, and deduplicate places
-            new_count = 0
-            for place in places:
-                # Filter: Check for required fields
-                display_name = place.get("displayName")
-                editorial_summary = place.get("editorialSummary")
-                regular_opening_hours = place.get("regularOpeningHours")
-                location = place.get("location")
-                types = place.get("types")
-
-                # Debug: Print which fields are missing
-                missing_fields = []
-                if not display_name:
-                    missing_fields.append("displayName")
-                # if not editorial_summary:
-                #     missing_fields.append("editorialSummary")
-                if not regular_opening_hours:
-                    missing_fields.append("regularOpeningHours")
-                if not location:
-                    missing_fields.append("location")
-                if not types:
-                    missing_fields.append("types")
-
-                if missing_fields:
-                    print(f"  ⚠ Skipping place - missing: {', '.join(missing_fields)}")
-                    filtered_out += 1
-                    continue
-
-                # Extract text fields from nested objects
-                title = display_name.get("text") if isinstance(display_name, dict) else None
-                description = editorial_summary.get("text") if isinstance(editorial_summary, dict) else ""
-
-                # Skip if extracted fields are empty
-                if not title:
-                    filtered_out += 1
-                    continue
-
-                # Calculate start_local and end_local from opening hours
-                start_local, end_local = calculate_event_times(regular_opening_hours)
-                if not start_local or not end_local:
-                    print(f"  ⚠ Skipping '{title}' - couldn't parse opening hours")
-                    filtered_out += 1
-                    continue
-
-                # Extract lat/lng from location object
-                lat = location.get("latitude") if isinstance(location, dict) else None
-                lng = location.get("longitude") if isinstance(location, dict) else None
-
-                if lat is None or lng is None:
-                    print(f"  ⚠ Skipping '{title}' - missing lat/lng")
-                    filtered_out += 1
-                    continue
-
-                # Skip duplicates (by title)
-                if title in seen_titles:
-                    duplicates_skipped += 1
-                    continue
-
-                # Transform: Create filtered place with only required fields
-                # Format matches backend Event model
-                filtered_place = {
-                    "title": title,
-                    "description": description,
-                    "start_local": start_local,
-                    "end_local": end_local,
-                    "location": [lat, lng],
-                    "categories": types
-                }
-
-                # Add to results
-                seen_titles.add(title)
-                all_places.append(filtered_place)
-                new_count += 1
-
-            print(f"  → Found {len(places)} places, {new_count} passed filters")
-
-            # Rate limiting: be conservative with Google API
-            # Wait 0.5 seconds between requests
-            if query_num < total_queries:
-                time.sleep(0.5)
-
-        except Exception as e:
-            print(f"  → Error on query {query_num}: {e}")
-            # Continue to next type group even if one fails
-            continue
 
     print("-" * 80)
     print(f"New places fetched: {len(all_places)}")
-    print(f"Places filtered out (missing required fields): {filtered_out}")
+    print(f"Places filtered out (missing name/location): {filtered_out}")
     if duplicates_skipped > 0:
         print(f"Duplicates skipped (including {initial_count} from existing file): {duplicates_skipped}")
     elif initial_count > 0:
@@ -624,7 +699,7 @@ def main():
         date_info = f"{start_date} to {end_date}"
 
     else:  # google_places
-        # Google Places workflow
+        # Google Places workflow — 7×7 grid across metro Atlanta
         client = GooglePlacesClient()
 
         filename = f"atlanta_google_places_{today.strftime('%Y%m%d')}.json"
@@ -632,14 +707,8 @@ def main():
         print("Step 0: Checking for existing places file...")
         existing_items, existing_ids = load_existing_events(filename)
 
-        print("Step 1: Setting Atlanta coordinates...")
-        # Atlanta, GA coordinates
-        atlanta_lat = 33.7490
-        atlanta_lng = -84.3880
-        radius = 10000.0  # 10km
-
-        print(f"Coordinates: {atlanta_lat}, {atlanta_lng}")
-        print(f"Search radius: {radius/1000:.1f}km")
+        print("Step 1: Grid search across metro Atlanta...")
+        print("  7×7 grid  ×  3 type batches  ≈ 147 API calls")
         print()
 
         print("Step 2: Fetching places...")
@@ -647,10 +716,7 @@ def main():
 
         new_items = fetch_all_google_places(
             client=client,
-            latitude=atlanta_lat,
-            longitude=atlanta_lng,
-            radius=radius,
-            existing_place_titles=existing_ids
+            existing_place_titles=existing_ids,
         )
 
         location_name = "Atlanta, GA"

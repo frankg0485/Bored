@@ -42,6 +42,65 @@ def _parse_start_local(start_local: str) -> datetime:
         return datetime.now(timezone.utc)
 
 
+def _is_currently_open(opening_hours: dict | None, now: datetime | None = None) -> bool | None:
+    """
+    Check if a place is currently open based on its weekly opening_hours schedule.
+
+    Returns:
+        True  – currently open
+        False – currently closed
+        None  – no hours data (treat as always-open)
+    """
+    if not opening_hours:
+        return None
+
+    periods = opening_hours.get("periods")
+    if not periods:
+        return None
+
+    if now is None:
+        now = datetime.now()
+
+    # Google day format: 0=Sunday, 1=Monday, ..., 6=Saturday
+    python_weekday = now.weekday()  # 0=Mon, 6=Sun
+    google_day = (python_weekday + 1) % 7
+
+    current_minutes = now.hour * 60 + now.minute
+
+    for p in periods:
+        o = p.get("open")
+        if not o:
+            continue
+
+        open_day = o.get("day", 0)
+        open_min = o.get("hour", 0) * 60 + o.get("minute", 0)
+
+        c = p.get("close")
+        if c is None:
+            # 24-hour period
+            if open_day == google_day:
+                return True
+            continue
+
+        close_day = c.get("day", 0)
+        close_min = c.get("hour", 0) * 60 + c.get("minute", 0)
+
+        # Same-day period
+        if open_day == close_day == google_day:
+            if open_min <= current_minutes <= close_min:
+                return True
+        # Spans midnight: open today, close tomorrow
+        elif open_day == google_day and close_day == (google_day + 1) % 7:
+            if current_minutes >= open_min:
+                return True
+        # We are in the "after-midnight" portion of yesterday's period
+        elif close_day == google_day and open_day == (google_day - 1) % 7:
+            if current_minutes <= close_min:
+                return True
+
+    return False
+
+
 @dataclass
 class PlanRequest:
     user_id: str
@@ -328,7 +387,14 @@ class PlanService:
                     soon_boost = 0.05
 
                 tag_bonus = 0.01 if set(event_categories).intersection(set(user_tags)) else 0.0
-                adjusted = match.score + soon_boost + tag_bonus - overlap_penalty
+
+                # Penalise places that are currently closed
+                closed_penalty = 0.0
+                open_status = _is_currently_open(event.opening_hours, now_utc.replace(tzinfo=None))
+                if open_status is False:
+                    closed_penalty = 0.15
+
+                adjusted = match.score + soon_boost + tag_bonus - overlap_penalty - closed_penalty
 
                 if adjusted > best_score:
                     best_score = adjusted
@@ -382,6 +448,7 @@ def _as_aware(dt: datetime) -> datetime:
 
 
 def serialize_event(event: Event) -> dict[str, Any]:
+    open_status = _is_currently_open(event.opening_hours)
     return {
         "id": event.id,
         "title": event.title,
@@ -391,6 +458,8 @@ def serialize_event(event: Event) -> dict[str, Any]:
         "lat": event.lat,
         "lng": event.lng,
         "categories": event.categories or [],
+        "opening_hours": event.opening_hours,
+        "is_open": open_status,  # True / False / None (no data)
     }
 
 

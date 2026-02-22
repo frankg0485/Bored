@@ -1,5 +1,15 @@
 import React, { createContext, useContext, useState } from 'react';
 
+export type OpeningPeriod = {
+  open: { day: number; hour: number; minute: number };
+  close: { day: number; hour: number; minute: number } | null;
+};
+
+export type OpeningHours = {
+  periods: OpeningPeriod[];
+  weekday_text: string[];
+} | null;
+
 export type EventResult = {
   event_id: number;
   score: number;
@@ -13,6 +23,8 @@ export type EventResult = {
     lat: number | null;
     lng: number | null;
     categories: string[];
+    opening_hours: OpeningHours;
+    is_open: boolean | null; // true=open, false=closed, null=no data
   };
 };
 

@@ -19,6 +19,9 @@ class EventRecord:
     # Flat categories
     categories: list[str] = field(default_factory=list)
 
+    # Weekly opening-hours schedule (Google Places), or None
+    opening_hours: dict | None = None
+
     external_id: str | None = None
     source: str | None = None
 

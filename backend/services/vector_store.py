@@ -140,17 +140,21 @@ class QdrantVectorStore(VectorStore):
         if not points:
             return
 
-        self.client.upsert(
-            collection_name=self.collection_name,
-            points=[
-                qmodels.PointStruct(
-                    id=point.event_id,
-                    vector=point.vector,
-                    payload=point.payload
-                )
-                for point in points
-            ],
-        )
+        # Batch upserts to avoid Qdrant timeout on large payloads
+        batch_size = 200
+        for i in range(0, len(points), batch_size):
+            batch = points[i : i + batch_size]
+            self.client.upsert(
+                collection_name=self.collection_name,
+                points=[
+                    qmodels.PointStruct(
+                        id=point.event_id,
+                        vector=point.vector,
+                        payload=point.payload
+                    )
+                    for point in batch
+                ],
+            )
 
     def search(
         self,

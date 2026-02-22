@@ -2,7 +2,7 @@ import React, { useRef, useEffect } from 'react';
 import { StyleSheet, View, Text, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Fonts } from '@/constants/theme';
-import { useResults, type EventResult } from '@/contexts/results-context';
+import { useResults, type EventResult, type OpeningHours } from '@/contexts/results-context';
 
 /** Format an ISO datetime string to a human-friendly label */
 function formatTime(iso: string | null | undefined): string {
@@ -23,6 +23,19 @@ function formatTime(iso: string | null | undefined): string {
   } catch {
     return iso;
   }
+}
+
+/** Return today's hours text from the weekday_text array, e.g. "9:00 AM – 5:00 PM" */
+function todaysHoursText(openingHours: OpeningHours): string | null {
+  if (!openingHours?.weekday_text?.length) return null;
+  // weekday_text[0] = Monday ... [6] = Sunday  (Google convention)
+  const jsDay = new Date().getDay(); // 0=Sun, 1=Mon
+  const idx = jsDay === 0 ? 6 : jsDay - 1; // map to 0=Mon
+  const line = openingHours.weekday_text[idx];
+  if (!line) return null;
+  // Strip the day prefix ("Monday: ") to just show the hours
+  const colonIdx = line.indexOf(':');
+  return colonIdx >= 0 ? line.slice(colonIdx + 1).trim() : line;
 }
 
 export default function ResultsScreen() {
@@ -71,9 +84,24 @@ export default function ResultsScreen() {
             </Text>
           </View>
         )}
-        {results.map((item: EventResult) => (
+        {results.map((item: EventResult) => {
+          const isOpen = item.event.is_open;
+          const hours = todaysHoursText(item.event.opening_hours);
+          const isSentinel = item.event.start_local?.startsWith('2099');
+
+          return (
           <View key={item.event_id} style={styles.card}>
             <View style={styles.cardHeader}>
+              {isOpen === true && (
+                <View style={[styles.badge, styles.openBadge]}>
+                  <Text style={[styles.badgeText, styles.openBadgeText]}>Open Now</Text>
+                </View>
+              )}
+              {isOpen === false && (
+                <View style={[styles.badge, styles.closedBadge]}>
+                  <Text style={[styles.badgeText, styles.closedBadgeText]}>Closed</Text>
+                </View>
+              )}
               {item.event.categories?.map((cat) => (
                 <View key={cat} style={styles.badge}>
                   <Text style={styles.badgeText}>{cat}</Text>
@@ -95,9 +123,14 @@ export default function ResultsScreen() {
                 ))}
               </View>
             )}
-            <Text style={styles.cardTime}>{formatTime(item.event.start_local)}</Text>
+            {hours ? (
+              <Text style={styles.cardTime}>Today: {hours}</Text>
+            ) : !isSentinel ? (
+              <Text style={styles.cardTime}>{formatTime(item.event.start_local)}</Text>
+            ) : null}
           </View>
-        ))}
+          );
+        })}
       </ScrollView>
     </View>
   );
@@ -183,6 +216,18 @@ const styles = StyleSheet.create({
     color: '#666',
     textTransform: 'uppercase',
     letterSpacing: 0.5,
+  },
+  openBadge: {
+    backgroundColor: '#E6F9E6',
+  },
+  openBadgeText: {
+    color: '#2E7D32',
+  },
+  closedBadge: {
+    backgroundColor: '#FDE8E8',
+  },
+  closedBadgeText: {
+    color: '#C62828',
   },
   cardTitle: {
     fontSize: 18,
