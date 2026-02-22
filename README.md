@@ -316,3 +316,7 @@ Tests use SQLite + in-memory vector store for fast execution without external de
 ## Interactive UI
 
 Open `test_ui.html` in a browser for an interactive API testing interface with all endpoints.
+
+
+
+docker compose exec backend python seed_db.py
