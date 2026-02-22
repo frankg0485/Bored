@@ -26,7 +26,6 @@ import Animated, {
   Easing,
   runOnJS,
   interpolate,
-  interpolateColor,
   cancelAnimation,
   useAnimatedProps,
   type SharedValue,
@@ -110,7 +109,6 @@ export default function HomeScreen() {
   const expandProgress = useSharedValue(0);
   const loadingOpacity = useSharedValue(0);
   const chargeProgress = useSharedValue(0); // 0 → 1 over 2s
-  const rgbBacklightPhase = useSharedValue(0);
 
   // Haptic refs
   const chargeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -255,16 +253,6 @@ export default function HomeScreen() {
     setPhase('idle');
   }, [stopHaptics]);
 
-  // RGB backlight cycle for "TV lights" effect behind the button
-  useEffect(() => {
-    rgbBacklightPhase.value = 0;
-    rgbBacklightPhase.value = withRepeat(
-      withTiming(1, { duration: 9000, easing: Easing.linear }),
-      -1,
-      false
-    );
-  }, [rgbBacklightPhase]);
-
   // Cleanup on unmount
   useEffect(() => {
     return () => {
@@ -285,23 +273,6 @@ export default function HomeScreen() {
   const loadingStyle = useAnimatedStyle(() => ({
     opacity: loadingOpacity.value,
   }));
-
-  const rgbBacklightStyle = useAnimatedStyle(() => {
-    const glowColor = interpolateColor(
-      rgbBacklightPhase.value,
-      [0, 0.2, 0.4, 0.6, 0.8, 1],
-      ['#FF4D6D', '#FF9A3D', '#63F58F', '#4DD7FF', '#A172FF', '#FF4D6D']
-    );
-
-    return {
-      backgroundColor: glowColor,
-      shadowColor: glowColor,
-      shadowOpacity: 0.55,
-      shadowRadius: 26,
-      shadowOffset: { width: 0, height: 0 },
-      opacity: 0.34,
-    };
-  });
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
@@ -424,7 +395,6 @@ export default function HomeScreen() {
 
         {/* I'm Bored Button */}
         <View ref={buttonRef} style={styles.boredButtonWrapper} onLayout={measureButton}>
-          <Animated.View pointerEvents="none" style={[styles.boredButtonBacklight, rgbBacklightStyle]} />
           <CircularProgressRing chargeProgress={chargeProgress} buttonWidth={buttonSize.width} buttonHeight={buttonSize.height} />
           <Pressable
             onPressIn={handlePressIn}
@@ -905,14 +875,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     width: 240,
     height: 170,
-  },
-  boredButtonBacklight: {
-    position: 'absolute',
-    width: 210,
-    height: 86,
-    borderRadius: 43,
-    zIndex: 0,
-    elevation: 10,
   },
   boredButton: {
     backgroundColor: '#FFFFFF',
