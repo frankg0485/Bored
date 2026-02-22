@@ -124,6 +124,7 @@ class PlanService:
         else:
             search_categories = []
 
+        print(search_categories)
         # Generate category embedding
         category_text = " ".join(search_categories) if search_categories else "general"
 

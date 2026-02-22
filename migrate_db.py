@@ -4,6 +4,7 @@ Database migration script to drop old tables and recreate with new schema
 WARNING: This will DELETE ALL DATA in the events table!
 """
 
+import os
 import sys
 
 from backend.app import create_app
@@ -25,7 +26,16 @@ def main():
             print("Migration cancelled.")
             return
 
-    app = create_app()
+    # For local development, use in-memory vector store to avoid Qdrant connection issues
+    # Check if QDRANT_URL points to a Docker hostname
+    qdrant_url = os.getenv("QDRANT_URL", "http://qdrant:6333")
+    if "qdrant:6333" in qdrant_url or "localhost" not in qdrant_url:
+        print("\nNote: Using in-memory vector store for migration (no Qdrant connection needed)")
+        config_override = {"VECTOR_DB_PROVIDER": "inmemory"}
+    else:
+        config_override = None
+
+    app = create_app(config_object=config_override)
 
     with app.app_context():
         print("\nDropping all tables...")
