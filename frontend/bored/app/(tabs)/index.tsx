@@ -54,7 +54,7 @@ export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { setTabBarVisible } = useTabBar();
-  const { setResults } = useResults();
+  const { setResults, isLoading, setIsLoading } = useResults();
   const [text, setText] = useState('');
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [selectedDistance, setSelectedDistance] = useState('10 mi');
@@ -114,28 +114,15 @@ export default function HomeScreen() {
   }, []);
 
   const submitAndFetchResults = useCallback(async () => {
+    setIsLoading(true);
     try {
-      // 1. Update user interests vector
-      const interestsRes = await fetch(`${Config.API_BASE}/user/interests`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          user_id: Config.USER_ID,
-          text: text || undefined,
-          tags: selectedTags.length > 0 ? selectedTags : undefined,
-        }),
-      });
-      if (!interestsRes.ok) {
-        console.error('Interests API error:', interestsRes.status, await interestsRes.text());
-      }
-
-      // 2. Query for plan/results
+      // Query for plan/results
       const planRes = await fetch(`${Config.API_BASE}/plan`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           user_id: Config.USER_ID,
-          k: 15,
+          k: 10,
           days_ahead: 30,
           text: text || undefined,
           tags: selectedTags.length > 0 ? selectedTags : undefined,
@@ -152,13 +139,23 @@ export default function HomeScreen() {
     } catch (err) {
       console.error('API error:', err);
       setResults([]);
+    } finally {
+      setIsLoading(false);
     }
-  }, [text, selectedTags, setResults]);
+  }, [text, selectedTags, setResults, setIsLoading]);
+
+  // Track the API promise so we can wait for it in showLoading
+  const apiPromiseRef = useRef<Promise<void> | null>(null);
 
   const showLoading = useCallback(() => {
     setPhase('loading');
     loadingOpacity.value = withTiming(1, { duration: 300 });
-    setTimeout(() => {
+
+    // Wait for BOTH: minimum 1.5s display AND API completion
+    const minDelay = new Promise<void>((r) => setTimeout(r, 1500));
+    const apiDone = apiPromiseRef.current ?? Promise.resolve();
+
+    Promise.all([minDelay, apiDone]).then(() => {
       loadingOpacity.value = withTiming(0, { duration: 300 });
       setTimeout(() => {
         expandProgress.value = 0;
@@ -167,8 +164,8 @@ export default function HomeScreen() {
         setTabBarVisible(true);
         router.navigate('/(tabs)/results');
       }, 300);
-    }, 3000);
-  }, [router]);
+    });
+  }, [router, setTabBarVisible]);
 
   const triggerExpand = useCallback(() => {
     stopHaptics();
@@ -176,7 +173,7 @@ export default function HomeScreen() {
     setTabBarVisible(false);
     setPhase('expanding');
     // Fire API calls immediately while expand animation plays
-    submitAndFetchResults();
+    apiPromiseRef.current = submitAndFetchResults();
     expandProgress.value = withTiming(1, { duration: 600, easing: Easing.out(Easing.cubic) }, () => {
       runOnJS(showLoading)();
     });

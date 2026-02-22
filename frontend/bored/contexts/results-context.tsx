@@ -3,7 +3,7 @@ import React, { createContext, useContext, useState } from 'react';
 export type EventResult = {
   event_id: number;
   score: number;
-  why: string;
+  why: string[];
   event: {
     id: number;
     title: string;
@@ -13,8 +13,6 @@ export type EventResult = {
     lat: number | null;
     lng: number | null;
     categories: string[];
-    vibes: string[];
-    parent_category: string | null;
   };
 };
 

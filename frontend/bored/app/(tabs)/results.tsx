@@ -2,61 +2,44 @@ import React from 'react';
 import { StyleSheet, View, Text, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Fonts } from '@/constants/theme';
+import { useResults, type EventResult } from '@/contexts/results-context';
 
-type Result = {
-  id: string;
-  category: string;
-  title: string;
-  description: string;
-  time: string;
-};
+/** Format an ISO datetime string to a human-friendly label */
+function formatTime(iso: string | null | undefined): string {
+  if (!iso) return '';
+  try {
+    const date = new Date(iso);
+    const now = new Date();
+    const diffMs = date.getTime() - now.getTime();
+    const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
 
-const RESULTS: Result[] = [
-  {
-    id: '1',
-    category: 'Music',
-    title: 'Jazz Night at Kimball House',
-    description: 'Live jazz quartet performing classics and originals in an intimate candlelit setting.',
-    time: 'Tonight, 8:00 PM',
-  },
-  {
-    id: '2',
-    category: 'Outdoors',
-    title: 'Sunset Hike at Stone Mountain',
-    description: 'Guided evening hike to the summit with panoramic Atlanta skyline views.',
-    time: 'Tonight, 6:30 PM',
-  },
-  {
-    id: '3',
-    category: 'Workshop',
-    title: 'Pottery Workshop',
-    description: 'Beginner-friendly wheel throwing class. All materials provided. Small groups only.',
-    time: 'Tomorrow, 11:00 AM',
-  },
-  {
-    id: '4',
-    category: 'Food',
-    title: 'Ponce City Market Food Truck Fest',
-    description: 'Over 20 local food trucks gathered for an evening of bites, drinks, and live music.',
-    time: 'Tomorrow, 5:00 PM',
-  },
-  {
-    id: '5',
-    category: 'Wellness',
-    title: 'Morning Yoga in Piedmont Park',
-    description: 'All-levels outdoor flow session led by certified instructors. Bring your own mat.',
-    time: 'Sat, Mar 1, 8:00 AM',
-  },
-];
+    const timeStr = date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+
+    if (diffDays < 0) return timeStr; // already passed, just show time
+    if (diffDays === 0) return `Today, ${timeStr}`;
+    if (diffDays === 1) return `Tomorrow, ${timeStr}`;
+    const dayName = date.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+    return `${dayName}, ${timeStr}`;
+  } catch {
+    return iso;
+  }
+}
 
 export default function ResultsScreen() {
   const insets = useSafeAreaInsets();
+  const { results } = useResults();
+
+  const hasResults = results.length > 0;
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
       <View style={styles.header}>
         <Text style={styles.headerTitle}>Results</Text>
-        <Text style={styles.headerSub}>Here's what's happening nearby</Text>
+        <Text style={styles.headerSub}>
+          {hasResults
+            ? `${results.length} thing${results.length !== 1 ? 's' : ''} to do nearby`
+            : "Here's what's happening nearby"}
+        </Text>
       </View>
 
       <ScrollView
@@ -64,16 +47,39 @@ export default function ResultsScreen() {
         contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
       >
-        {RESULTS.map((item) => (
-          <View key={item.id} style={styles.card}>
+        {!hasResults && (
+          <View style={styles.emptyState}>
+            <Text style={styles.emptyTitle}>Nothing yet</Text>
+            <Text style={styles.emptySubtitle}>
+              Go back and press "I'm Bored" to find things to do!
+            </Text>
+          </View>
+        )}
+        {results.map((item: EventResult) => (
+          <View key={item.event_id} style={styles.card}>
             <View style={styles.cardHeader}>
-              <View style={styles.badge}>
-                <Text style={styles.badgeText}>{item.category}</Text>
-              </View>
+              {item.event.categories?.map((cat) => (
+                <View key={cat} style={styles.badge}>
+                  <Text style={styles.badgeText}>{cat}</Text>
+                </View>
+              ))}
             </View>
-            <Text style={styles.cardTitle}>{item.title}</Text>
-            <Text style={styles.cardDescription}>{item.description}</Text>
-            <Text style={styles.cardTime}>{item.time}</Text>
+            <Text style={styles.cardTitle}>{item.event.title}</Text>
+            {item.event.description ? (
+              <Text style={styles.cardDescription} numberOfLines={3}>
+                {item.event.description}
+              </Text>
+            ) : null}
+            {item.why && item.why.length > 0 && (
+              <View style={styles.whyContainer}>
+                {item.why.map((reason, i) => (
+                  <Text key={i} style={styles.whyText}>
+                    {reason}
+                  </Text>
+                ))}
+              </View>
+            )}
+            <Text style={styles.cardTime}>{formatTime(item.event.start_local)}</Text>
           </View>
         ))}
       </ScrollView>
@@ -125,6 +131,8 @@ const styles = StyleSheet.create({
   },
   cardHeader: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
     marginBottom: 8,
   },
   badge: {
@@ -155,10 +163,40 @@ const styles = StyleSheet.create({
     lineHeight: 20,
     marginBottom: 10,
   },
+  whyContainer: {
+    marginBottom: 10,
+  },
+  whyText: {
+    fontSize: 12,
+    fontFamily: Fonts.rounded,
+    color: '#8B7355',
+    fontWeight: '500',
+    lineHeight: 18,
+  },
   cardTime: {
     fontSize: 13,
     fontWeight: '600',
     fontFamily: Fonts.rounded,
     color: '#AAA',
+  },
+  emptyState: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingTop: 80,
+    paddingHorizontal: 40,
+  },
+  emptyTitle: {
+    fontSize: 22,
+    fontWeight: '700',
+    fontFamily: Fonts.rounded,
+    color: '#2D2D2D',
+    marginBottom: 8,
+  },
+  emptySubtitle: {
+    fontSize: 15,
+    fontFamily: Fonts.sans,
+    color: '#999',
+    textAlign: 'center',
+    lineHeight: 22,
   },
 });
