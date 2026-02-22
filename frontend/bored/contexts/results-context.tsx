@@ -19,6 +19,8 @@ export type EventResult = {
 type ResultsContextType = {
   results: EventResult[];
   setResults: (results: EventResult[]) => void;
+  searchTags: string[];
+  setSearchTags: (tags: string[]) => void;
   isLoading: boolean;
   setIsLoading: (loading: boolean) => void;
 };
@@ -26,15 +28,18 @@ type ResultsContextType = {
 const ResultsContext = createContext<ResultsContextType>({
   results: [],
   setResults: () => {},
+  searchTags: [],
+  setSearchTags: () => {},
   isLoading: false,
   setIsLoading: () => {},
 });
 
 export function ResultsProvider({ children }: { children: React.ReactNode }) {
   const [results, setResults] = useState<EventResult[]>([]);
+  const [searchTags, setSearchTags] = useState<string[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   return (
-    <ResultsContext.Provider value={{ results, setResults, isLoading, setIsLoading }}>
+    <ResultsContext.Provider value={{ results, setResults, searchTags, setSearchTags, isLoading, setIsLoading }}>
       {children}
     </ResultsContext.Provider>
   );

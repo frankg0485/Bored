@@ -27,7 +27,7 @@ function formatTime(iso: string | null | undefined): string {
 
 export default function ResultsScreen() {
   const insets = useSafeAreaInsets();
-  const { results } = useResults();
+  const { results, searchTags } = useResults();
 
   const hasResults = results.length > 0;
 
@@ -40,6 +40,15 @@ export default function ResultsScreen() {
             ? `${results.length} thing${results.length !== 1 ? 's' : ''} to do nearby`
             : "Here's what's happening nearby"}
         </Text>
+        {searchTags.length > 0 && (
+          <View style={styles.searchTagsRow}>
+            {searchTags.map((tag) => (
+              <View key={tag} style={styles.searchTagChip}>
+                <Text style={styles.searchTagText}>{tag}</Text>
+              </View>
+            ))}
+          </View>
+        )}
       </View>
 
       <ScrollView
@@ -110,6 +119,25 @@ const styles = StyleSheet.create({
     fontFamily: Fonts.rounded,
     color: '#999',
     marginTop: 4,
+  },
+  searchTagsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+    marginTop: 10,
+  },
+  searchTagChip: {
+    backgroundColor: '#2D2D2D',
+    borderRadius: 14,
+    paddingHorizontal: 12,
+    paddingVertical: 5,
+  },
+  searchTagText: {
+    fontSize: 12,
+    fontWeight: '600',
+    fontFamily: Fonts.rounded,
+    color: '#FFFFFF',
+    letterSpacing: 0.3,
   },
   list: {
     flex: 1,

@@ -248,6 +248,7 @@ class PlanService:
             "user_id": request.user_id,
             "k": k,
             "candidate_k": candidate_k,
+            "search_tags": search_categories,
             "results": results,
         }
 

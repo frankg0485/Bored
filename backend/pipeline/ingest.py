@@ -59,6 +59,13 @@ def _normalize_row(row: dict[str, Any], source_name: str | None = None) -> Event
 
     # Support both "start_local" (Atlanta data) and "start_time" (sample data)
     start_local = (row.get("start_local") or row.get("start_time") or "").strip()
+
+    # Google Places are permanent venues, not time-bound events.
+    # If the source is google_places, use a far-future date so they always
+    # pass time-based filters in the vector search.
+    if source_name and "google_places" in source_name:
+        start_local = "2099-12-31T23:59:59"
+
     if not start_local:
         return None
 

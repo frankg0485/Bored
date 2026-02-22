@@ -54,7 +54,7 @@ export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const { setTabBarVisible } = useTabBar();
-  const { setResults, isLoading, setIsLoading } = useResults();
+  const { setResults, setSearchTags, isLoading, setIsLoading } = useResults();
   const [text, setText] = useState('');
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [selectedDistance, setSelectedDistance] = useState('10 mi');
@@ -123,7 +123,6 @@ export default function HomeScreen() {
         body: JSON.stringify({
           user_id: Config.USER_ID,
           k: 10,
-          days_ahead: 30,
           text: text || undefined,
           tags: selectedTags.length > 0 ? selectedTags : undefined,
         }),
@@ -135,6 +134,7 @@ export default function HomeScreen() {
       }
       const planData = await planRes.json();
       console.log('Plan results count:', planData.results?.length ?? 0);
+      setSearchTags(planData.search_tags || []);
       setResults(planData.results || []);
     } catch (err) {
       console.error('API error:', err);
