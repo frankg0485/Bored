@@ -324,12 +324,19 @@ class PlanService:
         required = set(required_tags)
         end_time = now_utc + timedelta(days=request.days_ahead) if request.days_ahead is not None else None
 
+        # Batch-load all candidate events in one query
+        candidate_ids = [m.event_id for m in matches if m.event_id not in exclude_ids]
+        if not candidate_ids:
+            return []
+        events = db.session.query(Event).filter(Event.id.in_(candidate_ids)).all()
+        event_map = {e.id: e for e in events}
+
         deduped: dict[int, VectorMatch] = {}
         for match in matches:
             if match.event_id in exclude_ids:
                 continue
 
-            event = db.session.get(Event, match.event_id)
+            event = event_map.get(match.event_id)
             if event is None:
                 continue
 
@@ -359,6 +366,13 @@ class PlanService:
         now_utc: datetime,
         k: int,
     ) -> list[tuple[VectorMatch, float]]:
+        # Batch-load all candidate events in one query
+        candidate_ids = [m.event_id for m in candidates]
+        if not candidate_ids:
+            return []
+        events = db.session.query(Event).filter(Event.id.in_(candidate_ids)).all()
+        event_map = {e.id: e for e in events}
+
         remaining = list(candidates)
         selected: list[tuple[VectorMatch, float]] = []
         tag_counts: dict[str, int] = {}
@@ -370,7 +384,7 @@ class PlanService:
             best_idx = -1
             best_score = float("-inf")
             for idx, match in enumerate(remaining):
-                event = db.session.get(Event, match.event_id)
+                event = event_map.get(match.event_id)
                 if event is None:
                     continue
 
@@ -409,7 +423,7 @@ class PlanService:
             best_match = remaining.pop(best_idx)
             selected.append((best_match, best_score))
 
-            best_event = db.session.get(Event, best_match.event_id)
+            best_event = event_map.get(best_match.event_id)
             if best_event:
                 for cat in best_event.categories or []:
                     lowered = cat.lower()

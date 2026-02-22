@@ -8,6 +8,7 @@ import re
 from typing import Iterable
 
 import google.generativeai as genai
+import requests as _requests
 
 from backend.db.models import Event
 
@@ -59,22 +60,10 @@ def gemini_embedding(
     return result['embedding']
 
 
-def categorize_text_with_gemini(text: str, categories: list[str], api_key: str, model: str = "gemini-2.0-flash-exp") -> list[str]:
+def categorize_text_with_gemini(text: str, categories: list[str], api_key: str, model: str = "gemini-2.0-flash") -> list[str]:
     """
-    Categorize user text using Gemini API
-    Similar to api/categorize_activity.py logic
-
-    Args:
-        text: User's interest text
-        categories: List of valid categories
-        api_key: Gemini API key
-        model: Gemini model name for text generation
-
-    Returns:
-        List of matching category names
+    Categorize user text using Gemini REST API (faster than gRPC genai library).
     """
-    genai.configure(api_key=api_key)
-
     category_list = "\n".join(f"- {c}" for c in categories)
 
     prompt = f"""You are an activity classifier. The user is interested in:
@@ -95,9 +84,12 @@ Categories:
 
 Best matching categories:"""
 
-    gemini_model = genai.GenerativeModel(model)
-    response = gemini_model.generate_content(prompt)
-    result = response.text.strip()
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}"
+    payload = {"contents": [{"parts": [{"text": prompt}]}]}
+    resp = _requests.post(url, json=payload, timeout=30)
+    resp.raise_for_status()
+    data = resp.json()
+    result = data["candidates"][0]["content"]["parts"][0]["text"].strip()
 
     # Parse comma-separated categories
     result_categories = [cat.strip() for cat in result.split(',')]

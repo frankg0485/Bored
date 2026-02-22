@@ -56,7 +56,7 @@ def from_env() -> dict[str, Any]:
         "EMBEDDING_DIM": _int_env("EMBEDDING_DIM", 768),  # Category embedding dimension (minimum for good quality)
         "EMBEDDING_BATCH_SIZE": _int_env("EMBEDDING_BATCH_SIZE", 100),
         "ENABLE_GEMINI": _bool_env("ENABLE_GEMINI", True),
-        "GEMINI_MODEL": os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),
+        "GEMINI_MODEL": os.getenv("GEMINI_MODEL", "gemini-2.0-flash"),
         "GEMINI_EMBEDDING_MODEL": os.getenv("GEMINI_EMBEDDING_MODEL", "gemini-embedding-001"),
         "GEMINI_API_KEY": os.getenv("GEMINI_API_KEY"),
         "DEFAULT_CANDIDATE_K": _int_env("DEFAULT_CANDIDATE_K", 100),
