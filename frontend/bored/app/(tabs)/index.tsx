@@ -8,6 +8,7 @@ import {
   Pressable,
   ScrollView,
   Dimensions,
+  Keyboard,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
@@ -22,6 +23,7 @@ import Animated, {
   Easing,
   runOnJS,
   interpolate,
+  interpolateColor,
   cancelAnimation,
   useAnimatedProps,
   type SharedValue,
@@ -67,7 +69,7 @@ export default function HomeScreen() {
   const expandProgress = useSharedValue(0);
   const loadingOpacity = useSharedValue(0);
   const chargeProgress = useSharedValue(0); // 0 → 1 over 2s
-  const idleGlow = useSharedValue(0);
+  const rgbBacklightPhase = useSharedValue(0);
 
   // Haptic refs
   const chargeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -208,16 +210,15 @@ export default function HomeScreen() {
     setPhase('idle');
   }, [stopHaptics]);
 
-  // Ambient idle glow pulse
+  // RGB backlight cycle for "TV lights" effect behind the button
   useEffect(() => {
-    idleGlow.value = withRepeat(
-      withSequence(
-        withTiming(1, { duration: 1800, easing: Easing.inOut(Easing.ease) }),
-        withTiming(0, { duration: 1800, easing: Easing.inOut(Easing.ease) })
-      ),
-      -1
+    rgbBacklightPhase.value = 0;
+    rgbBacklightPhase.value = withRepeat(
+      withTiming(1, { duration: 9000, easing: Easing.linear }),
+      -1,
+      false
     );
-  }, []);
+  }, [rgbBacklightPhase]);
 
   // Cleanup on unmount
   useEffect(() => {
@@ -240,18 +241,20 @@ export default function HomeScreen() {
     opacity: loadingOpacity.value,
   }));
 
-  // Charge glow + ambient idle glow on the button
-  const chargeGlowStyle = useAnimatedStyle(() => {
-    const isCharging = chargeProgress.value > 0.01;
-    const glowRadius = isCharging
-      ? interpolate(chargeProgress.value, [0, 1], [14, 28])
-      : interpolate(idleGlow.value, [0, 1], [10, 20]);
-    const glowOpacity = isCharging
-      ? interpolate(chargeProgress.value, [0, 1], [0.12, 0.35])
-      : interpolate(idleGlow.value, [0, 1], [0.06, 0.16]);
+  const rgbBacklightStyle = useAnimatedStyle(() => {
+    const glowColor = interpolateColor(
+      rgbBacklightPhase.value,
+      [0, 0.2, 0.4, 0.6, 0.8, 1],
+      ['#FF4D6D', '#FF9A3D', '#63F58F', '#4DD7FF', '#A172FF', '#FF4D6D']
+    );
+
     return {
-      shadowRadius: glowRadius,
-      shadowOpacity: glowOpacity,
+      backgroundColor: glowColor,
+      shadowColor: glowColor,
+      shadowOpacity: 0.55,
+      shadowRadius: 26,
+      shadowOffset: { width: 0, height: 0 },
+      opacity: 0.34,
     };
   });
 
@@ -282,6 +285,9 @@ export default function HomeScreen() {
                 placeholder="I feel like doing something fun..."
                 placeholderTextColor="#999"
                 multiline
+                submitBehavior="blurAndSubmit"
+                returnKeyType="done"
+                onSubmitEditing={Keyboard.dismiss}
                 textAlignVertical="top"
               />
             </View>
@@ -347,6 +353,7 @@ export default function HomeScreen() {
 
         {/* I'm Bored Button */}
         <View ref={buttonRef} style={styles.boredButtonWrapper} onLayout={measureButton}>
+          <Animated.View pointerEvents="none" style={[styles.boredButtonBacklight, rgbBacklightStyle]} />
           <CircularProgressRing chargeProgress={chargeProgress} buttonWidth={buttonSize.width} buttonHeight={buttonSize.height} />
           <Pressable
             onPressIn={handlePressIn}
@@ -354,7 +361,7 @@ export default function HomeScreen() {
             disabled={phase !== 'idle' && phase !== 'charging'}
           >
             <Animated.View
-              style={[styles.boredButton, chargeGlowStyle]}
+              style={styles.boredButton}
               onLayout={(e) => {
                 const { width, height } = e.nativeEvent.layout;
                 setButtonSize({ width, height });
@@ -688,6 +695,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     width: 240,
     height: 170,
+  },
+  boredButtonBacklight: {
+    position: 'absolute',
+    width: 210,
+    height: 86,
+    borderRadius: 43,
+    zIndex: 0,
+    elevation: 10,
   },
   boredButton: {
     backgroundColor: '#FFFFFF',
