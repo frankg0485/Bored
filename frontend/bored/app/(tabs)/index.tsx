@@ -12,6 +12,7 @@ import {
   Dimensions,
   Keyboard,
 } from 'react-native';
+import Slider from '@react-native-community/slider';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import * as Haptics from 'expo-haptics';
@@ -82,8 +83,6 @@ const ALL_CATEGORIES = [
   'Warehouse or Wholesale Store', 'Whisky Bar', 'Writing', 'Yoga Studio',
 ];
 
-const DISTANCE_OPTIONS = ['1 mi', '5 mi', '10 mi', '25 mi', '50 mi'];
-
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
 const CHARGE_DURATION = 2000; // 2 seconds hold
@@ -95,7 +94,7 @@ export default function HomeScreen() {
   const { setResults, setSearchTags, isLoading, setIsLoading } = useResults();
   const [text, setText] = useState('');
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
-  const [selectedDistance, setSelectedDistance] = useState('10 mi');
+  const [selectedDistance, setSelectedDistance] = useState(10);
   const [phase, setPhase] = useState<'idle' | 'charging' | 'expanding' | 'loading'>('idle');
 
   // Category search state
@@ -393,27 +392,23 @@ export default function HomeScreen() {
             {/* Distance Selector */}
             <View style={styles.distanceSection}>
               <Text style={styles.sectionLabel}>Distance</Text>
-              <View style={styles.distanceRow}>
-                {DISTANCE_OPTIONS.map((dist) => {
-                  const isSelected = selectedDistance === dist;
-                  return (
-                    <TouchableOpacity
-                      key={dist}
-                      style={[styles.distanceChip, isSelected && styles.distanceChipSelected]}
-                      onPress={() => setSelectedDistance(dist)}
-                      activeOpacity={0.7}
-                    >
-                      <Text
-                        style={[
-                          styles.distanceText,
-                          isSelected && styles.distanceTextSelected,
-                        ]}
-                      >
-                        {dist}
-                      </Text>
-                    </TouchableOpacity>
-                  );
-                })}
+              <View style={styles.sliderContainer}>
+                <View style={styles.sliderLabels}>
+                  <Text style={styles.sliderLabel}>1 mi</Text>
+                  <Text style={styles.sliderLabel}>50 mi</Text>
+                </View>
+                <Slider
+                  style={styles.slider}
+                  minimumValue={1}
+                  maximumValue={50}
+                  step={1}
+                  value={selectedDistance}
+                  onValueChange={setSelectedDistance}
+                  minimumTrackTintColor="#2D2D2D"
+                  maximumTrackTintColor="#E8E8E8"
+                  thumbTintColor="#2D2D2D"
+                />
+                <Text style={styles.sliderValue}>{selectedDistance} mi</Text>
               </View>
             </View>
           </View>
@@ -787,31 +782,32 @@ const styles = StyleSheet.create({
   distanceSection: {
     marginBottom: 4,
   },
-  distanceRow: {
+  sliderContainer: {
+    paddingTop: 8,
+  },
+  sliderLabels: {
     flexDirection: 'row',
-    gap: 8,
+    justifyContent: 'space-between',
+    paddingHorizontal: 4,
+    marginBottom: 8,
   },
-  distanceChip: {
-    flex: 1,
-    backgroundColor: '#F3F3F3',
-    borderRadius: 14,
-    paddingVertical: 10,
-    alignItems: 'center',
-    borderWidth: 1.5,
-    borderColor: '#E8E8E8',
-  },
-  distanceChipSelected: {
-    backgroundColor: '#2D2D2D',
-    borderColor: '#2D2D2D',
-  },
-  distanceText: {
-    fontSize: 13,
+  sliderLabel: {
+    fontSize: 12,
     fontWeight: '600',
     fontFamily: Fonts.rounded,
-    color: '#555',
+    color: '#888',
   },
-  distanceTextSelected: {
-    color: '#FFF',
+  slider: {
+    width: '100%',
+    height: 40,
+  },
+  sliderValue: {
+    fontSize: 14,
+    fontWeight: '600',
+    fontFamily: Fonts.rounded,
+    color: '#2D2D2D',
+    textAlign: 'center',
+    marginTop: 4,
   },
   browseTagsButton: {
     backgroundColor: '#F3F3F3',
