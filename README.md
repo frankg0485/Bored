@@ -1,4 +1,5 @@
-# Bored
+![alt text](logo.png)
+
 
 A mobile app that helps you discover things to do based on your mood and preferences. Tell it what you're feeling or select categories, and get personalized event recommendations using semantic search powered by AI.
 
