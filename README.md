@@ -1,322 +1,228 @@
-# Bored Backend (Flask + Postgres + Qdrant)
+# Bored
 
-Backend MVP for event ingestion + vector indexing + category-based semantic recommendations.
+A mobile app that helps you discover things to do based on your mood and preferences. Tell it what you're feeling or select categories, and get personalized event recommendations using semantic search powered by AI.
 
-## Architecture Overview
+Checkout our demo here: https://www.youtube.com/watch?v=9zVihk8CJ5c
 
-**Bored** provides personalized event recommendations through category-based semantic search:
+## Overview
 
-Users provide **text** (natural language description) and/or **tags** (explicit categories), which are combined to extract categories using Gemini. These categories are embedded into a **64-dimensional vector** using Gemini's embedding model (`gemini-embedding-001`) for semantic search.
+**Bored** combines a React Native mobile frontend with a Flask backend powered by semantic search:
 
-Each event is indexed with a **single 64-dim category embedding** derived from its category tags, stored in Qdrant for efficient retrieval.
+- **Frontend**: React Native + Expo app with solo and group discovery modes
+- **Backend**: Flask API with PostgreSQL database and Qdrant vector search
+- **AI-Powered**: Uses Google Gemini for category extraction and semantic embeddings
+- **Group Features**: Create groups, share preferences, and find events together
 
-## Structure
+Users can search by natural language ("jazz concerts and art galleries") or explicit tags. The system extracts categories, generates semantic embeddings, and returns the best matching events.
 
-- `backend/app.py`: Flask app factory and bootstrap
-- `backend/pipeline/routes/*.py`: API endpoints (health, user, plan, recommend, search, friends, admin)
-- `backend/db/models.py`: SQLAlchemy models (`Event`, `UserProfile`)
-- `backend/services/plan_service.py`: `/plan` ranking logic with category-based search
-- `backend/services/recommend_service.py`: `/recommend` single-decision logic
-- `backend/services/vector_store.py`: Qdrant/In-memory wrapper for vector operations
-- `backend/services/embedding_service.py`: Gemini API integration for category extraction and embeddings
-- `backend/pipeline/embed.py`: Event category embedding generation + vector upsert
-- `backend/pipeline/ingest.py`: Event ingestion + normalization + dedupe + enrichment
+## Project Structure
 
-## Quick Start (Docker)
-
-### 1. Setup
-
-Copy env file and configure Gemini API key:
-
-```bash
-cp .env.example .env
-# Add your GEMINI_API_KEY to .env
+```
+frontend/bored/        # React Native mobile app (Expo)
+backend/               # Flask API server
+  pipeline/routes/     # API endpoints (plan, recommend, groups, admin)
+  services/            # Business logic (search, embeddings, groups)
+  db/                  # Database models
+api/                   # Event data (JSON)
+tests/                 # Backend test suite
 ```
 
-### 2. Start Services
+## Quickstart
+
+### Prerequisites
+
+- Docker & Docker Compose (for backend)
+- Node.js 18+ (for frontend)
+- Google Gemini API key ([Get one here](https://aistudio.google.com/app/apikey))
+- iOS Simulator (macOS) or Android emulator
+
+### Backend Setup
+
+1. **Configure environment**:
+   ```bash
+   cp .env.example .env
+   # Edit .env and add your GEMINI_API_KEY
+   ```
+
+2. **Start services** (Flask, PostgreSQL, Qdrant):
+   ```bash
+   docker compose up --build
+   ```
+   Backend runs at `http://localhost:8000`
+
+3. **Seed database** (initialize tables, ingest events, build vector index):
+   ```bash
+   docker compose exec backend python seed_db.py
+   ```
+   This will:
+   - Drop and recreate all database tables
+   - Ingest event data from `api/` directory
+   - Build the vector search index with Gemini embeddings
+
+4. **Verify it works**:
+   ```bash
+   curl -X POST http://localhost:8000/plan \
+     -H "Content-Type: application/json" \
+     -d '{"user_id":"demo", "text":"live music", "k":5}'
+   ```
+
+### Frontend Setup
+
+1. **Navigate to frontend**:
+   ```bash
+   cd frontend/bored
+   ```
+
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Configure API endpoint** (optional):
+   ```bash
+   # Create .env.local to override defaults
+   echo "EXPO_PUBLIC_API_BASE=http://localhost:8000" > .env.local
+   ```
+
+4. **Start Expo**:
+   ```bash
+   npx expo start
+   ```
+
+5. **Launch in simulator**:
+   - Press `i` for iOS simulator
+   - Press `a` for Android emulator
+   - Scan QR code for physical device
+
+### Testing the App
+
+1. On the home screen, enter what you're looking for (e.g., "jazz concerts")
+2. Select category tags or use the distance filter
+3. Hold the "I'm Bored" button to get recommendations
+4. Create/join groups to discover events with friends
+
+### Development Tips
+
+- **Reload app**: Press `r` in Expo terminal
+- **Clear cache**: Press `Shift+R` in Expo terminal
+- **Run multiple simulators**: Open Simulator.app twice, then press `i` in Expo
+- **Test API endpoints**: Open `test_ui.html` in your browser
+
+## Features
+
+### Solo Discovery
+- Natural language search ("jazz concerts and art galleries")
+- Category-based filtering with explicit tags
+- Location-based filtering with adjustable radius
+- "I'm Bored" button for instant recommendations
+
+### Group Discovery (TODO)
+- Create/join groups with shareable codes
+- Real-time lobby with member status
+- Combined preference search across all group members
+- Synchronized results for everyone
+
+### Semantic Search
+- AI-powered category extraction using Google Gemini
+- 64-dimensional semantic embeddings for events
+- Cosine similarity matching for relevant results
+- Temporal boosting for upcoming events
+
+## Key API Endpoints
+
+### `POST /plan`
+Get a ranked list of personalized events.
 
 ```bash
-docker compose up --build
-```
-
-This starts:
-- Flask backend (port 8000)
-- PostgreSQL database (port 5432)
-- Qdrant vector database (port 6333)
-
-### 3. Ingest Events
-
-```bash
-curl -X POST http://localhost:8000/admin/ingest \
-  -H "Content-Type: application/json" \
-  -d '{"source":"sample_data/events.json", "source_name":"sample", "build_index":true}'
-```
-
-The backend will automatically generate 64-dim category embeddings for all events using Gemini.
-
-### 4. Try Category-Based Search
-
-```bash
-# Search with natural language text
 curl -X POST http://localhost:8000/plan \
   -H "Content-Type: application/json" \
-  -d '{"user_id":"demo", "text":"jazz concerts and art museums", "k":5}'
-
-# Search with explicit tags
-curl -X POST http://localhost:8000/plan \
-  -H "Content-Type: application/json" \
-  -d '{"user_id":"demo", "tags":["Music", "Arts & Entertainment"], "k":5}'
-
-# Combine text and tags
-curl -X POST http://localhost:8000/plan \
-  -H "Content-Type: application/json" \
-  -d '{"user_id":"demo", "text":"outdoor activities", "tags":["Sports"], "k":5}'
+  -d '{"user_id":"u1", "text":"jazz concerts", "k":5}'
 ```
 
-### 5. Open Interactive UI
+**Parameters**: `user_id`, `text`, `tags`, `k`, `lat`, `lng`, `radius_km`
+
+### `POST /recommend`
+Get a single best-match event (the "I'm Bored" button).
+
+```bash
+curl -X POST http://localhost:8000/recommend \
+  -H "Content-Type: application/json" \
+  -d '{"user_id":"u1", "text":"live music", "lat":33.749, "lng":-84.388, "radius_km":10}'
+```
+
+### `POST /groups/create`
+Create a new group lobby.
+
+```bash
+curl -X POST http://localhost:8000/groups/create \
+  -H "Content-Type: application/json" \
+  -d '{"user_id":"u1", "display_name":"Alice", "text":"outdoor activities", "tags":["Sports"]}'
+```
+
+### `POST /groups/join`
+Join an existing group.
+
+```bash
+curl -X POST http://localhost:8000/groups/join \
+  -H "Content-Type: application/json" \
+  -d '{"code":"ABC123", "user_id":"u2", "display_name":"Bob"}'
+```
+
+Full API documentation available at `http://localhost:8000` when the server is running.
+
+## Technical Details
+
+### How Semantic Search Works
+
+1. User provides **text** (natural language) and/or **tags** (explicit categories)
+2. Gemini extracts categories from the text
+3. Combined categories are embedded into a 64-dimensional vector
+4. Qdrant vector search finds events with similar category embeddings
+5. Results ranked by cosine similarity + temporal boosting
+
+### Event Data Model
+
+Events stored in PostgreSQL with:
+- Basic info: `title`, `description`, `start_local`, `end_local`
+- Location: `lat`, `lng` (for geo-filtering)
+- Categories: List of tags (e.g., `["Music", "Nightlife", "Arts & Entertainment"]`)
+
+Events indexed in Qdrant with:
+- 64-dimensional category embedding (Gemini)
+- Metadata for filtering (time, location, categories)
+
+### Configuration
+
+Key environment variables (see `.env.example`):
+
+```bash
+# Required
+GEMINI_API_KEY=your_api_key_here
+
+# Backend
+DATABASE_URL=postgresql+psycopg://bored:bored@postgres:5432/bored
+VECTOR_DB_PROVIDER=qdrant
+QDRANT_URL=http://qdrant:6333
+
+# Frontend (optional, defaults to localhost:8000)
+EXPO_PUBLIC_API_BASE=http://localhost:8000
+```
+
+### Testing
+
+```bash
+# Backend tests (uses SQLite + in-memory vector store)
+pytest -v
+
+# Run specific tests
+pytest tests/test_plan.py -v
+pytest tests/test_groups.py -v
+```
+
+### Interactive API Testing
 
 Open `test_ui.html` in your browser for a visual interface to test all endpoints.
 
-## API Endpoints
+## Contributing
 
-### `GET /health`
-
-Health check endpoint.
-
-```bash
-curl http://localhost:8000/health
-```
-
-### `POST /admin/ingest`
-
-Ingest events from a JSON file and optionally rebuild the vector index.
-
-```bash
-curl -X POST http://localhost:8000/admin/ingest \
-  -H "Content-Type: application/json" \
-  -d '{"source":"sample_data/events.json", "source_name":"sample", "build_index":true}'
-```
-
-### `POST /user/interests`
-
-**Legacy endpoint** - currently a no-op placeholder kept for backward compatibility. User preferences are now managed via `text` and `tags` parameters in `/plan` and `/recommend` endpoints.
-
-```bash
-curl -X POST http://localhost:8000/user/interests \
-  -H "Content-Type: application/json" \
-  -d '{"user_id": "u1"}'
-```
-
-**Response:**
-```json
-{
-  "user_id": "u1",
-  "message": "This endpoint is currently a no-op"
-}
-```
-
-### `POST /plan`
-
-Generate a ranked list of personalized upcoming events using category-based semantic search.
-
-**Parameters:**
-- `user_id` (required): User identifier
-- `text` (optional): Natural language description of interests
-- `tags` (optional): List of explicit category names
-- `k` (optional): Number of results to return (default: 10)
-- `days_ahead` (optional): Number of days to look ahead
-- `exclude_event_ids` (optional): List of event IDs to exclude
-
-**Example with Text:**
-```bash
-curl -X POST http://localhost:8000/plan \
-  -H "Content-Type: application/json" \
-  -d '{
-    "user_id": "u1",
-    "text": "jazz concerts and art galleries",
-    "k": 5,
-    "days_ahead": 7
-  }'
-```
-
-**Example with Tags:**
-```bash
-curl -X POST http://localhost:8000/plan \
-  -H "Content-Type: application/json" \
-  -d '{
-    "user_id": "u1",
-    "tags": ["Music", "Arts & Entertainment"],
-    "k": 5
-  }'
-```
-
-**Example with Text + Tags:**
-```bash
-curl -X POST http://localhost:8000/plan \
-  -H "Content-Type: application/json" \
-  -d '{
-    "user_id": "u1",
-    "text": "outdoor activities",
-    "tags": ["Sports", "Recreation"],
-    "k": 5
-  }'
-```
-
-**Pretty Print with jq:**
-```bash
-curl -s -X POST http://localhost:8000/plan \
-  -H "Content-Type: application/json" \
-  -d '{"user_id":"u1","text":"live music","k":3}' \
-| jq '.results | to_entries | map({
-    rank: (.key+1),
-    event_id: .value.event_id,
-    title: .value.event.title,
-    score: .value.score,
-    why: .value.why,
-    categories: .value.event.categories
-  })'
-```
-
-### `POST /recommend`
-
-The "I'm Bored" button—returns exactly one best-match event using category-based semantic search.
-
-**Parameters:**
-- `user_id` (required): User identifier
-- `text` (optional): Natural language description of interests
-- `tags` (optional): List of explicit category names
-- `lat`, `lng` (optional): User's current location for geo-filtering
-- `radius_km` (optional): Search radius in kilometers
-- `exclude_event_ids` (optional): List of event IDs to exclude
-
-**Example with Text:**
-```bash
-curl -X POST http://localhost:8000/recommend \
-  -H "Content-Type: application/json" \
-  -d '{
-    "user_id": "u1",
-    "text": "rooftop bars with live music",
-    "lat": 33.749,
-    "lng": -84.388,
-    "radius_km": 10
-  }'
-```
-
-**Example with Tags:**
-```bash
-curl -X POST http://localhost:8000/recommend \
-  -H "Content-Type: application/json" \
-  -d '{
-    "user_id": "u1",
-    "tags": ["Nightlife", "Music"],
-    "lat": 33.749,
-    "lng": -84.388,
-    "radius_km": 10
-  }'
-```
-
-## Event Data Model
-
-Each event in the system has the following structure:
-
-### Database Fields (`Event` model)
-- `id`: Unique event identifier
-- `title`: Event name
-- `description`: Event description
-- `start_local`: ISO timestamp of event start (local timezone)
-- `end_local`: ISO timestamp of event end (local timezone)
-- `lat`: Latitude coordinate
-- `lng`: Longitude coordinate
-- `categories`: List of category tags (e.g., `["Music", "Nightlife", "Arts & Entertainment"]`)
-
-### Vector Store Payload
-The following fields are indexed in Qdrant for filtering:
-- `event_id`: Event identifier
-- `start_time_epoch`: Unix timestamp for temporal filtering
-- `lat`, `lng`: Coordinates for geo-radius filtering
-- `categories`: Category tags for tag-based filtering
-
-### Event Embedding
-Each event is indexed with a **single 64-dim category vector** in Qdrant:
-
-- **Category embedding (64-dim)**
-  - Gemini embedding of the event's `categories` field
-  - Generated using `gemini_embedding()` with model `gemini-embedding-001`
-  - Used for semantic category matching
-  - Falls back to deterministic SHA-256 embedding if Gemini unavailable
-
-## Category-Based Search
-
-**How It Works:**
-
-1. User provides **text** (natural language description) and/or **tags** (explicit category names)
-2. System uses Gemini to extract categories from the text
-3. Categories from text and explicit tags are combined
-4. System generates 64-dim Gemini embedding from the combined categories
-5. Search queries Qdrant using cosine similarity on the category vectors
-6. Returns events with the best semantic category matches
-
-**Example Flow:**
-```bash
-# Search with text
-curl -X POST http://localhost:8000/plan \
-  -d '{"user_id":"u1", "text":"jazz concerts and art galleries", "k":5}'
-
-# Search with tags
-curl -X POST http://localhost:8000/plan \
-  -d '{"user_id":"u1", "tags":["Music", "Arts & Entertainment"], "k":5}'
-
-# Search with both
-curl -X POST http://localhost:8000/plan \
-  -d '{"user_id":"u1", "text":"outdoor activities", "tags":["Sports"], "k":5}'
-```
-
-## Configuration
-
-Key environment variables in `.env`:
-
-```bash
-# Database
-DATABASE_URL=postgresql+psycopg://bored:bored@postgres:5432/bored
-
-# Vector Store
-VECTOR_DB_PROVIDER=qdrant  # or "inmemory" for testing
-QDRANT_URL=http://qdrant:6333
-QDRANT_COLLECTION=events
-EMBEDDING_DIM=768          # Category embedding dimension (768, 1536, or 3072 supported)
-EMBEDDING_BATCH_SIZE=100   # Batch size for embeddings
-
-# Gemini API
-GEMINI_API_KEY=your_api_key_here
-GEMINI_MODEL=gemini-2.5-flash                   # For categorization
-GEMINI_EMBEDDING_MODEL=gemini-embedding-001     # For embeddings
-
-# Recommendation Settings
-DEFAULT_CANDIDATE_K=100    # Number of candidates to retrieve from vector search
-DEFAULT_PLAN_K=10          # Default number of results to return in /plan
-SOON_BOOST_HOURS=72.0      # Boost score for events starting within this window
-```
-
-## Testing
-
-Run all tests:
-```bash
-pytest -v
-```
-
-Run specific test files:
-```bash
-pytest tests/test_plan.py -v
-pytest tests/test_recommend.py -v
-pytest tests/test_embed.py -v
-```
-
-Tests use SQLite + in-memory vector store for fast execution without external dependencies.
-
-## Interactive UI
-
-Open `test_ui.html` in a browser for an interactive API testing interface with all endpoints.
-
-
-
-docker compose exec backend python seed_db.py
+This project was built for a hackathon. Feel free to fork and extend!

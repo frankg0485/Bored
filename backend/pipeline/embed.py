@@ -9,6 +9,7 @@ from backend.extensions import db
 from backend.services.embedding_service import gemini_embedding, deterministic_embedding
 from backend.services.vector_store import VectorEventPoint, VectorStore
 
+import time
 
 def _parse_start_local_to_epoch(start_local: str) -> int | None:
     """Parse start_local ISO string to Unix epoch timestamp."""
@@ -65,6 +66,7 @@ def build_event_index(event_ids: list[int] | None = None, batch_size: int | None
 
     # Process in batches for category embeddings
     for i in range(0, len(events), batch_size):
+        time.sleep(2)
         batch = events[i:i + batch_size]
 
         # Generate category embeddings (64-dim, from categories field)
