@@ -49,6 +49,7 @@ def build_event_index(event_ids: list[int] | None = None, batch_size: int | None
     api_key = current_app.config.get("GEMINI_API_KEY")
     embedding_model = current_app.config.get("GEMINI_EMBEDDING_MODEL", "gemini-embedding-001")
     embedding_dim = int(current_app.config.get("EMBEDDING_DIM", 64))
+    print("EMBEDDING WITH", embedding_dim, "dimensinos")
     batch_size = batch_size or int(current_app.config.get("EMBEDDING_BATCH_SIZE", 100))
 
     query = db.session.query(Event)
