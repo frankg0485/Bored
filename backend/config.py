@@ -53,7 +53,7 @@ def from_env() -> dict[str, Any]:
         "QDRANT_URL": os.getenv("QDRANT_URL", "http://qdrant:6333"),
         "QDRANT_API_KEY": os.getenv("QDRANT_API_KEY"),
         "QDRANT_COLLECTION": os.getenv("QDRANT_COLLECTION", "events"),
-        "EMBEDDING_DIM": _int_env("EMBEDDING_DIM", 64),  # Category embedding dimension
+        "EMBEDDING_DIM": _int_env("EMBEDDING_DIM", 768),  # Category embedding dimension (minimum for good quality)
         "EMBEDDING_BATCH_SIZE": _int_env("EMBEDDING_BATCH_SIZE", 100),
         "ENABLE_GEMINI": _bool_env("ENABLE_GEMINI", True),
         "GEMINI_MODEL": os.getenv("GEMINI_MODEL", "gemini-2.5-flash"),

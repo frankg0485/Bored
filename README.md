@@ -283,13 +283,13 @@ DATABASE_URL=postgresql+psycopg://bored:bored@postgres:5432/bored
 VECTOR_DB_PROVIDER=qdrant  # or "inmemory" for testing
 QDRANT_URL=http://qdrant:6333
 QDRANT_COLLECTION=events
-EMBEDDING_DIM=64           # Category embedding dimension
+EMBEDDING_DIM=768          # Category embedding dimension (768, 1536, or 3072 supported)
+EMBEDDING_BATCH_SIZE=100   # Batch size for embeddings
 
 # Gemini API
 GEMINI_API_KEY=your_api_key_here
 GEMINI_MODEL=gemini-2.5-flash                   # For categorization
 GEMINI_EMBEDDING_MODEL=gemini-embedding-001     # For embeddings
-EMBEDDING_BATCH_SIZE=100                        # Batch size for embeddings
 
 # Recommendation Settings
 DEFAULT_CANDIDATE_K=100    # Number of candidates to retrieve from vector search

@@ -11,7 +11,6 @@ from backend.db.models import Event
 from backend.extensions import db
 from backend.pipeline.schema import EventRecord
 
-
 def _to_float(value: Any) -> float | None:
     """Convert value to float if possible"""
     if value is None or value == "":
