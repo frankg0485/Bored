@@ -1,7 +1,6 @@
 """
 Activity categorizer — powered by Gemini.
-Asks the user what they want to do, then maps it to a vibe and parent category
-from categories_v3.csv.
+Asks the user what they want to do, then maps it to categories from categories.csv.
 """
 
 import csv
@@ -24,44 +23,33 @@ def load_env_file(path: str) -> dict[str, str]:
     return env
 
 
-def load_categories_v3(csv_path: pathlib.Path) -> dict:
-    """Load unique vibes and parent categories from categories_v3.csv."""
-    vibes: set[str] = set()
-    parent_categories: set[str] = set()
+def load_categories(csv_path: pathlib.Path) -> list[str]:
+    """Load flat category names from categories.csv."""
+    categories: list[str] = []
     with open(csv_path, newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         for row in reader:
-            if row.get("Vibe"):
-                vibes.add(row["Vibe"].strip())
-            if row.get("Parent_Category"):
-                parent_categories.add(row["Parent_Category"].strip())
-    return {
-        "vibes": sorted(vibes),
-        "parent_categories": sorted(parent_categories),
-    }
+            if row.get("Category Name"):
+                categories.append(row["Category Name"].strip())
+    return categories
 
 
-def build_prompt(user_input: str, vibes: list[str], parent_categories: list[str]) -> str:
-    vibe_list = "\n".join(f"- {v}" for v in vibes)
-    parent_list = "\n".join(f"- {p}" for p in parent_categories)
+def build_prompt(user_input: str, categories: list[str]) -> str:
+    category_list = "\n".join(f"- {c}" for c in categories)
     return f"""You are an activity classifier. The user wants to do the following activity:
 
 "{user_input}"
 
-Your task is to classify this activity using the taxonomy below.
+Your task is to classify this activity using the category taxonomy below.
 
 Rules:
-1. Return valid JSON with exactly two keys: "vibes" (array of strings) and "parent_category" (string).
-2. "vibes" must contain one or more values copied verbatim from the Vibes list.
-3. "parent_category" must be exactly one value copied verbatim from the Parent Categories list.
-4. Do NOT invent new values or modify any name.
-5. Return only the JSON object — no explanation or extra text.
+1. Return valid JSON with exactly one key: "categories" (array of strings).
+2. "categories" must contain one or more values copied verbatim from the Categories list.
+3. Do NOT invent new values or modify any category name.
+4. Return only the JSON object — no explanation or extra text.
 
-Vibes:
-{vibe_list}
-
-Parent Categories:
-{parent_list}
+Categories:
+{category_list}
 
 JSON:"""
 
@@ -78,15 +66,13 @@ def main() -> None:
         print("ERROR: GEMINI_API_KEY not found. Set it in .env or as an env var.")
         return
 
-    # Load taxonomy
-    csv_path = root / "categories_v3.csv"
+    # Load categories
+    csv_path = root / "categories.csv"
     if not csv_path.exists():
-        print(f"ERROR: categories_v3.csv not found at {csv_path}")
+        print(f"ERROR: categories.csv not found at {csv_path}")
         return
-    taxonomy = load_categories_v3(csv_path)
-    vibes = taxonomy["vibes"]
-    parent_categories = taxonomy["parent_categories"]
-    print(f"Loaded {len(vibes)} vibes and {len(parent_categories)} parent categories.\n")
+    categories = load_categories(csv_path)
+    print(f"Loaded {len(categories)} categories.\n")
 
     # Get user input
     user_input = input("What do you want to do? ").strip()
@@ -105,7 +91,7 @@ def main() -> None:
     model = genai.GenerativeModel(model_name)
 
     print("\nAsking Gemini...")
-    prompt = build_prompt(user_input, vibes, parent_categories)
+    prompt = build_prompt(user_input, categories)
     response = model.generate_content(
         prompt,
         generation_config={"response_mime_type": "application/json"},
@@ -113,21 +99,14 @@ def main() -> None:
 
     try:
         result = json.loads(response.text.strip())
-        result_vibes = result.get("vibes", [])
-        result_parent = result.get("parent_category", "")
+        result_categories = result.get("categories", [])
 
-        valid_vibes = [v for v in result_vibes if v in vibes]
-        valid_parent = result_parent if result_parent in parent_categories else None
+        valid_categories = [c for c in result_categories if c in categories]
 
-        if valid_vibes:
-            print(f"\nVibe(s):          {', '.join(valid_vibes)}")
+        if valid_categories:
+            print(f"\nCategories: {', '.join(valid_categories)}")
         else:
-            print(f"\nUnrecognized vibe(s): {result_vibes}")
-
-        if valid_parent:
-            print(f"Parent Category:  {valid_parent}")
-        else:
-            print(f"Unrecognized parent category: '{result_parent}'")
+            print(f"\nUnrecognized categories: {result_categories}")
 
     except (json.JSONDecodeError, AttributeError):
         print(f"\nGemini returned unexpected output:\n{response.text}")

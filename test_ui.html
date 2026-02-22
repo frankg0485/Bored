@@ -229,11 +229,6 @@
 
     <div class="section-label">Recommend</div>
     <button onclick="show('recommend')"><span class="method post">POST</span>/recommend</button>
-    <button onclick="show('group')"><span class="method post">POST</span>/group/decide</button>
-
-    <div class="section-label">Feedback</div>
-    <button onclick="show('feedback')"><span class="method post">POST</span>/feedback</button>
-    <button onclick="show('veto')"><span class="method post">POST</span>/feedback/veto</button>
   </nav>
 
   <main>
@@ -292,26 +287,15 @@
     <!-- USER INTERESTS -->
     <div id="panel-interests" class="panel">
       <h2>POST /user/interests</h2>
-      <p class="desc">Set or update a user's vibe preferences for fuzzy search mode. This endpoint ONLY updates vibes, not text-based preferences.</p>
+      <p class="desc">Legacy endpoint - currently a no-op placeholder. User preferences are now managed via text/tags in /plan and /recommend endpoints.</p>
       <div class="hint">
-        <strong>Available Vibes:</strong>
-        <code>Active &amp; Outdoors</code> <code>Chill &amp; Study</code> <code>Culture</code>
-        <code>Food &amp; Drink</code> <code>Fun &amp; Games</code> <code>Health</code>
-        <code>Nightlife</code> <code>Professional</code> <code>Shopping</code>
-        <code>Social</code> <code>Travel</code>
-        <br><br>
-        <strong>Note:</strong> For text-based category search, use the <code>specific</code> mode in /plan or /recommend endpoints.
+        This endpoint is kept for backward compatibility but does not perform any operations.
+        Use the <code>text</code> and <code>tags</code> parameters in /plan or /recommend to specify interests.
       </div>
       <div class="form-grid wide">
         <div class="field">
           <label>user_id</label>
           <input id="int-user" value="u1" />
-        </div>
-      </div>
-      <div class="form-grid wide">
-        <div class="field">
-          <label>vibe_weights (JSON object — values 0.0–1.0)</label>
-          <textarea id="int-vibes">{"Nightlife": 0.9, "Food & Drink": 0.6, "Social": 0.5}</textarea>
         </div>
       </div>
       <button class="btn" onclick="submitInterests()">Send Request</button>
@@ -327,10 +311,10 @@
     <!-- PLAN -->
     <div id="panel-plan" class="panel">
       <h2>POST /plan</h2>
-      <p class="desc">Get a ranked list of personalised upcoming events using fuzzy or specific search.</p>
+      <p class="desc">Get a ranked list of personalized upcoming events using category-based semantic search.</p>
       <div class="hint">
-        <strong>Fuzzy mode:</strong> Uses your stored vibe preferences (11-dim vibe vector) for serendipitous recommendations.<br>
-        <strong>Specific mode:</strong> Uses text input to extract categories and find precise semantic matches (64-dim category embedding).
+        Provide <code>text</code> (natural language) and/or <code>tags</code> (explicit categories) to find matching events.
+        Gemini extracts categories from text and combines them with tags for a 64-dim category embedding.
       </div>
       <div class="form-grid three">
         <div class="field">
@@ -338,25 +322,22 @@
           <input id="plan-user" value="u1" />
         </div>
         <div class="field">
-          <label>mode (required)</label>
-          <select id="plan-mode">
-            <option value="fuzzy">fuzzy</option>
-            <option value="specific">specific</option>
-          </select>
-        </div>
-        <div class="field">
           <label>k (max results)</label>
           <input id="plan-k" type="number" value="5" />
-        </div>
-      </div>
-      <div class="form-grid">
-        <div class="field">
-          <label>text (required for specific mode)</label>
-          <input id="plan-text" placeholder="e.g. outdoor adventure, live music, art galleries" />
         </div>
         <div class="field">
           <label>days_ahead</label>
           <input id="plan-days" type="number" value="3650" />
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label>text (optional - natural language description)</label>
+          <input id="plan-text" placeholder="e.g. outdoor adventure, live music, art galleries" />
+        </div>
+        <div class="field">
+          <label>tags (optional - comma-separated categories)</label>
+          <input id="plan-tags" placeholder="e.g. Music, Food & Drink" />
         </div>
       </div>
       <div class="form-grid wide">
@@ -378,22 +359,15 @@
     <!-- RECOMMEND -->
     <div id="panel-recommend" class="panel">
       <h2>POST /recommend</h2>
-      <p class="desc">The "I'm Bored" button — returns exactly one best-match event using fuzzy or specific search.</p>
+      <p class="desc">The "I'm Bored" button — returns exactly one best-match event using category-based semantic search.</p>
       <div class="hint">
-        <strong>Fuzzy mode:</strong> Uses your stored vibe preferences for serendipitous recommendations.<br>
-        <strong>Specific mode:</strong> Uses text input to find events matching specific categories/interests.
+        Provide <code>text</code> (natural language) and/or <code>tags</code> (explicit categories) to find matching events.
+        Optionally filter by location using lat/lng and radius_km.
       </div>
       <div class="form-grid three">
         <div class="field">
           <label>user_id</label>
           <input id="rec-user" value="u1" />
-        </div>
-        <div class="field">
-          <label>mode (required)</label>
-          <select id="rec-mode">
-            <option value="fuzzy">fuzzy</option>
-            <option value="specific">specific</option>
-          </select>
         </div>
         <div class="field">
           <label>radius_km (leave blank for no geo filter)</label>
@@ -402,9 +376,15 @@
       </div>
       <div class="form-grid">
         <div class="field">
-          <label>text (required for specific mode)</label>
+          <label>text (optional - natural language description)</label>
           <input id="rec-text" placeholder="e.g. jazz concerts, sushi restaurants" />
         </div>
+        <div class="field">
+          <label>tags (optional - comma-separated categories)</label>
+          <input id="rec-tags" placeholder="e.g. Music, Food & Drink" />
+        </div>
+      </div>
+      <div class="form-grid">
         <div class="field">
           <label>exclude_event_ids (comma-separated)</label>
           <input id="rec-exclude" placeholder="1,2" />
@@ -430,109 +410,6 @@
       </div>
     </div>
 
-    <!-- GROUP DECIDE -->
-    <div id="panel-group" class="panel">
-      <h2>POST /group/decide</h2>
-      <p class="desc">Find one event that best satisfies a group — computed as the centroid of all members' vibe vectors.</p>
-      <div class="form-grid wide">
-        <div class="field">
-          <label>user_ids (comma-separated, minimum 2)</label>
-          <input id="grp-users" value="u1,u2,u3" />
-        </div>
-      </div>
-      <div class="form-grid three">
-        <div class="field">
-          <label>lat (optional)</label>
-          <input id="grp-lat" placeholder="33.749" />
-        </div>
-        <div class="field">
-          <label>lng (optional)</label>
-          <input id="grp-lng" placeholder="-84.388" />
-        </div>
-        <div class="field">
-          <label>radius_km</label>
-          <input id="grp-radius" type="number" placeholder="50" />
-        </div>
-      </div>
-      <div class="form-grid wide">
-        <div class="field">
-          <label>exclude_event_ids (comma-separated)</label>
-          <input id="grp-exclude" placeholder="1,2" />
-        </div>
-      </div>
-      <button class="btn" onclick="submitGroup()">Send Request</button>
-      <div class="response-box">
-        <div class="resp-header">
-          <span class="status idle" id="status-group">—</span>
-          <span class="resp-time" id="time-group"></span>
-        </div>
-        <pre id="resp-group">No response yet.</pre>
-      </div>
-    </div>
-
-    <!-- FEEDBACK -->
-    <div id="panel-feedback" class="panel">
-      <h2>POST /feedback</h2>
-      <p class="desc">Record a user action on an event: save, like, or ignore.</p>
-      <div class="form-grid">
-        <div class="field">
-          <label>user_id</label>
-          <input id="fb-user" value="u1" />
-        </div>
-        <div class="field">
-          <label>event_id</label>
-          <input id="fb-event" type="number" value="1" />
-        </div>
-      </div>
-      <div class="form-grid">
-        <div class="field">
-          <label>action</label>
-          <select id="fb-action">
-            <option>save</option>
-            <option>like</option>
-            <option>ignore</option>
-          </select>
-        </div>
-      </div>
-      <button class="btn" onclick="submitFeedback()">Send Request</button>
-      <div class="response-box">
-        <div class="resp-header">
-          <span class="status idle" id="status-feedback">—</span>
-          <span class="resp-time" id="time-feedback"></span>
-        </div>
-        <pre id="resp-feedback">No response yet.</pre>
-      </div>
-    </div>
-
-    <!-- VETO -->
-    <div id="panel-veto" class="panel">
-      <h2>POST /feedback/veto</h2>
-      <p class="desc">Hard-skip an event. The user's vibe weights are nudged away from that event's vibes and the event is permanently excluded from future results.</p>
-      <div class="form-grid">
-        <div class="field">
-          <label>user_id</label>
-          <input id="veto-user" value="u1" />
-        </div>
-        <div class="field">
-          <label>event_id</label>
-          <input id="veto-event" type="number" value="1" />
-        </div>
-      </div>
-      <div class="form-grid">
-        <div class="field">
-          <label>alpha — penalty strength (0.0–1.0, default 0.20)</label>
-          <input id="veto-alpha" type="number" step="0.05" min="0.05" max="1.0" value="0.20" />
-        </div>
-      </div>
-      <button class="btn" onclick="submitVeto()">Send Request</button>
-      <div class="response-box">
-        <div class="resp-header">
-          <span class="status idle" id="status-veto">—</span>
-          <span class="resp-time" id="time-veto"></span>
-        </div>
-        <pre id="resp-veto">No response yet.</pre>
-      </div>
-    </div>
 
   </main>
 </div>
@@ -541,7 +418,7 @@
   const base = () => document.getElementById('baseUrl').value.replace(/\/$/, '');
 
   // Nav switching
-  const panels = ['health','ingest','interests','plan','recommend','group','feedback','veto'];
+  const panels = ['health','ingest','interests','plan','recommend'];
   function show(id) {
     panels.forEach(p => {
       document.getElementById('panel-' + p).classList.toggle('active', p === id);
@@ -602,78 +479,41 @@
   }
 
   function submitInterests() {
-    let vibes = null;
-    const raw = document.getElementById('int-vibes').value.trim();
-    if (raw) {
-      try { vibes = JSON.parse(raw); }
-      catch { alert('vibe_weights is not valid JSON.\nExample: {"Nightlife": 0.9, "Food & Drink": 0.5}'); return; }
-    }
     const body = { user_id: document.getElementById('int-user').value.trim() };
-    if (vibes) body.vibe_weights = vibes;
     call('interests', 'POST', '/user/interests', body);
   }
 
   function submitPlan() {
-    const mode = document.getElementById('plan-mode').value;
     const body = {
       user_id: document.getElementById('plan-user').value.trim(),
-      mode: mode,
       k: parseInt(document.getElementById('plan-k').value) || 5,
       days_ahead: parseInt(document.getElementById('plan-days').value) || 3650,
     };
     const text = document.getElementById('plan-text').value.trim();
+    const tags = document.getElementById('plan-tags').value.trim();
     const excl = document.getElementById('plan-exclude').value.trim();
     if (text) body.text = text;
-    if (excl)  body.exclude_event_ids = parseIds(excl);
+    if (tags) body.tags = tags.split(',').map(s => s.trim()).filter(Boolean);
+    if (excl) body.exclude_event_ids = parseIds(excl);
     call('plan', 'POST', '/plan', body);
   }
 
   function submitRecommend() {
-    const mode = document.getElementById('rec-mode').value;
     const body = {
-      user_id: document.getElementById('rec-user').value.trim(),
-      mode: mode
+      user_id: document.getElementById('rec-user').value.trim()
     };
     const text = document.getElementById('rec-text').value.trim();
+    const tags = document.getElementById('rec-tags').value.trim();
     const lat = document.getElementById('rec-lat').value.trim();
     const lng = document.getElementById('rec-lng').value.trim();
     const radius = document.getElementById('rec-radius').value.trim();
     const excl = document.getElementById('rec-exclude').value.trim();
     if (text) body.text = text;
-    if (lat && lng) { body.lat = parseFloat(lat); body.lng = parseFloat(lng); }
-    if (radius)  body.radius_km = parseFloat(radius);
-    if (excl)    body.exclude_event_ids = parseIds(excl);
-    call('recommend', 'POST', '/recommend', body);
-  }
-
-  function submitGroup() {
-    const uids = document.getElementById('grp-users').value.split(',').map(s => s.trim()).filter(Boolean);
-    if (uids.length < 2) { alert('Enter at least 2 user IDs.'); return; }
-    const body = { user_ids: uids };
-    const lat    = document.getElementById('grp-lat').value.trim();
-    const lng    = document.getElementById('grp-lng').value.trim();
-    const radius = document.getElementById('grp-radius').value.trim();
-    const excl   = document.getElementById('grp-exclude').value.trim();
+    if (tags) body.tags = tags.split(',').map(s => s.trim()).filter(Boolean);
     if (lat && lng) { body.lat = parseFloat(lat); body.lng = parseFloat(lng); }
     if (radius) body.radius_km = parseFloat(radius);
-    if (excl)   body.exclude_event_ids = parseIds(excl);
-    call('group', 'POST', '/group/decide', body);
-  }
-
-  function submitFeedback() {
-    call('feedback', 'POST', '/feedback', {
-      user_id: document.getElementById('fb-user').value.trim(),
-      event_id: parseInt(document.getElementById('fb-event').value),
-      action: document.getElementById('fb-action').value,
-    });
-  }
-
-  function submitVeto() {
-    call('veto', 'POST', '/feedback/veto', {
-      user_id: document.getElementById('veto-user').value.trim(),
-      event_id: parseInt(document.getElementById('veto-event').value),
-      alpha: parseFloat(document.getElementById('veto-alpha').value),
-    });
+    if (excl) body.exclude_event_ids = parseIds(excl);
+    call('recommend', 'POST', '/recommend', body);
   }
 </script>
 </body>

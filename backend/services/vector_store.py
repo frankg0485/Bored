@@ -16,8 +16,7 @@ except Exception:  # pragma: no cover - optional dependency path
 @dataclass
 class VectorEventPoint:
     event_id: int
-    vibe_vector: list[float]  # 11-dim vibe embedding
-    category_vector: list[float]  # 64-dim category embedding
+    vector: list[float]  # 64-dim category embedding
     payload: dict[str, Any]
 
 
@@ -39,7 +38,6 @@ class VectorStore(ABC):
         query_vector: list[float],
         top_k: int,
         filters: dict[str, Any] | None = None,
-        vector_name: str = "vibe",  # "vibe" or "category"
     ) -> list[VectorMatch]:
         raise NotImplementedError
 
@@ -57,18 +55,15 @@ class InMemoryVectorStore(VectorStore):
         query_vector: list[float],
         top_k: int,
         filters: dict[str, Any] | None = None,
-        vector_name: str = "vibe",
     ) -> list[VectorMatch]:
         ranked: list[VectorMatch] = []
         for point in self._points.values():
             if not _passes_filters(point.payload, filters):
                 continue
-            # Choose which vector to use based on vector_name
-            event_vector = point.vibe_vector if vector_name == "vibe" else point.category_vector
             ranked.append(
                 VectorMatch(
                     event_id=point.event_id,
-                    score=_cosine_similarity(query_vector, event_vector),
+                    score=_cosine_similarity(query_vector, point.vector),
                     payload=point.payload,
                 )
             )
@@ -120,15 +115,13 @@ class QdrantVectorStore(VectorStore):
         url: str,
         api_key: str | None,
         collection_name: str,
-        vibe_dim: int = 11,
-        category_dim: int = 64,
+        vector_dim: int = 64,
     ) -> None:
         if QdrantClient is None or qmodels is None:
             raise RuntimeError("qdrant-client is not installed.")
 
         self.collection_name = collection_name
-        self.vibe_dim = vibe_dim
-        self.category_dim = category_dim
+        self.vector_dim = vector_dim
         self.client = QdrantClient(url=url, api_key=api_key, timeout=10)
         self._ensure_collection()
 
@@ -137,13 +130,10 @@ class QdrantVectorStore(VectorStore):
         if self.collection_name in existing:
             return
 
-        # Create collection with named vectors
+        # Create collection with single vector
         self.client.create_collection(
             collection_name=self.collection_name,
-            vectors_config={
-                "vibe": qmodels.VectorParams(size=self.vibe_dim, distance=qmodels.Distance.COSINE),
-                "category": qmodels.VectorParams(size=self.category_dim, distance=qmodels.Distance.COSINE),
-            },
+            vectors_config=qmodels.VectorParams(size=self.vector_dim, distance=qmodels.Distance.COSINE),
         )
 
     def upsert_events(self, points: list[VectorEventPoint]) -> None:
@@ -155,10 +145,7 @@ class QdrantVectorStore(VectorStore):
             points=[
                 qmodels.PointStruct(
                     id=point.event_id,
-                    vector={
-                        "vibe": point.vibe_vector,
-                        "category": point.category_vector,
-                    },
+                    vector=point.vector,
                     payload=point.payload
                 )
                 for point in points
@@ -170,30 +157,28 @@ class QdrantVectorStore(VectorStore):
         query_vector: list[float],
         top_k: int,
         filters: dict[str, Any] | None = None,
-        vector_name: str = "vibe",
     ) -> list[VectorMatch]:
         query_filter = _build_qdrant_filter(filters)
 
         try:
             hits = self.client.search(
                 collection_name=self.collection_name,
-                query_vector=(vector_name, query_vector),  # Named vector search
+                query_vector=query_vector,
                 limit=top_k,
                 query_filter=query_filter,
                 with_payload=True,
             )
-            print(f'num hits ({vector_name}):', len(hits))
+            print(f'num hits:', len(hits))
         except TypeError:
             # Compatibility with newer qdrant-client API.
             hits = self.client.query_points(
                 collection_name=self.collection_name,
                 query=query_vector,
-                using=vector_name,  # Named vector for new API
                 limit=top_k,
                 query_filter=query_filter,
                 with_payload=True,
             ).points
-            print(f'num hits with new api ({vector_name}):', len(hits))
+            print(f'num hits with new api:', len(hits))
 
         matches: list[VectorMatch] = []
         for item in hits:
@@ -254,8 +239,7 @@ def create_vector_store(config: dict[str, Any]) -> VectorStore:
             url=config["QDRANT_URL"],
             api_key=config.get("QDRANT_API_KEY"),
             collection_name=config["QDRANT_COLLECTION"],
-            vibe_dim=int(config["VIBE_DIM"]),
-            category_dim=int(config["CATEGORY_DIM"]),
+            vector_dim=int(config.get("EMBEDDING_DIM", 64)),
         )
 
     if provider == "pinecone":
