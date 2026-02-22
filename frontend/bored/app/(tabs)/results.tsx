@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef, useEffect } from 'react';
 import { StyleSheet, View, Text, ScrollView } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Fonts } from '@/constants/theme';
@@ -28,6 +28,12 @@ function formatTime(iso: string | null | undefined): string {
 export default function ResultsScreen() {
   const insets = useSafeAreaInsets();
   const { results, searchTags } = useResults();
+  const scrollRef = useRef<ScrollView>(null);
+
+  // Scroll to top whenever results change
+  useEffect(() => {
+    scrollRef.current?.scrollTo({ y: 0, animated: false });
+  }, [results]);
 
   const hasResults = results.length > 0;
 
@@ -52,6 +58,7 @@ export default function ResultsScreen() {
       </View>
 
       <ScrollView
+        ref={scrollRef}
         style={styles.list}
         contentContainerStyle={styles.listContent}
         showsVerticalScrollIndicator={false}
