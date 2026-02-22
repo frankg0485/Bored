@@ -11,10 +11,13 @@ import {
   Modal,
   Dimensions,
   Keyboard,
+  Switch,
 } from 'react-native';
+import Slider from '@react-native-community/slider';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import * as Haptics from 'expo-haptics';
+import * as Location from 'expo-location';
 import Animated, {
   useSharedValue,
   useAnimatedStyle,
@@ -25,7 +28,6 @@ import Animated, {
   Easing,
   runOnJS,
   interpolate,
-  interpolateColor,
   cancelAnimation,
   useAnimatedProps,
   type SharedValue,
@@ -82,8 +84,6 @@ const ALL_CATEGORIES = [
   'Warehouse or Wholesale Store', 'Whisky Bar', 'Writing', 'Yoga Studio',
 ];
 
-const DISTANCE_OPTIONS = ['1 mi', '5 mi', '10 mi', '25 mi', '50 mi'];
-
 const { width: screenWidth, height: screenHeight } = Dimensions.get('window');
 
 const CHARGE_DURATION = 2000; // 2 seconds hold
@@ -95,8 +95,10 @@ export default function HomeScreen() {
   const { setResults, setSearchTags, isLoading, setIsLoading } = useResults();
   const [text, setText] = useState('');
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
-  const [selectedDistance, setSelectedDistance] = useState('10 mi');
+  const [selectedDistance, setSelectedDistance] = useState(10);
+  const [useLocationFilter, setUseLocationFilter] = useState(false);
   const [phase, setPhase] = useState<'idle' | 'charging' | 'expanding' | 'loading'>('idle');
+  const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
 
   // Category search state
   const [tagSearch, setTagSearch] = useState('');
@@ -111,7 +113,6 @@ export default function HomeScreen() {
   const expandProgress = useSharedValue(0);
   const loadingOpacity = useSharedValue(0);
   const chargeProgress = useSharedValue(0); // 0 → 1 over 2s
-  const rgbBacklightPhase = useSharedValue(0);
 
   // Haptic refs
   const chargeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -165,16 +166,31 @@ export default function HomeScreen() {
   const submitAndFetchResults = useCallback(async () => {
     setIsLoading(true);
     try {
+      // Only include location params if we have user location
+      const requestBody: any = {
+        user_id: Config.USER_ID,
+        k: 20,
+        text: text || undefined,
+        tags: selectedTags.length > 0 ? selectedTags : undefined,
+      };
+
+      if (useLocationFilter && userLocation) {
+        console.log('Using location:', userLocation);
+        const radiusKm = selectedDistance * 1.60934;
+        requestBody.lat = userLocation.lat;
+        requestBody.lng = userLocation.lng;
+        requestBody.radius_km = radiusKm;
+      } else if (useLocationFilter && !userLocation) {
+        console.log('Location filter enabled but location not available');
+      } else {
+        console.log('Location filter disabled, searching without location filter');
+      }
+
       // Query for plan/results
       const planRes = await fetch(`${Config.API_BASE}/plan`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          user_id: Config.USER_ID,
-          k: 20,
-          text: text || undefined,
-          tags: selectedTags.length > 0 ? selectedTags : undefined,
-        }),
+        body: JSON.stringify(requestBody),
       });
       if (!planRes.ok) {
         console.error('Plan API error:', planRes.status, await planRes.text());
@@ -191,7 +207,7 @@ export default function HomeScreen() {
     } finally {
       setIsLoading(false);
     }
-  }, [text, selectedTags, setResults, setIsLoading]);
+  }, [text, selectedTags, selectedDistance, useLocationFilter, userLocation, setResults, setIsLoading, setSearchTags]);
 
   // Track the API promise so we can wait for it in showLoading
   const apiPromiseRef = useRef<Promise<void> | null>(null);
@@ -256,22 +272,38 @@ export default function HomeScreen() {
     setPhase('idle');
   }, [stopHaptics]);
 
-  // RGB backlight cycle for "TV lights" effect behind the button
-  useEffect(() => {
-    rgbBacklightPhase.value = 0;
-    rgbBacklightPhase.value = withRepeat(
-      withTiming(1, { duration: 9000, easing: Easing.linear }),
-      -1,
-      false
-    );
-  }, [rgbBacklightPhase]);
-
   // Cleanup on unmount
   useEffect(() => {
     return () => {
       stopHaptics();
       if (chargeTimerRef.current) clearTimeout(chargeTimerRef.current);
     };
+  }, []);
+
+  // Request location permission and get location on mount
+  useEffect(() => {
+    (async () => {
+      try {
+        console.log('Requesting location permission...');
+        const { status } = await Location.requestForegroundPermissionsAsync();
+        console.log('Location permission status:', status);
+        if (status !== 'granted') {
+          console.warn('Location permission denied');
+          return;
+        }
+        console.log('Getting current position...');
+        const location = await Location.getCurrentPositionAsync({
+          accuracy: Location.Accuracy.Balanced,
+        });
+        console.log('Location obtained:', location.coords.latitude, location.coords.longitude);
+        setUserLocation({
+          lat: location.coords.latitude,
+          lng: location.coords.longitude,
+        });
+      } catch (error) {
+        console.error('Error getting location:', error);
+      }
+    })();
   }, []);
 
   // Expanding overlay style — positioned at button center
@@ -286,23 +318,6 @@ export default function HomeScreen() {
   const loadingStyle = useAnimatedStyle(() => ({
     opacity: loadingOpacity.value,
   }));
-
-  const rgbBacklightStyle = useAnimatedStyle(() => {
-    const glowColor = interpolateColor(
-      rgbBacklightPhase.value,
-      [0, 0.2, 0.4, 0.6, 0.8, 1],
-      ['#FF4D6D', '#FF9A3D', '#63F58F', '#4DD7FF', '#A172FF', '#FF4D6D']
-    );
-
-    return {
-      backgroundColor: glowColor,
-      shadowColor: glowColor,
-      shadowOpacity: 0.55,
-      shadowRadius: 26,
-      shadowOffset: { width: 0, height: 0 },
-      opacity: 0.34,
-    };
-  });
 
   return (
     <View style={[styles.container, { paddingTop: insets.top }]}>
@@ -392,29 +407,35 @@ export default function HomeScreen() {
 
             {/* Distance Selector */}
             <View style={styles.distanceSection}>
-              <Text style={styles.sectionLabel}>Distance</Text>
-              <View style={styles.distanceRow}>
-                {DISTANCE_OPTIONS.map((dist) => {
-                  const isSelected = selectedDistance === dist;
-                  return (
-                    <TouchableOpacity
-                      key={dist}
-                      style={[styles.distanceChip, isSelected && styles.distanceChipSelected]}
-                      onPress={() => setSelectedDistance(dist)}
-                      activeOpacity={0.7}
-                    >
-                      <Text
-                        style={[
-                          styles.distanceText,
-                          isSelected && styles.distanceTextSelected,
-                        ]}
-                      >
-                        {dist}
-                      </Text>
-                    </TouchableOpacity>
-                  );
-                })}
+              <View style={styles.distanceHeader}>
+                <Text style={styles.sectionLabel}>Distance Filter</Text>
+                <Switch
+                  value={useLocationFilter}
+                  onValueChange={setUseLocationFilter}
+                  trackColor={{ false: '#E8E8E8', true: '#2D2D2D' }}
+                  thumbColor="#FFFFFF"
+                />
               </View>
+              {useLocationFilter && (
+                <View style={styles.sliderContainer}>
+                  <View style={styles.sliderLabels}>
+                    <Text style={styles.sliderLabel}>1 mi</Text>
+                    <Text style={styles.sliderLabel}>50 mi</Text>
+                  </View>
+                  <Slider
+                    style={styles.slider}
+                    minimumValue={1}
+                    maximumValue={50}
+                    step={1}
+                    value={selectedDistance}
+                    onValueChange={setSelectedDistance}
+                    minimumTrackTintColor="#2D2D2D"
+                    maximumTrackTintColor="#E8E8E8"
+                    thumbTintColor="#2D2D2D"
+                  />
+                  <Text style={styles.sliderValue}>{selectedDistance} mi</Text>
+                </View>
+              )}
             </View>
           </View>
         </View>
@@ -429,7 +450,6 @@ export default function HomeScreen() {
 
         {/* I'm Bored Button */}
         <View ref={buttonRef} style={styles.boredButtonWrapper} onLayout={measureButton}>
-          <Animated.View pointerEvents="none" style={[styles.boredButtonBacklight, rgbBacklightStyle]} />
           <CircularProgressRing chargeProgress={chargeProgress} buttonWidth={buttonSize.width} buttonHeight={buttonSize.height} />
           <Pressable
             onPressIn={handlePressIn}
@@ -787,31 +807,38 @@ const styles = StyleSheet.create({
   distanceSection: {
     marginBottom: 4,
   },
-  distanceRow: {
+  distanceHeader: {
     flexDirection: 'row',
-    gap: 8,
-  },
-  distanceChip: {
-    flex: 1,
-    backgroundColor: '#F3F3F3',
-    borderRadius: 14,
-    paddingVertical: 10,
+    justifyContent: 'space-between',
     alignItems: 'center',
-    borderWidth: 1.5,
-    borderColor: '#E8E8E8',
+    marginBottom: 8,
   },
-  distanceChipSelected: {
-    backgroundColor: '#2D2D2D',
-    borderColor: '#2D2D2D',
+  sliderContainer: {
+    paddingTop: 8,
   },
-  distanceText: {
-    fontSize: 13,
+  sliderLabels: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    paddingHorizontal: 4,
+    marginBottom: 8,
+  },
+  sliderLabel: {
+    fontSize: 12,
     fontWeight: '600',
     fontFamily: Fonts.rounded,
-    color: '#555',
+    color: '#888',
   },
-  distanceTextSelected: {
-    color: '#FFF',
+  slider: {
+    width: '100%',
+    height: 40,
+  },
+  sliderValue: {
+    fontSize: 14,
+    fontWeight: '600',
+    fontFamily: Fonts.rounded,
+    color: '#2D2D2D',
+    textAlign: 'center',
+    marginTop: 4,
   },
   browseTagsButton: {
     backgroundColor: '#F3F3F3',
@@ -909,14 +936,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     width: 240,
     height: 170,
-  },
-  boredButtonBacklight: {
-    position: 'absolute',
-    width: 210,
-    height: 86,
-    borderRadius: 43,
-    zIndex: 0,
-    elevation: 10,
   },
   boredButton: {
     backgroundColor: '#FFFFFF',
