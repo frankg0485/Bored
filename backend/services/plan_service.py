@@ -10,8 +10,7 @@ from flask import current_app
 
 from backend.db.models import Event, UserProfile
 from backend.extensions import db
-from backend.services.embedding_service import InterestProfile, deterministic_embedding, extract_interest_profile
-from backend.services.vector_service import get_vector_service
+from backend.services.embedding_service import InterestProfile, deterministic_embedding, extract_interest_profile, gemini_embedding
 from backend.services.vector_store import VectorMatch, VectorStore
 
 
@@ -46,7 +45,6 @@ def _parse_start_local(start_local: str) -> datetime:
 @dataclass
 class PlanRequest:
     user_id: str
-    mode: str  # "fuzzy" or "specific"
     text: str | None = None
     tags: list[str] | None = None
     k: int | None = None
@@ -62,24 +60,17 @@ class PlanService:
     def update_user_profile(
         self,
         user_id: str,
-        vibe_weights: dict[str, float] | None = None,
         saved_event_ids: list[int] | None = None,
         ignored_event_ids: list[int] | None = None,
     ) -> dict[str, Any]:
         """
-        Update a user's vibe preferences and event lists.
-        This method only updates vibe_weights - text-based queries should use plan() or recommend().
+        Update a user's saved and ignored event lists.
+        Text-based queries should use plan() or recommend() endpoints.
         """
         profile = db.session.query(UserProfile).filter_by(user_id=user_id).one_or_none()
         if profile is None:
             profile = UserProfile(user_id=user_id)
             db.session.add(profile)
-
-        # Merge vibe_weights: incoming values overwrite existing ones per vibe
-        if vibe_weights is not None:
-            merged_weights = dict(profile.vibe_weights or {})
-            merged_weights.update({k: float(v) for k, v in vibe_weights.items()})
-            profile.vibe_weights = merged_weights
 
         merged_saved = set(profile.saved_event_ids or [])
         merged_ignored = set(profile.ignored_event_ids or [])
@@ -92,27 +83,20 @@ class PlanService:
         profile.saved_event_ids = sorted(merged_saved)
         profile.ignored_event_ids = sorted(merged_ignored)
 
-        # Update embedding only if vibe_weights are set
-        if profile.vibe_weights:
-            profile.embedding = get_vector_service().user_vector(profile.vibe_weights)
-
         db.session.commit()
 
-        vs = get_vector_service()
         return {
             "user_id": profile.user_id,
-            "vibe_weights": profile.vibe_weights or {},
-            "top_vibes": vs.top_vibes(profile.embedding, n=3) if profile.embedding else [],
             "saved_event_ids": profile.saved_event_ids,
             "ignored_event_ids": profile.ignored_event_ids,
         }
 
     def plan(self, request: PlanRequest, now: datetime | None = None) -> dict[str, Any]:
         """
-        Plan events for a user using either fuzzy or specific search.
+        Plan events for a user using text and/or tags for category-based matching.
 
-        Fuzzy mode: Uses user's stored vibe_weights (11-dim vibe vector)
-        Specific mode: Extracts categories from text and generates category embedding (64-dim)
+        Combines user-provided text and tags to extract categories and generate a
+        64-dim category embedding for semantic search.
         """
         if not request.user_id:
             raise ValueError("user_id is required")
@@ -120,32 +104,15 @@ class PlanService:
         now_utc = now or datetime.now(timezone.utc)
         profile = db.session.query(UserProfile).filter_by(user_id=request.user_id).one_or_none()
 
-        # Determine search mode and validate inputs
-        if request.mode == "fuzzy":
-            # Fuzzy mode: requires stored vibe_weights
-            if not profile or not profile.vibe_weights:
-                raise ValueError(
-                    "Fuzzy mode requires vibe_weights. "
-                    "Please set your vibe preferences via /user/interests first."
-                )
-            user_vector = get_vector_service().user_vector(profile.vibe_weights)
-            vector_name = "vibe"
-            search_categories = []  # Fuzzy mode doesn't use category filters
+        # Extract categories from text and tags
+        available_categories = _load_categories()
+        api_key = current_app.config.get("GEMINI_API_KEY")
+        model = current_app.config.get("GEMINI_MODEL", "gemini-2.5-flash")
+        embedding_model = current_app.config.get("GEMINI_EMBEDDING_MODEL", "gemini-embedding-001")
+        embedding_dim = int(current_app.config.get("EMBEDDING_DIM", 64))
 
-        elif request.mode == "specific":
-            # Specific mode: requires text input
-            if not request.text and not request.tags:
-                raise ValueError(
-                    "Specific mode requires 'text' input to extract categories."
-                )
-
-            # Extract categories from text
-            available_categories = _load_categories()
-            api_key = current_app.config.get("GEMINI_API_KEY")
-            model = current_app.config.get("GEMINI_MODEL", "gemini-2.0-flash-exp")
-            category_model = current_app.config.get("GEMINI_CATEGORY_EMBEDDING_MODEL", "gemini-embedding-001")
-            category_dim = int(current_app.config.get("CATEGORY_DIM", 64))
-
+        # Extract categories using Gemini if text is provided, or use tags directly
+        if request.text or request.tags:
             interest = extract_interest_profile(
                 text=request.text,
                 explicit_categories=request.tags,
@@ -154,29 +121,25 @@ class PlanService:
                 model=model,
             )
             search_categories = interest.categories
-
-            # Generate category embedding
-            from backend.services.embedding_service import gemini_embedding, deterministic_embedding
-            category_text = " ".join(search_categories) if search_categories else "general"
-
-            if api_key:
-                try:
-                    user_vector = gemini_embedding(
-                        text=category_text,
-                        api_key=api_key,
-                        model=category_model,
-                        dim=category_dim
-                    )
-                except Exception as e:
-                    print(f"Warning: Gemini category embedding failed, using fallback: {e}")
-                    user_vector = deterministic_embedding(category_text, category_dim)
-            else:
-                user_vector = deterministic_embedding(category_text, category_dim)
-
-            vector_name = "category"
-
         else:
-            raise ValueError(f"Invalid mode: {request.mode}. Must be 'fuzzy' or 'specific'.")
+            search_categories = []
+
+        # Generate category embedding
+        category_text = " ".join(search_categories) if search_categories else "general"
+
+        if api_key:
+            try:
+                user_vector = gemini_embedding(
+                    text=category_text,
+                    api_key=api_key,
+                    model=embedding_model,
+                    dim=embedding_dim
+                )
+            except Exception as e:
+                print(f"Warning: Gemini embedding failed, using fallback: {e}")
+                user_vector = deterministic_embedding(category_text, embedding_dim)
+        else:
+            user_vector = deterministic_embedding(category_text, embedding_dim)
 
         # Create or update profile if needed
         if profile is None:
@@ -205,21 +168,20 @@ class PlanService:
             "exclude_event_ids": sorted(exclude_ids),
         }
 
-        # For specific mode, optionally filter by categories
+        # Optionally filter by categories
         has_tag_preferences = bool(search_categories)
 
         strict_filters = dict(base_filters)
         if has_tag_preferences:
             strict_filters["tags_any"] = search_categories
 
-        # Search with the appropriate vector
+        # Search with category vector
         strict_matches = self.vector_store.search(
             user_vector,
             top_k=candidate_k,
             filters=strict_filters,
-            vector_name=vector_name
         )
-        print(f"len strict matches ({vector_name}):", len(strict_matches))
+        print(f"len strict matches:", len(strict_matches))
 
         strict_filtered = self._post_filter(
             strict_matches,
@@ -243,7 +205,6 @@ class PlanService:
                 user_vector,
                 top_k=candidate_k,
                 filters=relaxed_filters,
-                vector_name=vector_name
             )
             relaxed_filtered = self._post_filter(
                 relaxed_matches,
@@ -285,7 +246,6 @@ class PlanService:
 
         return {
             "user_id": request.user_id,
-            "mode": request.mode,
             "k": k,
             "candidate_k": candidate_k,
             "results": results,
@@ -398,14 +358,10 @@ class PlanService:
     ) -> list[str]:
         reasons: list[str] = []
 
-        # Prefer vibe-level explanation when the event has been categorised
-        if event.vibes:
-            reasons.append(f"vibe match: {', '.join(event.vibes[:3])}")
-        else:
-            # Legacy: tag/category overlap
-            overlap = sorted(set(user_tags).intersection(set(event.categories or [])))
-            if overlap:
-                reasons.append(f"matches categories: {', '.join(overlap[:3])}")
+        # Check for category overlap
+        overlap = sorted(set(user_tags).intersection(set(event.categories or [])))
+        if overlap:
+            reasons.append(f"matches categories: {', '.join(overlap[:3])}")
 
         event_start = _parse_start_local(event.start_local)
         if event_start <= now_utc + timedelta(hours=float(current_app.config["SOON_BOOST_HOURS"])):
@@ -433,8 +389,6 @@ def serialize_event(event: Event) -> dict[str, Any]:
         "lat": event.lat,
         "lng": event.lng,
         "categories": event.categories or [],
-        "vibes": event.vibes or [],
-        "parent_category": event.parent_category,
     }
 
 

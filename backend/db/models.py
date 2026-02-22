@@ -32,12 +32,8 @@ class Event(db.Model):
     lat: Mapped[float | None] = mapped_column(Float, nullable=True, index=True)
     lng: Mapped[float | None] = mapped_column(Float, nullable=True, index=True)
 
-    # Legacy flat categories (kept for backward compat)
+    # Flat categories from categories.csv via categorize_events.py
     categories: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
-
-    # Vibe taxonomy (from categories_v3.csv via categorize_events.py)
-    vibes: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
-    parent_category: Mapped[str | None] = mapped_column(String(128), nullable=True)
 
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
     updated_at: Mapped[datetime] = mapped_column(
@@ -56,12 +52,8 @@ class UserProfile(db.Model):
     cleaned_text: Mapped[str | None] = mapped_column(Text, nullable=True)
     tags: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
 
-    # 11-dim vibe preference vector (unit-length float list)
+    # 64-dim category embedding vector
     embedding: Mapped[list[float] | None] = mapped_column(JSON, nullable=True)
-
-    # {vibe: weight} dict — source of truth for building the embedding
-    # e.g. {"Nightlife": 0.9, "Food & Drink": 0.4}
-    vibe_weights: Mapped[dict | None] = mapped_column(JSON, nullable=True)
 
     saved_event_ids: Mapped[list[int]] = mapped_column(JSON, nullable=False, default=list)
     ignored_event_ids: Mapped[list[int]] = mapped_column(JSON, nullable=False, default=list)

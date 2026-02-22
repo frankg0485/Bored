@@ -13,33 +13,21 @@ def plan() -> tuple:
     """
     POST /plan
 
-    Plan a set of events for a user using either fuzzy or specific search.
+    Get a ranked list of personalized upcoming events for a user.
 
     Request body:
         user_id (str, required)
-        mode (str, required) - "fuzzy" or "specific"
-        text (str, optional) - Required for specific mode, ignored for fuzzy mode
+        text (str, optional) - Natural language description of interests
         tags (list[str], optional) - Additional category filters
         k (int, optional) - Number of results to return
         candidate_k (int, optional) - Number of candidates to consider
         days_ahead (int, optional) - Number of days to look ahead
         exclude_event_ids (list[int], optional) - Events to exclude
-
-    Mode behavior:
-        - "fuzzy": Uses user's vibe_weights for vibe-based matching (11-dim)
-        - "specific": Uses text input to extract categories and generate category embedding (64-dim)
     """
     payload = request.get_json(silent=True) or {}
 
-    mode = payload.get("mode")
-    if not mode:
-        raise ValueError("'mode' is required. Must be 'fuzzy' or 'specific'.")
-    if mode not in {"fuzzy", "specific"}:
-        raise ValueError("'mode' must be either 'fuzzy' or 'specific'.")
-
     request_obj = PlanRequest(
         user_id=payload.get("user_id", ""),
-        mode=mode,
         text=payload.get("text"),
         tags=payload.get("tags"),
         k=payload.get("k"),
